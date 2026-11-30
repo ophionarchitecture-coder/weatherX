@@ -1,0 +1,12 @@
+# LIGHT real-weather-app theme (NOT black/dark).
+[theme]
+base = "light"
+primaryColor = "#0e7fc4"
+backgroundColor = "#eef3f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#243449"
+font = "sans serif"
+
+[server]
+headless = true
+enableStaticServing = true

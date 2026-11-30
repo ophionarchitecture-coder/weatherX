@@ -1,0 +1,5 @@
+# Runtime (tested on streamlit 1.67, pandas 3.x, requests 2.x; Python >=3.10)
+streamlit>=1.55
+requests>=2.31
+pandas>=2.0
+# Dev/test: pytest>=8.0  (pip install -e ".[dev]"  or  pip install pytest)

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050b16"/>
+      <stop offset="42%" stop-color="#0a1c31"/>
+      <stop offset="78%" stop-color="#0f2f4e"/>
+      <stop offset="100%" stop-color="#164466"/>
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="50%" cy="118%" r="78%">
+      <stop offset="0%" stop-color="#2b8fc4" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#123a5e" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#050b16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dbe9ff" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#b9d4f5" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#b9d4f5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="softer" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="vignette" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="120"/>
+    </filter>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#horizonGlow)"/>
+
+  <!-- stars -->
+  <g fill="#e6f0ff">
+    <circle cx="120" cy="120" r="1.4" opacity="0.7"/>
+    <circle cx="320" cy="70" r="1.1" opacity="0.5"/>
+    <circle cx="560" cy="150" r="1.6" opacity="0.6"/>
+    <circle cx="760" cy="90" r="1.2" opacity="0.45"/>
+    <circle cx="980" cy="60" r="1.3" opacity="0.55"/>
+    <circle cx="240" cy="240" r="1.1" opacity="0.4"/>
+    <circle cx="640" cy="210" r="1.5" opacity="0.5"/>
+    <circle cx="430" cy="300" r="1.1" opacity="0.35"/>
+    <circle cx="1080" cy="180" r="1.2" opacity="0.45"/>
+    <circle cx="90" cy="320" r="1.4" opacity="0.4"/>
+    <circle cx="500" cy="420" r="1.1" opacity="0.3"/>
+    <circle cx="1700" cy="120" r="1.2" opacity="0.45"/>
+  </g>
+
+  <!-- moon -->
+  <circle cx="1500" cy="250" r="170" fill="url(#moonGlow)"/>
+  <circle cx="1500" cy="250" r="86" fill="#dfe9fb" opacity="0.92" filter="url(#soft)"/>
+  <circle cx="1468" cy="230" r="70" fill="#cdd9f2" opacity="0.85" filter="url(#soft)"/>
+
+  <!-- clouds (soft, layered) -->
+  <g filter="url(#softer)" fill="#cfe0f5">
+    <g opacity="0.16">
+      <ellipse cx="320" cy="470" rx="300" ry="90"/>
+      <ellipse cx="520" cy="430" rx="220" ry="80"/>
+      <ellipse cx="180" cy="500" rx="180" ry="70"/>
+    </g>
+    <g opacity="0.20">
+      <ellipse cx="1180" cy="360" rx="320" ry="95"/>
+      <ellipse cx="1450" cy="330" rx="240" ry="85"/>
+      <ellipse cx="980" cy="400" rx="200" ry="70"/>
+    </g>
+    <g opacity="0.14">
+      <ellipse cx="820" cy="620" rx="380" ry="110"/>
+      <ellipse cx="1120" cy="600" rx="260" ry="90"/>
+      <ellipse cx="560" cy="660" rx="220" ry="80"/>
+    </g>
+  </g>
+  <g filter="url(#soft)" fill="#9fc3e8">
+    <g opacity="0.12">
+      <ellipse cx="240" cy="820" rx="340" ry="100"/>
+      <ellipse cx="520" cy="800" rx="240" ry="85"/>
+      <ellipse cx="1500" cy="820" rx="360" ry="110"/>
+      <ellipse cx="1760" cy="800" rx="240" ry="85"/>
+    </g>
+  </g>
+
+  <!-- gentle vignette -->
+  <rect width="1920" height="1080" fill="#050b16" opacity="0.18" filter="url(#vignette)"/>
+</svg>

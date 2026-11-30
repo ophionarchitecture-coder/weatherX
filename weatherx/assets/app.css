@@ -1,0 +1,239 @@
+/* ============================================================
+   OPHION METEO — clean, LIGHT real-weather-app theme  (NOT black)
+   Real-weather aesthetic: light canvas, white glass cards, readable
+   dark text, blue accents, soft shadows, responsive grids.
+   Loaded via st.markdown(<style>...) in weatherx.ui.inject_css.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg-0: #e7eef7;          /* app canvas (light) */
+  --bg-1: #eef3f9;
+  --bg-2: #ffffff;
+  --card: #ffffff;          /* white cards */
+  --card-2: #f5f9fd;
+  --card-border: rgba(30, 60, 95, 0.10);
+  --card-border-hi: rgba(30, 120, 180, 0.45);
+  --glass-blur: 8px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --text-0: #0e1a2b;        /* headings */
+  --text-1: #243449;        /* body */
+  --text-2: #5a6b80;        /* muted */
+  --text-3: #8395a8;
+  --accent: #0e7fc4;
+  --accent-2: #14a3d6;
+  --accent-soft: rgba(14, 127, 196, 0.12);
+  --good: #0f9d6c;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --shadow: 0 10px 30px rgba(15, 45, 80, 0.12);
+  --shadow-hi: 0 16px 44px rgba(15, 45, 80, 0.18);
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ---------------- base (NOT black) ---------------- */
+html, body, .stApp, [data-testid="stApp"] {
+  font-family: var(--font) !important;
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.stApp { background-color: var(--bg-1); }
+
+/* hide streamlit chrome for a clean app feel */
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+#MainMenu,
+footer,
+[data-testid="stBottomBlockContainer"],
+[data-testid="stAppDeployButton"] { display: none !important; }
+
+[data-testid="stHeader"] { background: transparent !important; height: auto !important; }
+[data-testid="stToolbar"] { right: 0.6rem; }
+
+/* ---------------- transparent containers ---------------- */
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+section.main,
+.main { background: transparent !important; }
+
+/* app canvas is LIGHT, never black */
+html, body, [data-testid="stApp"] { background-color: var(--bg-1) !important; }
+.stApp { background-color: var(--bg-1) !important; }
+
+/* page container keeps the app canvas readable over the image */
+.block-container, [data-testid="stMainBlockContainer"] {
+  padding-top: 1.4rem !important;
+  padding-bottom: 3rem !important;
+  max-width: 1500px;
+}
+
+/* ---------------- sidebar ---------------- */
+[data-testid="stSidebar"] {
+  background: rgba(248, 251, 254, 0.92) !important;
+  border-right: 1px solid var(--card-border) !important;
+  backdrop-filter: blur(var(--glass-blur));
+}
+[data-testid="stSidebar"] .block-container { padding-top: 1.2rem !important; }
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2 { color: var(--text-0); }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"], [data-testid="stSidebar"] .stCaption { color: var(--text-2) !important; }
+
+/* ---------------- typography ---------------- */
+h1, h2, h3, h4, h5, h6, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 { color: var(--text-0); letter-spacing: -0.01em; }
+.stMarkdown p, .stMarkdown li { color: var(--text-1); line-height: 1.55; }
+a { color: var(--accent); }
+[data-testid="stCaptionContainer"], .stCaption, small { color: var(--text-2) !important; }
+.muted { color: var(--text-2) !important; font-size: 0.85rem; }
+
+/* ---------------- app header hero ---------------- */
+.hero {
+  padding: 24px 28px; border-radius: var(--radius); margin-bottom: 16px;
+  background: linear-gradient(120deg, #0e7fc4, #14a3d6);
+  border: 1px solid rgba(255,255,255,.25); box-shadow: var(--shadow);
+  background-size: 200% 200%; animation: heroShift 14s ease infinite;
+}
+.hero h1 { color: #fff; margin: 0 0 4px 0; font-size: 1.7rem; font-weight: 800; }
+.hero p { color: #eaf6ff; margin: 0; }
+
+/* ---------------- WEATHER HERO ---------------- */
+.wx-hero {
+  padding: 26px 30px; border-radius: 22px; margin: 8px 0 16px 0;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--card-border); backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--shadow-hi); animation: fadeInUp .5s ease both;
+}
+.wx-loc { font-size: 1.05rem; color: var(--text-1); font-weight: 700; letter-spacing: .2px; }
+.wx-time { color: var(--text-2); font-size: .82rem; margin-top: 2px; }
+.wx-temp-row { display: flex; align-items: center; gap: 20px; margin: 10px 0 6px 0; flex-wrap: wrap; }
+.wx-icon { font-size: 5rem; line-height: 1; filter: drop-shadow(0 6px 14px rgba(15,45,80,.20)); }
+.wx-temp { font-size: 4.6rem; font-weight: 900; color: var(--text-0); line-height: 1; letter-spacing: -2px; }
+.wx-cond { font-size: 1.18rem; color: var(--text-1); font-weight: 600; margin-top: 4px; }
+.wx-feels { color: var(--text-2); font-size: .95rem; margin-top: 4px; }
+.wx-hilo { color: var(--text-1); font-weight: 700; margin-left: 8px; }
+.wx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.wx-chip {
+  background: var(--card-2); border: 1px solid var(--card-border);
+  border-radius: 999px; padding: 6px 13px; font-size: .82rem; color: var(--text-1); white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease;
+}
+.wx-chip:hover { background: var(--accent-soft); border-color: var(--card-border-hi); }
+
+/* ---------------- hourly strip ---------------- */
+.wx-hourly { display: flex; overflow-x: auto; gap: 9px; padding-bottom: 10px; scrollbar-width: thin; }
+.wx-hourly::-webkit-scrollbar { height: 8px; }
+.wx-hourly::-webkit-scrollbar-thumb { background: rgba(30,120,180,.25); border-radius: 8px; }
+.wx-hour {
+  min-width: 84px; flex: 0 0 auto; text-align: center; padding: 13px 10px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--card-border); box-shadow: 0 4px 14px rgba(15,45,80,.07);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.wx-hour:hover { transform: translateY(-3px); border-color: var(--card-border-hi); box-shadow: var(--shadow); }
+.wx-hour .t { color: var(--text-2); font-size: .78rem; }
+.wx-hour .i { font-size: 1.6rem; margin: 7px 0; }
+.wx-hour .v { color: var(--text-0); font-weight: 800; }
+.wx-hour .p { color: var(--accent); font-size: .76rem; margin-top: 5px; }
+
+/* ---------------- daily forecast rows ---------------- */
+.wx-day {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 15px; border-radius: 13px; background: var(--card); border: 1px solid var(--card-border);
+  box-shadow: 0 4px 14px rgba(15,45,80,.06); margin-bottom: 8px;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.wx-day:hover { transform: translateX(3px); border-color: var(--card-border-hi); box-shadow: var(--shadow); }
+.wx-day .name { font-weight: 700; color: var(--text-0); min-width: 100px; }
+.wx-day .icon { font-size: 1.35rem; }
+.wx-day .pop { color: var(--accent); font-size: .85rem; min-width: 48px; text-align: center; }
+.wx-day .rng { font-weight: 800; min-width: 100px; text-align: right; color: var(--text-0); }
+.wx-day .lo { color: var(--text-2); font-weight: 600; }
+
+/* ---------------- metric cards ---------------- */
+[data-testid="stMetric"] {
+  background: var(--card) !important; border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius) !important; padding: 16px 18px !important;
+  box-shadow: 0 6px 18px rgba(15,45,80,.08); backdrop-filter: blur(8px);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+}
+[data-testid="stMetric"]:hover { transform: translateY(-3px); border-color: var(--card-border-hi) !important; box-shadow: var(--shadow-hi); }
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * { color: var(--text-2) !important; font-weight: 600 !important; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: var(--text-0) !important; font-weight: 800 !important; }
+[data-testid="stMetricDelta"] { font-weight: 700 !important; }
+
+/* custom metric grid */
+.wx-metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 11px; margin-top: 8px; }
+.wx-metric {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 15px 17px;
+  box-shadow: 0 4px 14px rgba(15,45,80,.06); transition: transform .2s ease, border-color .2s ease;
+}
+.wx-metric:hover { transform: translateY(-2px); border-color: var(--card-border-hi); }
+.wx-metric .k { color: var(--text-2); font-size: .76rem; text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+.wx-metric .v { color: var(--text-0); font-size: 1.3rem; font-weight: 800; margin-top: 5px; }
+.wx-metric .s { color: var(--text-2); font-size: .8rem; margin-top: 3px; }
+
+/* ---------------- section cards ---------------- */
+.section-card { background: var(--card); padding: 18px; border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,45,80,.05); }
+
+/* ---------------- buttons ---------------- */
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] button, [data-testid="stBaseButton-secondary"] {
+  border-radius: var(--radius-sm) !important; font-weight: 600 !important; border: 1px solid var(--card-border-hi) !important;
+  background: var(--card) !important; color: var(--accent) !important;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+.stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stFormSubmitButton"] button:hover {
+  transform: translateY(-1px); box-shadow: 0 8px 20px rgba(14,127,196,.20);
+  background: var(--accent-soft) !important; border-color: var(--accent) !important;
+}
+.stButton > button[kind="primary"], [data-testid="stBaseButton-primary"] {
+  background: linear-gradient(180deg, #14a3d6, #0e7fc4) !important; color: #fff !important; border-color: transparent !important;
+}
+
+/* ---------------- inputs ---------------- */
+[data-baseweb="input"], [data-baseweb="select"], [data-testid="stNumberInput"], .stTextInput, .stTextArea { border-radius: var(--radius-sm) !important; }
+[data-baseweb="input"], [data-baseweb="base-input"] { background: var(--card) !important; border-color: var(--card-border) !important; }
+[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label, label { color: var(--text-1) !important; font-weight: 600 !important; }
+[data-baseweb="select"] > div { background: var(--card) !important; border-color: var(--card-border) !important; color: var(--text-1) !important; }
+[data-testid="stSlider"] [data-baseweb="slider"] div { color: var(--accent); }
+
+/* ---------------- tabs (role=tab) ---------------- */
+[data-testid="stTabs"] [data-baseweb="tab-list"], [data-testid="stTabs"] [role="tablist"] { gap: 4px; border-bottom: 1px solid var(--card-border); }
+[data-testid="stTabs"] [data-baseweb="tab"], [data-testid="stTabs"] [role="tab"], [role="tab"] {
+  border-radius: 10px 10px 0 0 !important; padding: 10px 16px !important; font-weight: 600 !important; color: var(--text-2) !important;
+  background: transparent !important; transition: color .2s ease, background .2s ease !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab"]:hover, [data-testid="stTabs"] [role="tab"]:hover, [role="tab"]:hover { color: var(--text-0) !important; background: var(--accent-soft) !important; }
+[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"], [data-testid="stTabs"] [role="tab"][aria-selected="true"], [role="tab"][aria-selected="true"] { color: var(--accent) !important; background: var(--accent-soft) !important; }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"], [data-testid="stTabs"] [data-baseweb="tab-border"] { background: var(--accent) !important; }
+
+/* ---------------- alerts / notifications ---------------- */
+[data-testid="stAlert"], [data-testid="stNotification"], div[data-testid="stAlert"] {
+  border-radius: var(--radius) !important; border: 1px solid var(--card-border) !important; backdrop-filter: blur(8px); font-weight: 500;
+}
+
+/* ---------------- forms / expanders / dataframes ---------------- */
+[data-testid="stForm"] { background: var(--card) !important; border: 1px solid var(--card-border) !important; border-radius: var(--radius) !important; padding: 16px !important; }
+[data-testid="stExpander"], [data-testid="stExpanderDetails"], details { border: 1px solid var(--card-border) !important; border-radius: var(--radius-sm) !important; background: var(--card-2) !important; }
+[data-testid="stExpander"] summary { color: var(--text-1) !important; font-weight: 600 !important; }
+[data-testid="stDataFrame"], [data-testid="stTable"] { border-radius: var(--radius-sm) !important; overflow: hidden; border: 1px solid var(--card-border); }
+[data-testid="stCodeBlock"], .stCodeBlock, pre { border-radius: var(--radius-sm) !important; border: 1px solid var(--card-border); background: #0e1a2b !important; color: #e5eefb !important; }
+code { color: var(--accent); }
+
+/* ---------------- dividers ---------------- */
+[data-testid="stDivider"], hr { border-color: var(--card-border) !important; }
+
+/* ---------------- scrollbar ---------------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(30,120,180,.22); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(30,120,180,.4); }
+
+/* ---------------- lifelike animations ---------------- */
+@keyframes heroShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes appFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.stApp { animation: appFade .5s ease; }

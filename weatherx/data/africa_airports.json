@@ -1,0 +1,6992 @@
+[
+ {
+  "name": "Touat Cheikh Sidi Mohamed Belkebir Airport",
+  "city": "Adrar",
+  "country": "Algeria",
+  "iata": "AZR",
+  "icao": "DAUA",
+  "latitude": 27.8376,
+  "longitude": -0.18641,
+  "display": "Adrar, Algeria (AZR/DAUA)"
+ },
+ {
+  "name": "Ain Oussera Airport",
+  "city": "Ain Oussera",
+  "country": "Algeria",
+  "iata": null,
+  "icao": "DAAQ",
+  "latitude": 35.5254,
+  "longitude": 2.87871,
+  "display": "Ain Oussera, Algeria (DAAQ)"
+ },
+ {
+  "name": "Houari Boumediene Airport",
+  "city": "Algier",
+  "country": "Algeria",
+  "iata": "ALG",
+  "icao": "DAAG",
+  "latitude": 36.691,
+  "longitude": 3.21541,
+  "display": "Algier, Algeria (ALG/DAAG)"
+ },
+ {
+  "name": "Rabah Bitat Airport",
+  "city": "Annaba",
+  "country": "Algeria",
+  "iata": "AAE",
+  "icao": "DABB",
+  "latitude": 36.8222,
+  "longitude": 7.80917,
+  "display": "Annaba, Algeria (AAE/DABB)"
+ },
+ {
+  "name": "Batna Airport",
+  "city": "Batna",
+  "country": "Algeria",
+  "iata": "BLJ",
+  "icao": "DABT",
+  "latitude": 35.7521,
+  "longitude": 6.30859,
+  "display": "Batna, Algeria (BLJ/DABT)"
+ },
+ {
+  "name": "Soummam Airport",
+  "city": "Bejaja",
+  "country": "Algeria",
+  "iata": "BJA",
+  "icao": "DAAE",
+  "latitude": 36.712,
+  "longitude": 5.06992,
+  "display": "Bejaja, Algeria (BJA/DAAE)"
+ },
+ {
+  "name": "Biskra Airport",
+  "city": "Biskra",
+  "country": "Algeria",
+  "iata": "BSK",
+  "icao": "DAUB",
+  "latitude": 34.7933,
+  "longitude": 5.73823,
+  "display": "Biskra, Algeria (BSK/DAUB)"
+ },
+ {
+  "name": "Blida Airport",
+  "city": "Blida",
+  "country": "Algeria",
+  "iata": "QLD",
+  "icao": "DAAB",
+  "latitude": 36.5036,
+  "longitude": 2.81417,
+  "display": "Blida, Algeria (QLD/DAAB)"
+ },
+ {
+  "name": "Bordj Badji Mokhtar Airport",
+  "city": "Bordj Badji Mokhtar",
+  "country": "Algeria",
+  "iata": "BMW",
+  "icao": "DATM",
+  "latitude": 21.375,
+  "longitude": 0.92389,
+  "display": "Bordj Badji Mokhtar, Algeria (BMW/DATM)"
+ },
+ {
+  "name": "Bou Saada Airport",
+  "city": "Bou Saada",
+  "country": "Algeria",
+  "iata": "BUJ",
+  "icao": "DAAD",
+  "latitude": 35.3325,
+  "longitude": 4.20639,
+  "display": "Bou Saada, Algeria (BUJ/DAAD)"
+ },
+ {
+  "name": "Bou Sfer Airport",
+  "city": "Bou Sfer",
+  "country": "Algeria",
+  "iata": null,
+  "icao": "DAOE",
+  "latitude": 35.7354,
+  "longitude": -0.80539,
+  "display": "Bou Sfer, Algeria (DAOE)"
+ },
+ {
+  "name": "Boufarik Airport",
+  "city": "Boufarik",
+  "country": "Algeria",
+  "iata": null,
+  "icao": "DAAK",
+  "latitude": 36.5458,
+  "longitude": 2.87611,
+  "display": "Boufarik, Algeria (DAAK)"
+ },
+ {
+  "name": "Béchar Boudghene Ben Ali Lotfi Airport",
+  "city": "Béchar",
+  "country": "Algeria",
+  "iata": "CBH",
+  "icao": "DAOR",
+  "latitude": 31.6457,
+  "longitude": -2.26986,
+  "display": "Béchar, Algeria (CBH/DAOR)"
+ },
+ {
+  "name": "Mohamed Boudiaf International Airport",
+  "city": "Constantine",
+  "country": "Algeria",
+  "iata": "CZL",
+  "icao": "DABC",
+  "latitude": 36.276,
+  "longitude": 6.62039,
+  "display": "Constantine, Algeria (CZL/DABC)"
+ },
+ {
+  "name": "Djanet Inedbirene Airport",
+  "city": "Djanet",
+  "country": "Algeria",
+  "iata": "DJG",
+  "icao": "DAAJ",
+  "latitude": 24.2928,
+  "longitude": 9.45244,
+  "display": "Djanet, Algeria (DJG/DAAJ)"
+ },
+ {
+  "name": "Tsletsi Airport",
+  "city": "Djelfa",
+  "country": "Algeria",
+  "iata": "QDJ",
+  "icao": "DAFI",
+  "latitude": 34.6657,
+  "longitude": 3.351,
+  "display": "Djelfa, Algeria (QDJ/DAFI)"
+ },
+ {
+  "name": "Ech Cheliff Airport",
+  "city": "Ech-cheliff",
+  "country": "Algeria",
+  "iata": "CFK",
+  "icao": "DAOI",
+  "latitude": 36.2127,
+  "longitude": 1.33177,
+  "display": "Ech-cheliff, Algeria (CFK/DAOI)"
+ },
+ {
+  "name": "El Bayadh Airport",
+  "city": "El Bayadh",
+  "country": "Algeria",
+  "iata": "EBH",
+  "icao": "DAOY",
+  "latitude": 33.72167,
+  "longitude": 1.0925,
+  "display": "El Bayadh, Algeria (EBH/DAOY)"
+ },
+ {
+  "name": "El Golea Airport",
+  "city": "El Golea",
+  "country": "Algeria",
+  "iata": "ELG",
+  "icao": "DAUE",
+  "latitude": 30.5713,
+  "longitude": 2.85959,
+  "display": "El Golea, Algeria (ELG/DAUE)"
+ },
+ {
+  "name": "Noumérat - Moufdi Zakaria Airport",
+  "city": "Ghardaia",
+  "country": "Algeria",
+  "iata": "GHA",
+  "icao": "DAUG",
+  "latitude": 32.3841,
+  "longitude": 3.79411,
+  "display": "Ghardaia, Algeria (GHA/DAUG)"
+ },
+ {
+  "name": "Ghriss Airport",
+  "city": "Ghriss",
+  "country": "Algeria",
+  "iata": "MUW",
+  "icao": "DAOV",
+  "latitude": 35.2077,
+  "longitude": 0.14714,
+  "display": "Ghriss, Algeria (MUW/DAOV)"
+ },
+ {
+  "name": "Guemar Airport",
+  "city": "Guemar",
+  "country": "Algeria",
+  "iata": "ELU",
+  "icao": "DAUO",
+  "latitude": 33.5114,
+  "longitude": 6.77679,
+  "display": "Guemar, Algeria (ELU/DAUO)"
+ },
+ {
+  "name": "Oued Irara Airport",
+  "city": "Hassi Messaoud",
+  "country": "Algeria",
+  "iata": "HME",
+  "icao": "DAUH",
+  "latitude": 31.673,
+  "longitude": 6.14044,
+  "display": "Hassi Messaoud, Algeria (HME/DAUH)"
+ },
+ {
+  "name": "Illizi Takhamalt Airport",
+  "city": "Illizi",
+  "country": "Algeria",
+  "iata": "VVZ",
+  "icao": "DAAP",
+  "latitude": 26.7235,
+  "longitude": 8.62265,
+  "display": "Illizi, Algeria (VVZ/DAAP)"
+ },
+ {
+  "name": "In Salah Airport",
+  "city": "In Salah",
+  "country": "Algeria",
+  "iata": "INZ",
+  "icao": "DAUI",
+  "latitude": 27.251,
+  "longitude": 2.51202,
+  "display": "In Salah, Algeria (INZ/DAUI)"
+ },
+ {
+  "name": "Jijel Ferhat Abbas Airport",
+  "city": "Jijel",
+  "country": "Algeria",
+  "iata": "GJL",
+  "icao": "DAAV",
+  "latitude": 36.7951,
+  "longitude": 5.87361,
+  "display": "Jijel, Algeria (GJL/DAAV)"
+ },
+ {
+  "name": "Laghouat Airport",
+  "city": "Laghouat",
+  "country": "Algeria",
+  "iata": "LOO",
+  "icao": "DAUL",
+  "latitude": 33.7644,
+  "longitude": 2.92834,
+  "display": "Laghouat, Algeria (LOO/DAUL)"
+ },
+ {
+  "name": "Mecheria Airport",
+  "city": "Mecheria",
+  "country": "Algeria",
+  "iata": "MZW",
+  "icao": "DAAY",
+  "latitude": 33.5359,
+  "longitude": -0.24235,
+  "display": "Mecheria, Algeria (MZW/DAAY)"
+ },
+ {
+  "name": "Es Senia Airport",
+  "city": "Oran",
+  "country": "Algeria",
+  "iata": "ORN",
+  "icao": "DAOO",
+  "latitude": 35.6239,
+  "longitude": -0.62118,
+  "display": "Oran, Algeria (ORN/DAOO)"
+ },
+ {
+  "name": "Tafaraoui Airport",
+  "city": "Oran",
+  "country": "Algeria",
+  "iata": "TAF",
+  "icao": "DAOL",
+  "latitude": 35.5424,
+  "longitude": -0.53228,
+  "display": "Oran, Algeria (TAF/DAOL)"
+ },
+ {
+  "name": "Ain el Beida Airport",
+  "city": "Ouargla",
+  "country": "Algeria",
+  "iata": "OGX",
+  "icao": "DAUU",
+  "latitude": 31.9172,
+  "longitude": 5.41278,
+  "display": "Ouargla, Algeria (OGX/DAUU)"
+ },
+ {
+  "name": "Reggane Airport",
+  "city": "Reggan",
+  "country": "Algeria",
+  "iata": null,
+  "icao": "DAAN",
+  "latitude": 26.7101,
+  "longitude": 0.28565,
+  "display": "Reggan, Algeria (DAAN)"
+ },
+ {
+  "name": "Relizane Airport",
+  "city": "Relizane",
+  "country": "Algeria",
+  "iata": null,
+  "icao": "DAAZ",
+  "latitude": 35.7522,
+  "longitude": 0.62627,
+  "display": "Relizane, Algeria (DAAZ)"
+ },
+ {
+  "name": "Ain Arnat Airport",
+  "city": "Setif",
+  "country": "Algeria",
+  "iata": "QSF",
+  "icao": "DAAS",
+  "latitude": 36.1781,
+  "longitude": 5.32449,
+  "display": "Setif, Algeria (QSF/DAAS)"
+ },
+ {
+  "name": "Sidi Bel Abbes Airport",
+  "city": "Sidi Bel Abbes",
+  "country": "Algeria",
+  "iata": "BFW",
+  "icao": "DAOS",
+  "latitude": 35.1718,
+  "longitude": -0.59328,
+  "display": "Sidi Bel Abbes, Algeria (BFW/DAOS)"
+ },
+ {
+  "name": "Aguenar – Hadj Bey Akhamok Airport",
+  "city": "Tamanrasset",
+  "country": "Algeria",
+  "iata": "TMR",
+  "icao": "DAAT",
+  "latitude": 22.8115,
+  "longitude": 5.45108,
+  "display": "Tamanrasset, Algeria (TMR/DAAT)"
+ },
+ {
+  "name": "Cheikh Larbi Tébessi Airport",
+  "city": "Tebessa",
+  "country": "Algeria",
+  "iata": "TEE",
+  "icao": "DABS",
+  "latitude": 35.4316,
+  "longitude": 8.12072,
+  "display": "Tebessa, Algeria (TEE/DABS)"
+ },
+ {
+  "name": "Bou Chekif Airport",
+  "city": "Tiaret",
+  "country": "Algeria",
+  "iata": "TID",
+  "icao": "DAOB",
+  "latitude": 35.3411,
+  "longitude": 1.46315,
+  "display": "Tiaret, Algeria (TID/DAOB)"
+ },
+ {
+  "name": "Hassi R'Mel Airport",
+  "city": "Tilrempt",
+  "country": "Algeria",
+  "iata": "HRM",
+  "icao": "DAFH",
+  "latitude": 32.9304,
+  "longitude": 3.31154,
+  "display": "Tilrempt, Algeria (HRM/DAFH)"
+ },
+ {
+  "name": "Timimoun Airport",
+  "city": "Timimoun",
+  "country": "Algeria",
+  "iata": "TMX",
+  "icao": "DAUT",
+  "latitude": 29.2371,
+  "longitude": 0.27603,
+  "display": "Timimoun, Algeria (TMX/DAUT)"
+ },
+ {
+  "name": "Tindouf Airport",
+  "city": "Tindouf",
+  "country": "Algeria",
+  "iata": "TIN",
+  "icao": "DAOF",
+  "latitude": 27.7004,
+  "longitude": -8.1671,
+  "display": "Tindouf, Algeria (TIN/DAOF)"
+ },
+ {
+  "name": "Zenata – Messali El Hadj Airport",
+  "city": "Tlemcen",
+  "country": "Algeria",
+  "iata": "TLM",
+  "icao": "DAON",
+  "latitude": 35.0167,
+  "longitude": -1.45,
+  "display": "Tlemcen, Algeria (TLM/DAON)"
+ },
+ {
+  "name": "Touggourt Sidi Madhi Airport",
+  "city": "Touggourt",
+  "country": "Algeria",
+  "iata": "TGR",
+  "icao": "DAUK",
+  "latitude": 33.0678,
+  "longitude": 6.08867,
+  "display": "Touggourt, Algeria (TGR/DAUK)"
+ },
+ {
+  "name": "In Aménas Airport",
+  "city": "Zarzaitine",
+  "country": "Algeria",
+  "iata": "IAM",
+  "icao": "DAUZ",
+  "latitude": 28.0515,
+  "longitude": 9.64291,
+  "display": "Zarzaitine, Algeria (IAM/DAUZ)"
+ },
+ {
+  "name": "Benguela Airport",
+  "city": "Benguela",
+  "country": "Angola",
+  "iata": "BUG",
+  "icao": "FNBG",
+  "latitude": -12.609,
+  "longitude": 13.4037,
+  "display": "Benguela, Angola (BUG/FNBG)"
+ },
+ {
+  "name": "Cabinda Airport",
+  "city": "Cabinda",
+  "country": "Angola",
+  "iata": "CAB",
+  "icao": "FNCA",
+  "latitude": -5.59699,
+  "longitude": 12.1884,
+  "display": "Cabinda, Angola (CAB/FNCA)"
+ },
+ {
+  "name": "Catumbela Airport",
+  "city": "Catumbela",
+  "country": "Angola",
+  "iata": "CBT",
+  "icao": "FNCT",
+  "latitude": -12.4792,
+  "longitude": 13.4869,
+  "display": "Catumbela, Angola (CBT/FNCT)"
+ },
+ {
+  "name": "Dundo Airport",
+  "city": "Dundo",
+  "country": "Angola",
+  "iata": "DUE",
+  "icao": "FNDU",
+  "latitude": -7.40089,
+  "longitude": 20.8185,
+  "display": "Dundo, Angola (DUE/FNDU)"
+ },
+ {
+  "name": "Nova Lisboa Airport",
+  "city": "Huambo",
+  "country": "Angola",
+  "iata": "NOV",
+  "icao": "FNHU",
+  "latitude": -12.8089,
+  "longitude": 15.7605,
+  "display": "Huambo, Angola (NOV/FNHU)"
+ },
+ {
+  "name": "Capanda Airport",
+  "city": "Kapanda",
+  "country": "Angola",
+  "iata": "KNP",
+  "icao": "FNCP",
+  "latitude": -9.76937,
+  "longitude": 15.45532,
+  "display": "Kapanda, Angola (KNP/FNCP)"
+ },
+ {
+  "name": "Kuito Airport",
+  "city": "Kuito",
+  "country": "Angola",
+  "iata": "SVP",
+  "icao": "FNKU",
+  "latitude": -12.4046,
+  "longitude": 16.9474,
+  "display": "Kuito, Angola (SVP/FNKU)"
+ },
+ {
+  "name": "Lobito Airport",
+  "city": "Lobito",
+  "country": "Angola",
+  "iata": null,
+  "icao": "FNLB",
+  "latitude": -12.3712,
+  "longitude": 13.5366,
+  "display": "Lobito, Angola (FNLB)"
+ },
+ {
+  "name": "Quatro de Fevereiro Airport",
+  "city": "Luanda",
+  "country": "Angola",
+  "iata": "LAD",
+  "icao": "FNLU",
+  "latitude": -8.85837,
+  "longitude": 13.2312,
+  "display": "Luanda, Angola (LAD/FNLU)"
+ },
+ {
+  "name": "Lubango Airport",
+  "city": "Lubango",
+  "country": "Angola",
+  "iata": "SDD",
+  "icao": "FNUB",
+  "latitude": -14.9247,
+  "longitude": 13.575,
+  "display": "Lubango, Angola (SDD/FNUB)"
+ },
+ {
+  "name": "Lucapa Airport",
+  "city": "Lucapa",
+  "country": "Angola",
+  "iata": "LBZ",
+  "icao": "FNLK",
+  "latitude": -8.44573,
+  "longitude": 20.73209,
+  "display": "Lucapa, Angola (LBZ/FNLK)"
+ },
+ {
+  "name": "Luena Airport",
+  "city": "Luena",
+  "country": "Angola",
+  "iata": "LUO",
+  "icao": "FNUE",
+  "latitude": -11.7681,
+  "longitude": 19.8977,
+  "display": "Luena, Angola (LUO/FNUE)"
+ },
+ {
+  "name": "Mbanza Congo Airport",
+  "city": "M'banza-congo",
+  "country": "Angola",
+  "iata": "SSY",
+  "icao": "FNBC",
+  "latitude": -6.2699,
+  "longitude": 14.247,
+  "display": "M'banza-congo, Angola (SSY/FNBC)"
+ },
+ {
+  "name": "Malanje Airport",
+  "city": "Malanje",
+  "country": "Angola",
+  "iata": "MEG",
+  "icao": "FNMA",
+  "latitude": -9.52509,
+  "longitude": 16.3124,
+  "display": "Malanje, Angola (MEG/FNMA)"
+ },
+ {
+  "name": "Menongue Airport",
+  "city": "Menongue",
+  "country": "Angola",
+  "iata": "SPP",
+  "icao": "FNME",
+  "latitude": -14.6576,
+  "longitude": 17.7198,
+  "display": "Menongue, Angola (SPP/FNME)"
+ },
+ {
+  "name": "Namibe Airport",
+  "city": "Mocamedes",
+  "country": "Angola",
+  "iata": "MSZ",
+  "icao": "FNMO",
+  "latitude": -15.2612,
+  "longitude": 12.1468,
+  "display": "Mocamedes, Angola (MSZ/FNMO)"
+ },
+ {
+  "name": "Negage Airport",
+  "city": "Negage",
+  "country": "Angola",
+  "iata": "GXG",
+  "icao": "FNNG",
+  "latitude": -7.75451,
+  "longitude": 15.2877,
+  "display": "Negage, Angola (GXG/FNNG)"
+ },
+ {
+  "name": "Nzagi Airport",
+  "city": "Nzagi",
+  "country": "Angola",
+  "iata": "NZA",
+  "icao": "FNZG",
+  "latitude": -7.71694,
+  "longitude": 21.3582,
+  "display": "Nzagi, Angola (NZA/FNZG)"
+ },
+ {
+  "name": "Ngjiva Pereira Airport",
+  "city": "Ondjiva",
+  "country": "Angola",
+  "iata": "VPE",
+  "icao": "FNGI",
+  "latitude": -17.0435,
+  "longitude": 15.6838,
+  "display": "Ondjiva, Angola (VPE/FNGI)"
+ },
+ {
+  "name": "Porto Amboim Airport",
+  "city": "Porto Amboim",
+  "country": "Angola",
+  "iata": "PBN",
+  "icao": "FNPA",
+  "latitude": -10.722,
+  "longitude": 13.7655,
+  "display": "Porto Amboim, Angola (PBN/FNPA)"
+ },
+ {
+  "name": "Saurimo Airport",
+  "city": "Saurimo",
+  "country": "Angola",
+  "iata": "VHC",
+  "icao": "FNSA",
+  "latitude": -9.68907,
+  "longitude": 20.4319,
+  "display": "Saurimo, Angola (VHC/FNSA)"
+ },
+ {
+  "name": "Soyo Airport",
+  "city": "Soyo",
+  "country": "Angola",
+  "iata": "SZA",
+  "icao": "FNSO",
+  "latitude": -6.14109,
+  "longitude": 12.3718,
+  "display": "Soyo, Angola (SZA/FNSO)"
+ },
+ {
+  "name": "Sumbe Airport",
+  "city": "Sumbe",
+  "country": "Angola",
+  "iata": "NDD",
+  "icao": "FNSU",
+  "latitude": -11.1679,
+  "longitude": 13.8475,
+  "display": "Sumbe, Angola (NDD/FNSU)"
+ },
+ {
+  "name": "Uige Airport",
+  "city": "Uige",
+  "country": "Angola",
+  "iata": "UGO",
+  "icao": "FNUG",
+  "latitude": -7.60307,
+  "longitude": 15.0278,
+  "display": "Uige, Angola (UGO/FNUG)"
+ },
+ {
+  "name": "Xangongo Airport",
+  "city": "Xangongo",
+  "country": "Angola",
+  "iata": "XGN",
+  "icao": "FNXA",
+  "latitude": -16.7554,
+  "longitude": 14.9653,
+  "display": "Xangongo, Angola (XGN/FNXA)"
+ },
+ {
+  "name": "Cadjehoun Airport",
+  "city": "Cotonou",
+  "country": "Benin",
+  "iata": "COO",
+  "icao": "DBBB",
+  "latitude": 6.35723,
+  "longitude": 2.38435,
+  "display": "Cotonou, Benin (COO/DBBB)"
+ },
+ {
+  "name": "Kandi Airport",
+  "city": "Kandi",
+  "country": "Benin",
+  "iata": "KDC",
+  "icao": "DBBK",
+  "latitude": 11.14479,
+  "longitude": 2.94038,
+  "display": "Kandi, Benin (KDC/DBBK)"
+ },
+ {
+  "name": "Parakou Airport",
+  "city": "Parakou",
+  "country": "Benin",
+  "iata": "PKO",
+  "icao": "DBBP",
+  "latitude": 9.35769,
+  "longitude": 2.60968,
+  "display": "Parakou, Benin (PKO/DBBP)"
+ },
+ {
+  "name": "Delta Camp Airport",
+  "city": "Delta Camp",
+  "country": "Botswana",
+  "iata": null,
+  "icao": "FBDT",
+  "latitude": -19.5323,
+  "longitude": 23.0925,
+  "display": "Delta Camp, Botswana (FBDT)"
+ },
+ {
+  "name": "Francistown Airport",
+  "city": "Francistown",
+  "country": "Botswana",
+  "iata": "FRW",
+  "icao": "FBFT",
+  "latitude": -21.1596,
+  "longitude": 27.4745,
+  "display": "Francistown, Botswana (FRW/FBFT)"
+ },
+ {
+  "name": "Sir Seretse Khama International Airport",
+  "city": "Gaberone",
+  "country": "Botswana",
+  "iata": "GBE",
+  "icao": "FBSK",
+  "latitude": -24.5552,
+  "longitude": 25.9182,
+  "display": "Gaberone, Botswana (GBE/FBSK)"
+ },
+ {
+  "name": "Ghanzi Airport",
+  "city": "Ghanzi",
+  "country": "Botswana",
+  "iata": "GNZ",
+  "icao": "FBGZ",
+  "latitude": -21.6925,
+  "longitude": 21.6581,
+  "display": "Ghanzi, Botswana (GNZ/FBGZ)"
+ },
+ {
+  "name": "Jwaneng Airport",
+  "city": "Jwaneng",
+  "country": "Botswana",
+  "iata": "JWA",
+  "icao": "FBJW",
+  "latitude": -24.6023,
+  "longitude": 24.691,
+  "display": "Jwaneng, Botswana (JWA/FBJW)"
+ },
+ {
+  "name": "Kasane Airport",
+  "city": "Kasane",
+  "country": "Botswana",
+  "iata": "BBK",
+  "icao": "FBKE",
+  "latitude": -17.8329,
+  "longitude": 25.1624,
+  "display": "Kasane, Botswana (BBK/FBKE)"
+ },
+ {
+  "name": "Khwai River Lodge Airport",
+  "city": "Khwai River",
+  "country": "Botswana",
+  "iata": "KHW",
+  "icao": "FBKR",
+  "latitude": -19.15,
+  "longitude": 23.783,
+  "display": "Khwai River, Botswana (KHW/FBKR)"
+ },
+ {
+  "name": "Maun Airport",
+  "city": "Maun",
+  "country": "Botswana",
+  "iata": "MUB",
+  "icao": "FBMN",
+  "latitude": -19.9726,
+  "longitude": 23.4311,
+  "display": "Maun, Botswana (MUB/FBMN)"
+ },
+ {
+  "name": "Camp Okavango Airport",
+  "city": "Okavango Delta",
+  "country": "Botswana",
+  "iata": null,
+  "icao": "FBCO",
+  "latitude": -19.13112,
+  "longitude": 23.10251,
+  "display": "Okavango Delta, Botswana (FBCO)"
+ },
+ {
+  "name": "Orapa Airport",
+  "city": "Orapa",
+  "country": "Botswana",
+  "iata": "ORP",
+  "icao": "FBOR",
+  "latitude": -21.2667,
+  "longitude": 25.3167,
+  "display": "Orapa, Botswana (ORP/FBOR)"
+ },
+ {
+  "name": "Selebi Phikwe Airport",
+  "city": "Selebi-phikwe",
+  "country": "Botswana",
+  "iata": "PKW",
+  "icao": "FBSP",
+  "latitude": -22.0583,
+  "longitude": 27.8288,
+  "display": "Selebi-phikwe, Botswana (PKW/FBSP)"
+ },
+ {
+  "name": "Shakawe Airport",
+  "city": "Shakawe",
+  "country": "Botswana",
+  "iata": "SWX",
+  "icao": "FBSW",
+  "latitude": -18.3739,
+  "longitude": 21.8326,
+  "display": "Shakawe, Botswana (SWX/FBSW)"
+ },
+ {
+  "name": "Sua Pan Airport",
+  "city": "Sowa",
+  "country": "Botswana",
+  "iata": "SXN",
+  "icao": "FBSN",
+  "latitude": -20.5534,
+  "longitude": 26.1158,
+  "display": "Sowa, Botswana (SXN/FBSN)"
+ },
+ {
+  "name": "Hunda Airport",
+  "city": "Tubu Tree Camp",
+  "country": "Botswana",
+  "iata": null,
+  "icao": "FBHU",
+  "latitude": -19.2765,
+  "longitude": 22.47565,
+  "display": "Tubu Tree Camp, Botswana (FBHU)"
+ },
+ {
+  "name": "Limpopo Valley Airport",
+  "city": "Tuli Lodge",
+  "country": "Botswana",
+  "iata": "TLD",
+  "icao": "FBTL",
+  "latitude": -22.1892,
+  "longitude": 29.1269,
+  "display": "Tuli Lodge, Botswana (TLD/FBTL)"
+ },
+ {
+  "name": "Vumbura Airport",
+  "city": "Vumburu",
+  "country": "Botswana",
+  "iata": null,
+  "icao": "FBVM",
+  "latitude": -18.95539,
+  "longitude": 22.81453,
+  "display": "Vumburu, Botswana (FBVM)"
+ },
+ {
+  "name": "Bobo Dioulasso Airport",
+  "city": "Bobo-dioulasso",
+  "country": "Burkina Faso",
+  "iata": "BOY",
+  "icao": "DFOO",
+  "latitude": 11.1601,
+  "longitude": -4.33097,
+  "display": "Bobo-dioulasso, Burkina Faso (BOY/DFOO)"
+ },
+ {
+  "name": "Ouagadougou Airport",
+  "city": "Ouagadougou",
+  "country": "Burkina Faso",
+  "iata": "OUA",
+  "icao": "DFFD",
+  "latitude": 12.3532,
+  "longitude": -1.51242,
+  "display": "Ouagadougou, Burkina Faso (OUA/DFFD)"
+ },
+ {
+  "name": "Bujumbura International Airport",
+  "city": "Bujumbura",
+  "country": "Burundi",
+  "iata": "BJM",
+  "icao": "HBBA",
+  "latitude": -3.32402,
+  "longitude": 29.3185,
+  "display": "Bujumbura, Burundi (BJM/HBBA)"
+ },
+ {
+  "name": "Gitega Airport",
+  "city": "Gitega",
+  "country": "Burundi",
+  "iata": "GID",
+  "icao": "HBBE",
+  "latitude": -3.41721,
+  "longitude": 29.91131,
+  "display": "Gitega, Burundi (GID/HBBE)"
+ },
+ {
+  "name": "Bafoussam Airport",
+  "city": "Bafoussam",
+  "country": "Cameroon",
+  "iata": "BFX",
+  "icao": "FKKU",
+  "latitude": 5.53692,
+  "longitude": 10.3546,
+  "display": "Bafoussam, Cameroon (BFX/FKKU)"
+ },
+ {
+  "name": "Bamenda Airport",
+  "city": "Bamenda",
+  "country": "Cameroon",
+  "iata": "BPC",
+  "icao": "FKKV",
+  "latitude": 6.03924,
+  "longitude": 10.1226,
+  "display": "Bamenda, Cameroon (BPC/FKKV)"
+ },
+ {
+  "name": "Douala International Airport",
+  "city": "Douala",
+  "country": "Cameroon",
+  "iata": "DLA",
+  "icao": "FKKD",
+  "latitude": 4.00608,
+  "longitude": 9.71948,
+  "display": "Douala, Cameroon (DLA/FKKD)"
+ },
+ {
+  "name": "Foumban Nkounja Airport",
+  "city": "Foumban",
+  "country": "Cameroon",
+  "iata": "FOM",
+  "icao": "FKKM",
+  "latitude": 5.63692,
+  "longitude": 10.7508,
+  "display": "Foumban, Cameroon (FOM/FKKM)"
+ },
+ {
+  "name": "Garoua International Airport",
+  "city": "Garoua",
+  "country": "Cameroon",
+  "iata": "GOU",
+  "icao": "FKKR",
+  "latitude": 9.33589,
+  "longitude": 13.3701,
+  "display": "Garoua, Cameroon (GOU/FKKR)"
+ },
+ {
+  "name": "Salak Airport",
+  "city": "Maroua",
+  "country": "Cameroon",
+  "iata": "MVR",
+  "icao": "FKKL",
+  "latitude": 10.4514,
+  "longitude": 14.2574,
+  "display": "Maroua, Cameroon (MVR/FKKL)"
+ },
+ {
+  "name": "N'Gaoundéré Airport",
+  "city": "N'gaoundere",
+  "country": "Cameroon",
+  "iata": "NGE",
+  "icao": "FKKN",
+  "latitude": 7.35701,
+  "longitude": 13.5592,
+  "display": "N'gaoundere, Cameroon (NGE/FKKN)"
+ },
+ {
+  "name": "Tiko Airport",
+  "city": "Tiko",
+  "country": "Cameroon",
+  "iata": "TKC",
+  "icao": "FKKC",
+  "latitude": 4.08919,
+  "longitude": 9.36053,
+  "display": "Tiko, Cameroon (TKC/FKKC)"
+ },
+ {
+  "name": "Yaoundé Airport",
+  "city": "Yaounde",
+  "country": "Cameroon",
+  "iata": "YAO",
+  "icao": "FKKY",
+  "latitude": 3.83604,
+  "longitude": 11.5235,
+  "display": "Yaounde, Cameroon (YAO/FKKY)"
+ },
+ {
+  "name": "Yaoundé Nsimalen International Airport",
+  "city": "Yaounde",
+  "country": "Cameroon",
+  "iata": "NSI",
+  "icao": "FKYS",
+  "latitude": 3.72256,
+  "longitude": 11.5533,
+  "display": "Yaounde, Cameroon (NSI/FKYS)"
+ },
+ {
+  "name": "Amílcar Cabral International Airport",
+  "city": "Amilcar Cabral",
+  "country": "Cape Verde",
+  "iata": "SID",
+  "icao": "GVAC",
+  "latitude": 16.7414,
+  "longitude": -22.9494,
+  "display": "Amilcar Cabral, Cape Verde (SID/GVAC)"
+ },
+ {
+  "name": "Rabil Airport",
+  "city": "Boa Vista",
+  "country": "Cape Verde",
+  "iata": "BVC",
+  "icao": "GVBA",
+  "latitude": 16.1365,
+  "longitude": -22.8889,
+  "display": "Boa Vista, Cape Verde (BVC/GVBA)"
+ },
+ {
+  "name": "Maio Airport",
+  "city": "Maio",
+  "country": "Cape Verde",
+  "iata": "MMO",
+  "icao": "GVMA",
+  "latitude": 15.1559,
+  "longitude": -23.2137,
+  "display": "Maio, Cape Verde (MMO/GVMA)"
+ },
+ {
+  "name": "Praia International Airport",
+  "city": "Praia, Santiago Island",
+  "country": "Cape Verde",
+  "iata": "RAI",
+  "icao": "GVNP",
+  "latitude": 14.9245,
+  "longitude": -23.4935,
+  "display": "Praia, Santiago Island, Cape Verde (RAI/GVNP)"
+ },
+ {
+  "name": "São Filipe Airport",
+  "city": "Sao Filipe, Fogo Island",
+  "country": "Cape Verde",
+  "iata": "SFL",
+  "icao": "GVSF",
+  "latitude": 14.885,
+  "longitude": -24.48,
+  "display": "Sao Filipe, Fogo Island, Cape Verde (SFL/GVSF)"
+ },
+ {
+  "name": "Preguiça Airport",
+  "city": "Sao Nocolau Island",
+  "country": "Cape Verde",
+  "iata": "SNE",
+  "icao": "GVSN",
+  "latitude": 16.5884,
+  "longitude": -24.2847,
+  "display": "Sao Nocolau Island, Cape Verde (SNE/GVSN)"
+ },
+ {
+  "name": "São Pedro Airport",
+  "city": "Sao Vicente Island",
+  "country": "Cape Verde",
+  "iata": "VXE",
+  "icao": "GVSV",
+  "latitude": 16.8332,
+  "longitude": -25.0553,
+  "display": "Sao Vicente Island, Cape Verde (VXE/GVSV)"
+ },
+ {
+  "name": "Bangui M'Poko International Airport",
+  "city": "Bangui",
+  "country": "Central African Republic",
+  "iata": "BGF",
+  "icao": "FEFF",
+  "latitude": 4.39848,
+  "longitude": 18.5188,
+  "display": "Bangui, Central African Republic (BGF/FEFF)"
+ },
+ {
+  "name": "Berbérati Airport",
+  "city": "Berberati",
+  "country": "Central African Republic",
+  "iata": "BBT",
+  "icao": "FEFT",
+  "latitude": 4.22158,
+  "longitude": 15.7864,
+  "display": "Berberati, Central African Republic (BBT/FEFT)"
+ },
+ {
+  "name": "Abeche Airport",
+  "city": "Abeche",
+  "country": "Chad",
+  "iata": "AEH",
+  "icao": "FTTC",
+  "latitude": 13.847,
+  "longitude": 20.8443,
+  "display": "Abeche, Chad (AEH/FTTC)"
+ },
+ {
+  "name": "Am Timan Airport",
+  "city": "Am Timan",
+  "country": "Chad",
+  "iata": "AMC",
+  "icao": "FTTN",
+  "latitude": 11.034,
+  "longitude": 20.274,
+  "display": "Am Timan, Chad (AMC/FTTN)"
+ },
+ {
+  "name": "Faya Largeau Airport",
+  "city": "Faya-largeau",
+  "country": "Chad",
+  "iata": "FYT",
+  "icao": "FTTY",
+  "latitude": 17.9171,
+  "longitude": 19.1111,
+  "display": "Faya-largeau, Chad (FYT/FTTY)"
+ },
+ {
+  "name": "Moundou Airport",
+  "city": "Moundou",
+  "country": "Chad",
+  "iata": "MQQ",
+  "icao": "FTTD",
+  "latitude": 8.62441,
+  "longitude": 16.0714,
+  "display": "Moundou, Chad (MQQ/FTTD)"
+ },
+ {
+  "name": "N'Djamena International Airport",
+  "city": "N'djamena",
+  "country": "Chad",
+  "iata": "NDJ",
+  "icao": "FTTJ",
+  "latitude": 12.1337,
+  "longitude": 15.034,
+  "display": "N'djamena, Chad (NDJ/FTTJ)"
+ },
+ {
+  "name": "Sarh Airport",
+  "city": "Sarh",
+  "country": "Chad",
+  "iata": "SRH",
+  "icao": "FTTA",
+  "latitude": 9.14444,
+  "longitude": 18.3744,
+  "display": "Sarh, Chad (SRH/FTTA)"
+ },
+ {
+  "name": "Ouani Airport",
+  "city": "Anjouan",
+  "country": "Comoros",
+  "iata": "AJN",
+  "icao": "FMCV",
+  "latitude": -12.1317,
+  "longitude": 44.4303,
+  "display": "Anjouan, Comoros (AJN/FMCV)"
+ },
+ {
+  "name": "Mohéli Bandar Es Eslam Airport",
+  "city": "Moheli",
+  "country": "Comoros",
+  "iata": "NWA",
+  "icao": "FMCI",
+  "latitude": -12.2981,
+  "longitude": 43.7664,
+  "display": "Moheli, Comoros (NWA/FMCI)"
+ },
+ {
+  "name": "Iconi Airport",
+  "city": "Moroni",
+  "country": "Comoros",
+  "iata": "YVA",
+  "icao": "FMCN",
+  "latitude": -11.7108,
+  "longitude": 43.2439,
+  "display": "Moroni, Comoros (YVA/FMCN)"
+ },
+ {
+  "name": "Prince Said Ibrahim International Airport",
+  "city": "Moroni",
+  "country": "Comoros",
+  "iata": "HAH",
+  "icao": "FMCH",
+  "latitude": -11.5337,
+  "longitude": 43.2719,
+  "display": "Moroni, Comoros (HAH/FMCH)"
+ },
+ {
+  "name": "Port Bouet Airport",
+  "city": "Abidjan",
+  "country": "Cote d'Ivoire",
+  "iata": "ABJ",
+  "icao": "DIAP",
+  "latitude": 5.26139,
+  "longitude": -3.92629,
+  "display": "Abidjan, Cote d'Ivoire (ABJ/DIAP)"
+ },
+ {
+  "name": "Bouaké Airport",
+  "city": "Bouake",
+  "country": "Cote d'Ivoire",
+  "iata": "BYK",
+  "icao": "DIBK",
+  "latitude": 7.7388,
+  "longitude": -5.07367,
+  "display": "Bouake, Cote d'Ivoire (BYK/DIBK)"
+ },
+ {
+  "name": "Daloa Airport",
+  "city": "Daloa",
+  "country": "Cote d'Ivoire",
+  "iata": "DJO",
+  "icao": "DIDL",
+  "latitude": 6.79281,
+  "longitude": -6.47319,
+  "display": "Daloa, Cote d'Ivoire (DJO/DIDL)"
+ },
+ {
+  "name": "Korhogo Airport",
+  "city": "Korhogo",
+  "country": "Cote d'Ivoire",
+  "iata": "HGO",
+  "icao": "DIKO",
+  "latitude": 9.38718,
+  "longitude": -5.55666,
+  "display": "Korhogo, Cote d'Ivoire (HGO/DIKO)"
+ },
+ {
+  "name": "Man Airport",
+  "city": "Man",
+  "country": "Cote d'Ivoire",
+  "iata": "MJC",
+  "icao": "DIMN",
+  "latitude": 7.27207,
+  "longitude": -7.58736,
+  "display": "Man, Cote d'Ivoire (MJC/DIMN)"
+ },
+ {
+  "name": "Odienne Airport",
+  "city": "Odienne",
+  "country": "Cote d'Ivoire",
+  "iata": "KEO",
+  "icao": "DIOD",
+  "latitude": 9.5,
+  "longitude": -7.567,
+  "display": "Odienne, Cote d'Ivoire (KEO/DIOD)"
+ },
+ {
+  "name": "San Pedro Airport",
+  "city": "San Pedro",
+  "country": "Cote d'Ivoire",
+  "iata": "SPY",
+  "icao": "DISP",
+  "latitude": 4.74672,
+  "longitude": -6.66082,
+  "display": "San Pedro, Cote d'Ivoire (SPY/DISP)"
+ },
+ {
+  "name": "Yamoussoukro Airport",
+  "city": "Yamoussoukro",
+  "country": "Cote d'Ivoire",
+  "iata": "ASK",
+  "icao": "DIYO",
+  "latitude": 6.90317,
+  "longitude": -5.36558,
+  "display": "Yamoussoukro, Cote d'Ivoire (ASK/DIYO)"
+ },
+ {
+  "name": "Djibouti-Ambouli Airport",
+  "city": "Djibouti",
+  "country": "Djibouti",
+  "iata": "JIB",
+  "icao": "HDAM",
+  "latitude": 11.5473,
+  "longitude": 43.1595,
+  "display": "Djibouti, Djibouti (JIB/HDAM)"
+ },
+ {
+  "name": "Obock Airport",
+  "city": "Obock",
+  "country": "Djibouti",
+  "iata": "OBC",
+  "icao": "HDOB",
+  "latitude": 11.967,
+  "longitude": 43.267,
+  "display": "Obock, Djibouti (OBC/HDOB)"
+ },
+ {
+  "name": "Tadjoura Airport",
+  "city": "Tadjoura",
+  "country": "Djibouti",
+  "iata": "TDJ",
+  "icao": "HDTJ",
+  "latitude": 11.783,
+  "longitude": 42.917,
+  "display": "Tadjoura, Djibouti (TDJ/HDTJ)"
+ },
+ {
+  "name": "Abu Simbel Airport",
+  "city": "Abu Simbel",
+  "country": "Egypt",
+  "iata": "ABS",
+  "icao": "HEBL",
+  "latitude": 22.376,
+  "longitude": 31.6117,
+  "display": "Abu Simbel, Egypt (ABS/HEBL)"
+ },
+ {
+  "name": "Borg El Arab International Airport",
+  "city": "Alexandria",
+  "country": "Egypt",
+  "iata": "HBE",
+  "icao": "HEBA",
+  "latitude": 30.9177,
+  "longitude": 29.6964,
+  "display": "Alexandria, Egypt (HBE/HEBA)"
+ },
+ {
+  "name": "El Nouzha Airport",
+  "city": "Alexandria",
+  "country": "Egypt",
+  "iata": "ALY",
+  "icao": "HEAX",
+  "latitude": 31.1839,
+  "longitude": 29.9489,
+  "display": "Alexandria, Egypt (ALY/HEAX)"
+ },
+ {
+  "name": "Aswan International Airport",
+  "city": "Aswan",
+  "country": "Egypt",
+  "iata": "ASW",
+  "icao": "HESN",
+  "latitude": 23.9644,
+  "longitude": 32.82,
+  "display": "Aswan, Egypt (ASW/HESN)"
+ },
+ {
+  "name": "Assiut International Airport",
+  "city": "Asyut",
+  "country": "Egypt",
+  "iata": "ATZ",
+  "icao": "HEAT",
+  "latitude": 27.0465,
+  "longitude": 31.012,
+  "display": "Asyut, Egypt (ATZ/HEAT)"
+ },
+ {
+  "name": "Beni Suef Air Base",
+  "city": "Beni Suef",
+  "country": "Egypt",
+  "iata": null,
+  "icao": "HEBS",
+  "latitude": 29.2083,
+  "longitude": 31.0166,
+  "display": "Beni Suef, Egypt (HEBS)"
+ },
+ {
+  "name": "Almaza Air Force Base",
+  "city": "Cairo",
+  "country": "Egypt",
+  "iata": null,
+  "icao": "HEAZ",
+  "latitude": 30.0918,
+  "longitude": 31.36,
+  "display": "Cairo, Egypt (HEAZ)"
+ },
+ {
+  "name": "Cairo International Airport",
+  "city": "Cairo",
+  "country": "Egypt",
+  "iata": "CAI",
+  "icao": "HECA",
+  "latitude": 30.1219,
+  "longitude": 31.4056,
+  "display": "Cairo, Egypt (CAI/HECA)"
+ },
+ {
+  "name": "Cairo West Airport",
+  "city": "Cairo",
+  "country": "Egypt",
+  "iata": "CWE",
+  "icao": "HECW",
+  "latitude": 30.1164,
+  "longitude": 30.9154,
+  "display": "Cairo, Egypt (CWE/HECW)"
+ },
+ {
+  "name": "El Alamein International Airport",
+  "city": "Dabaa City",
+  "country": "Egypt",
+  "iata": "DBB",
+  "icao": "HEAL",
+  "latitude": 30.9245,
+  "longitude": 28.4614,
+  "display": "Dabaa City, Egypt (DBB/HEAL)"
+ },
+ {
+  "name": "El Arish International Airport",
+  "city": "El Arish",
+  "country": "Egypt",
+  "iata": "AAC",
+  "icao": "HEAR",
+  "latitude": 31.0733,
+  "longitude": 33.8358,
+  "display": "El Arish, Egypt (AAC/HEAR)"
+ },
+ {
+  "name": "El Gora Airport",
+  "city": "El Gorah",
+  "country": "Egypt",
+  "iata": "EGH",
+  "icao": "HEGR",
+  "latitude": 31.06856,
+  "longitude": 34.12963,
+  "display": "El Gorah, Egypt (EGH/HEGR)"
+ },
+ {
+  "name": "El Tor Airport",
+  "city": "El-tor",
+  "country": "Egypt",
+  "iata": "ELT",
+  "icao": "HETR",
+  "latitude": 28.209,
+  "longitude": 33.6455,
+  "display": "El-tor, Egypt (ELT/HETR)"
+ },
+ {
+  "name": "Hurghada International Airport",
+  "city": "Hurghada",
+  "country": "Egypt",
+  "iata": "HRG",
+  "icao": "HEGN",
+  "latitude": 27.1783,
+  "longitude": 33.7994,
+  "display": "Hurghada, Egypt (HRG/HEGN)"
+ },
+ {
+  "name": "Jiyanklis Air Base",
+  "city": "Jiyanklis",
+  "country": "Egypt",
+  "iata": null,
+  "icao": "HEGS",
+  "latitude": 30.8198,
+  "longitude": 30.1912,
+  "display": "Jiyanklis, Egypt (HEGS)"
+ },
+ {
+  "name": "Luxor International Airport",
+  "city": "Luxor",
+  "country": "Egypt",
+  "iata": "LXR",
+  "icao": "HELX",
+  "latitude": 25.671,
+  "longitude": 32.7066,
+  "display": "Luxor, Egypt (LXR/HELX)"
+ },
+ {
+  "name": "Marsa Alam International Airport",
+  "city": "Marsa Alam",
+  "country": "Egypt",
+  "iata": "RMF",
+  "icao": "HEMA",
+  "latitude": 25.5571,
+  "longitude": 34.5837,
+  "display": "Marsa Alam, Egypt (RMF/HEMA)"
+ },
+ {
+  "name": "Mersa Matruh Airport",
+  "city": "Mersa-matruh",
+  "country": "Egypt",
+  "iata": "MUH",
+  "icao": "HEMM",
+  "latitude": 31.3254,
+  "longitude": 27.2217,
+  "display": "Mersa-matruh, Egypt (MUH/HEMM)"
+ },
+ {
+  "name": "Port Said Airport",
+  "city": "Port Said",
+  "country": "Egypt",
+  "iata": "PSD",
+  "icao": "HEPS",
+  "latitude": 31.2794,
+  "longitude": 32.24,
+  "display": "Port Said, Egypt (PSD/HEPS)"
+ },
+ {
+  "name": "Sharm El Sheikh International Airport",
+  "city": "Sharm El Sheikh",
+  "country": "Egypt",
+  "iata": "SSH",
+  "icao": "HESH",
+  "latitude": 27.9773,
+  "longitude": 34.395,
+  "display": "Sharm El Sheikh, Egypt (SSH/HESH)"
+ },
+ {
+  "name": "Shark El Oweinat International Airport",
+  "city": "Sharq Al-Owainat",
+  "country": "Egypt",
+  "iata": "GSQ",
+  "icao": "HEOW",
+  "latitude": 22.5857,
+  "longitude": 28.7166,
+  "display": "Sharq Al-Owainat, Egypt (GSQ/HEOW)"
+ },
+ {
+  "name": "Sohag International Airport",
+  "city": "Sohag",
+  "country": "Egypt",
+  "iata": "HMB",
+  "icao": "HEMK",
+  "latitude": 26.34278,
+  "longitude": 31.74278,
+  "display": "Sohag, Egypt (HMB/HEMK)"
+ },
+ {
+  "name": "St Catherine International Airport",
+  "city": "St. Catherine",
+  "country": "Egypt",
+  "iata": "SKV",
+  "icao": "HESC",
+  "latitude": 28.6853,
+  "longitude": 34.0625,
+  "display": "St. Catherine, Egypt (SKV/HESC)"
+ },
+ {
+  "name": "Taba International Airport",
+  "city": "Taba",
+  "country": "Egypt",
+  "iata": "TCP",
+  "icao": "HETB",
+  "latitude": 29.5878,
+  "longitude": 34.7781,
+  "display": "Taba, Egypt (TCP/HETB)"
+ },
+ {
+  "name": "Bata Airport",
+  "city": "Bata",
+  "country": "Equatorial Guinea",
+  "iata": "BSG",
+  "icao": "FGBT",
+  "latitude": 1.90547,
+  "longitude": 9.80568,
+  "display": "Bata, Equatorial Guinea (BSG/FGBT)"
+ },
+ {
+  "name": "Malabo Airport",
+  "city": "Malabo",
+  "country": "Equatorial Guinea",
+  "iata": "SSG",
+  "icao": "FGSL",
+  "latitude": 3.75527,
+  "longitude": 8.70872,
+  "display": "Malabo, Equatorial Guinea (SSG/FGSL)"
+ },
+ {
+  "name": "Annobón Airport",
+  "city": "San Antonio de Pale",
+  "country": "Equatorial Guinea",
+  "iata": "NBN",
+  "icao": "FGAB",
+  "latitude": -1.41028,
+  "longitude": 5.62194,
+  "display": "San Antonio de Pale, Equatorial Guinea (NBN/FGAB)"
+ },
+ {
+  "name": "Asmara International Airport",
+  "city": "Asmara",
+  "country": "Eritrea",
+  "iata": "ASM",
+  "icao": "HHAS",
+  "latitude": 15.2919,
+  "longitude": 38.9107,
+  "display": "Asmara, Eritrea (ASM/HHAS)"
+ },
+ {
+  "name": "Assab International Airport",
+  "city": "Assab",
+  "country": "Eritrea",
+  "iata": "ASA",
+  "icao": "HHSB",
+  "latitude": 13.0718,
+  "longitude": 42.645,
+  "display": "Assab, Eritrea (ASA/HHSB)"
+ },
+ {
+  "name": "Massawa International Airport",
+  "city": "Massawa",
+  "country": "Eritrea",
+  "iata": "MSW",
+  "icao": "HHMS",
+  "latitude": 15.67,
+  "longitude": 39.3701,
+  "display": "Massawa, Eritrea (MSW/HHMS)"
+ },
+ {
+  "name": "Addis Ababa Bole International Airport",
+  "city": "Addis Ababa",
+  "country": "Ethiopia",
+  "iata": "ADD",
+  "icao": "HAAB",
+  "latitude": 8.97789,
+  "longitude": 38.7993,
+  "display": "Addis Ababa, Ethiopia (ADD/HAAB)"
+ },
+ {
+  "name": "Lideta Army Airport",
+  "city": "Addis Ababa",
+  "country": "Ethiopia",
+  "iata": null,
+  "icao": "HAAL",
+  "latitude": 9.00369,
+  "longitude": 38.7255,
+  "display": "Addis Ababa, Ethiopia (HAAL)"
+ },
+ {
+  "name": "Arba Minch Airport",
+  "city": "Arba Minch",
+  "country": "Ethiopia",
+  "iata": "AMH",
+  "icao": "HAAM",
+  "latitude": 6.03939,
+  "longitude": 37.5905,
+  "display": "Arba Minch, Ethiopia (AMH/HAAM)"
+ },
+ {
+  "name": "Asosa Airport",
+  "city": "Asosa",
+  "country": "Ethiopia",
+  "iata": "ASO",
+  "icao": "HASO",
+  "latitude": 10.0185,
+  "longitude": 34.5863,
+  "display": "Asosa, Ethiopia (ASO/HASO)"
+ },
+ {
+  "name": "Awassa Airport",
+  "city": "Awasa",
+  "country": "Ethiopia",
+  "iata": "AWA",
+  "icao": "HALA",
+  "latitude": 7.067,
+  "longitude": 38.5,
+  "display": "Awasa, Ethiopia (AWA/HALA)"
+ },
+ {
+  "name": "Axum Airport",
+  "city": "Axum",
+  "country": "Ethiopia",
+  "iata": "AXU",
+  "icao": "HAAX",
+  "latitude": 14.1468,
+  "longitude": 38.7728,
+  "display": "Axum, Ethiopia (AXU/HAAX)"
+ },
+ {
+  "name": "Baco Airport",
+  "city": "Baco",
+  "country": "Ethiopia",
+  "iata": "BCO",
+  "icao": "HABC",
+  "latitude": 5.78287,
+  "longitude": 36.562,
+  "display": "Baco, Ethiopia (BCO/HABC)"
+ },
+ {
+  "name": "Bahir Dar Airport",
+  "city": "Bahar Dar",
+  "country": "Ethiopia",
+  "iata": "BJR",
+  "icao": "HABD",
+  "latitude": 11.6081,
+  "longitude": 37.3216,
+  "display": "Bahar Dar, Ethiopia (BJR/HABD)"
+ },
+ {
+  "name": "Beica Airport",
+  "city": "Beica",
+  "country": "Ethiopia",
+  "iata": "BEI",
+  "icao": "HABE",
+  "latitude": 9.38639,
+  "longitude": 34.5219,
+  "display": "Beica, Ethiopia (BEI/HABE)"
+ },
+ {
+  "name": "Debra Marcos Airport",
+  "city": "Debre Marqos",
+  "country": "Ethiopia",
+  "iata": "DBM",
+  "icao": "HADM",
+  "latitude": 10.35,
+  "longitude": 37.717,
+  "display": "Debre Marqos, Ethiopia (DBM/HADM)"
+ },
+ {
+  "name": "Debre Tabor Airport",
+  "city": "Debre Tabor",
+  "country": "Ethiopia",
+  "iata": "DBT",
+  "icao": "HADT",
+  "latitude": 11.967,
+  "longitude": 38.0,
+  "display": "Debre Tabor, Ethiopia (DBT/HADT)"
+ },
+ {
+  "name": "Harar Meda Airport",
+  "city": "Debre Zeyit",
+  "country": "Ethiopia",
+  "iata": "QHR",
+  "icao": "HAHM",
+  "latitude": 8.7163,
+  "longitude": 39.0059,
+  "display": "Debre Zeyit, Ethiopia (QHR/HAHM)"
+ },
+ {
+  "name": "Dembidollo Airport",
+  "city": "Dembidollo",
+  "country": "Ethiopia",
+  "iata": "DEM",
+  "icao": "HADD",
+  "latitude": 8.554,
+  "longitude": 34.858,
+  "display": "Dembidollo, Ethiopia (DEM/HADD)"
+ },
+ {
+  "name": "Combolcha Airport",
+  "city": "Dessie",
+  "country": "Ethiopia",
+  "iata": "DSE",
+  "icao": "HADC",
+  "latitude": 11.0825,
+  "longitude": 39.7114,
+  "display": "Dessie, Ethiopia (DSE/HADC)"
+ },
+ {
+  "name": "Aba Tenna Dejazmach Yilma International Airport",
+  "city": "Dire Dawa",
+  "country": "Ethiopia",
+  "iata": "DIR",
+  "icao": "HADR",
+  "latitude": 9.6247,
+  "longitude": 41.8542,
+  "display": "Dire Dawa, Ethiopia (DIR/HADR)"
+ },
+ {
+  "name": "Gambella Airport",
+  "city": "Gambella",
+  "country": "Ethiopia",
+  "iata": "GMB",
+  "icao": "HAGM",
+  "latitude": 8.12876,
+  "longitude": 34.5631,
+  "display": "Gambella, Ethiopia (GMB/HAGM)"
+ },
+ {
+  "name": "Robe Airport",
+  "city": "Goba",
+  "country": "Ethiopia",
+  "iata": "GOB",
+  "icao": "HAGB",
+  "latitude": 7.11606,
+  "longitude": 40.0463,
+  "display": "Goba, Ethiopia (GOB/HAGB)"
+ },
+ {
+  "name": "Gode Airport",
+  "city": "Gode",
+  "country": "Ethiopia",
+  "iata": "GDE",
+  "icao": "HAGO",
+  "latitude": 5.93513,
+  "longitude": 43.5786,
+  "display": "Gode, Ethiopia (GDE/HAGO)"
+ },
+ {
+  "name": "Gonder Airport",
+  "city": "Gondar",
+  "country": "Ethiopia",
+  "iata": "GDQ",
+  "icao": "HAGN",
+  "latitude": 12.5199,
+  "longitude": 37.434,
+  "display": "Gondar, Ethiopia (GDQ/HAGN)"
+ },
+ {
+  "name": "Gore Airport",
+  "city": "Gore",
+  "country": "Ethiopia",
+  "iata": "GOR",
+  "icao": "HAGR",
+  "latitude": 8.1614,
+  "longitude": 35.5529,
+  "display": "Gore, Ethiopia (GOR/HAGR)"
+ },
+ {
+  "name": "Humera Airport",
+  "city": "Humera",
+  "country": "Ethiopia",
+  "iata": "HUE",
+  "icao": "HAHU",
+  "latitude": 14.25,
+  "longitude": 36.583,
+  "display": "Humera, Ethiopia (HUE/HAHU)"
+ },
+ {
+  "name": "Wilwal International Airport",
+  "city": "Jijiga",
+  "country": "Ethiopia",
+  "iata": "JIJ",
+  "icao": "HAJJ",
+  "latitude": 9.3325,
+  "longitude": 42.9121,
+  "display": "Jijiga, Ethiopia (JIJ/HAJJ)"
+ },
+ {
+  "name": "Jimma Airport",
+  "city": "Jimma",
+  "country": "Ethiopia",
+  "iata": "JIM",
+  "icao": "HAJM",
+  "latitude": 7.66609,
+  "longitude": 36.8166,
+  "display": "Jimma, Ethiopia (JIM/HAJM)"
+ },
+ {
+  "name": "Kabri Dehar Airport",
+  "city": "Kabri Dehar",
+  "country": "Ethiopia",
+  "iata": "ABK",
+  "icao": "HAKD",
+  "latitude": 6.734,
+  "longitude": 44.253,
+  "display": "Kabri Dehar, Ethiopia (ABK/HAKD)"
+ },
+ {
+  "name": "Lalibella Airport",
+  "city": "Lalibella",
+  "country": "Ethiopia",
+  "iata": "LLI",
+  "icao": "HALL",
+  "latitude": 11.975,
+  "longitude": 38.98,
+  "display": "Lalibella, Ethiopia (LLI/HALL)"
+ },
+ {
+  "name": "Mekele Airport",
+  "city": "Makale",
+  "country": "Ethiopia",
+  "iata": "MQX",
+  "icao": "HAMK",
+  "latitude": 13.4674,
+  "longitude": 39.5335,
+  "display": "Makale, Ethiopia (MQX/HAMK)"
+ },
+ {
+  "name": "Mekane Selam Airport",
+  "city": "Mekane Selam",
+  "country": "Ethiopia",
+  "iata": "MKS",
+  "icao": "HAMA",
+  "latitude": 10.7254,
+  "longitude": 38.7415,
+  "display": "Mekane Selam, Ethiopia (MKS/HAMA)"
+ },
+ {
+  "name": "Mizan Teferi Airport",
+  "city": "Mizan Teferi",
+  "country": "Ethiopia",
+  "iata": "MTF",
+  "icao": "HAMT",
+  "latitude": 6.9571,
+  "longitude": 35.5547,
+  "display": "Mizan Teferi, Ethiopia (MTF/HAMT)"
+ },
+ {
+  "name": "Tippi Airport",
+  "city": "Tippi",
+  "country": "Ethiopia",
+  "iata": "TIE",
+  "icao": "HATP",
+  "latitude": 7.2024,
+  "longitude": 35.415,
+  "display": "Tippi, Ethiopia (TIE/HATP)"
+ },
+ {
+  "name": "Bitam Airport",
+  "city": "Bitam",
+  "country": "Gabon",
+  "iata": "BMM",
+  "icao": "FOOB",
+  "latitude": 2.07564,
+  "longitude": 11.4932,
+  "display": "Bitam, Gabon (BMM/FOOB)"
+ },
+ {
+  "name": "M'Vengue El Hadj Omar Bongo Ondimba International Airport",
+  "city": "Franceville",
+  "country": "Gabon",
+  "iata": "MVB",
+  "icao": "FOON",
+  "latitude": -1.65616,
+  "longitude": 13.438,
+  "display": "Franceville, Gabon (MVB/FOON)"
+ },
+ {
+  "name": "Koulamoutou Mabimbi Airport",
+  "city": "Koulamoutou",
+  "country": "Gabon",
+  "iata": "KOU",
+  "icao": "FOGK",
+  "latitude": -1.18461,
+  "longitude": 12.4413,
+  "display": "Koulamoutou, Gabon (KOU/FOGK)"
+ },
+ {
+  "name": "Lambarene Airport",
+  "city": "Lambarene",
+  "country": "Gabon",
+  "iata": "LBQ",
+  "icao": "FOGR",
+  "latitude": -0.70439,
+  "longitude": 10.2457,
+  "display": "Lambarene, Gabon (LBQ/FOGR)"
+ },
+ {
+  "name": "Libreville Leon M'ba International Airport",
+  "city": "Libreville",
+  "country": "Gabon",
+  "iata": "LBV",
+  "icao": "FOOL",
+  "latitude": 0.4586,
+  "longitude": 9.41228,
+  "display": "Libreville, Gabon (LBV/FOOL)"
+ },
+ {
+  "name": "Makokou Airport",
+  "city": "Makokou",
+  "country": "Gabon",
+  "iata": "MKU",
+  "icao": "FOOK",
+  "latitude": 0.57921,
+  "longitude": 12.8909,
+  "display": "Makokou, Gabon (MKU/FOOK)"
+ },
+ {
+  "name": "Mayumba Airport",
+  "city": "Mayumba",
+  "country": "Gabon",
+  "iata": "MYB",
+  "icao": "FOOY",
+  "latitude": -3.45842,
+  "longitude": 10.67408,
+  "display": "Mayumba, Gabon (MYB/FOOY)"
+ },
+ {
+  "name": "Mouilla Ville Airport",
+  "city": "Mouila",
+  "country": "Gabon",
+  "iata": "MJL",
+  "icao": "FOGM",
+  "latitude": -1.84514,
+  "longitude": 11.0567,
+  "display": "Mouila, Gabon (MJL/FOGM)"
+ },
+ {
+  "name": "Okondja Airport",
+  "city": "Okondja",
+  "country": "Gabon",
+  "iata": "OKN",
+  "icao": "FOGQ",
+  "latitude": -0.66521,
+  "longitude": 13.6731,
+  "display": "Okondja, Gabon (OKN/FOGQ)"
+ },
+ {
+  "name": "Omboue Hopital Airport",
+  "city": "Omboue Hospial",
+  "country": "Gabon",
+  "iata": "OMB",
+  "icao": "FOOH",
+  "latitude": -1.57473,
+  "longitude": 9.26269,
+  "display": "Omboue Hospial, Gabon (OMB/FOOH)"
+ },
+ {
+  "name": "Oyem Airport",
+  "city": "Oyem",
+  "country": "Gabon",
+  "iata": "OYE",
+  "icao": "FOGO",
+  "latitude": 1.54311,
+  "longitude": 11.5814,
+  "display": "Oyem, Gabon (OYE/FOGO)"
+ },
+ {
+  "name": "Port Gentil Airport",
+  "city": "Port Gentil",
+  "country": "Gabon",
+  "iata": "POG",
+  "icao": "FOOG",
+  "latitude": -0.71174,
+  "longitude": 8.75438,
+  "display": "Port Gentil, Gabon (POG/FOOG)"
+ },
+ {
+  "name": "Tchibanga Airport",
+  "city": "Tchibanga",
+  "country": "Gabon",
+  "iata": "TCH",
+  "icao": "FOOT",
+  "latitude": -2.85,
+  "longitude": 11.017,
+  "display": "Tchibanga, Gabon (TCH/FOOT)"
+ },
+ {
+  "name": "Banjul International Airport",
+  "city": "Banjul",
+  "country": "Gambia",
+  "iata": "BJL",
+  "icao": "GBYD",
+  "latitude": 13.338,
+  "longitude": -16.6522,
+  "display": "Banjul, Gambia (BJL/GBYD)"
+ },
+ {
+  "name": "Kotoka International Airport",
+  "city": "Accra",
+  "country": "Ghana",
+  "iata": "ACC",
+  "icao": "DGAA",
+  "latitude": 5.60519,
+  "longitude": -0.16679,
+  "display": "Accra, Ghana (ACC/DGAA)"
+ },
+ {
+  "name": "Kumasi Airport",
+  "city": "Kumasi",
+  "country": "Ghana",
+  "iata": "KMS",
+  "icao": "DGSI",
+  "latitude": 6.71456,
+  "longitude": -1.59082,
+  "display": "Kumasi, Ghana (KMS/DGSI)"
+ },
+ {
+  "name": "Sunyani Airport",
+  "city": "Sunyani",
+  "country": "Ghana",
+  "iata": "NYI",
+  "icao": "DGSN",
+  "latitude": 7.36183,
+  "longitude": -2.32876,
+  "display": "Sunyani, Ghana (NYI/DGSN)"
+ },
+ {
+  "name": "Takoradi Airport",
+  "city": "Takoradi",
+  "country": "Ghana",
+  "iata": "TKD",
+  "icao": "DGTK",
+  "latitude": 4.89606,
+  "longitude": -1.77476,
+  "display": "Takoradi, Ghana (TKD/DGTK)"
+ },
+ {
+  "name": "Tamale Airport",
+  "city": "Tamale",
+  "country": "Ghana",
+  "iata": "TML",
+  "icao": "DGLE",
+  "latitude": 9.55719,
+  "longitude": -0.86321,
+  "display": "Tamale, Ghana (TML/DGLE)"
+ },
+ {
+  "name": "Wa Airport",
+  "city": "Wa",
+  "country": "Ghana",
+  "iata": null,
+  "icao": "DGLW",
+  "latitude": 10.0827,
+  "longitude": -2.50769,
+  "display": "Wa, Ghana (DGLW)"
+ },
+ {
+  "name": "Conakry International Airport",
+  "city": "Conakry",
+  "country": "Guinea",
+  "iata": "CKY",
+  "icao": "GUCY",
+  "latitude": 9.57689,
+  "longitude": -13.612,
+  "display": "Conakry, Guinea (CKY/GUCY)"
+ },
+ {
+  "name": "Faranah Airport",
+  "city": "Faranah",
+  "country": "Guinea",
+  "iata": "FAA",
+  "icao": "GUFH",
+  "latitude": 10.0355,
+  "longitude": -10.7698,
+  "display": "Faranah, Guinea (FAA/GUFH)"
+ },
+ {
+  "name": "Fria Airport",
+  "city": "Fira",
+  "country": "Guinea",
+  "iata": "FIG",
+  "icao": "GUFA",
+  "latitude": 10.3506,
+  "longitude": -13.5692,
+  "display": "Fira, Guinea (FIG/GUFA)"
+ },
+ {
+  "name": "Kawass Airport",
+  "city": "Kamsar",
+  "country": "Guinea",
+  "iata": null,
+  "icao": "GUKR",
+  "latitude": 10.651,
+  "longitude": -14.5336,
+  "display": "Kamsar, Guinea (GUKR)"
+ },
+ {
+  "name": "Kissidougou Airport",
+  "city": "Kissidougou",
+  "country": "Guinea",
+  "iata": "KSI",
+  "icao": "GUKU",
+  "latitude": 9.16056,
+  "longitude": -10.1244,
+  "display": "Kissidougou, Guinea (KSI/GUKU)"
+ },
+ {
+  "name": "Tata Airport",
+  "city": "Labe",
+  "country": "Guinea",
+  "iata": "LEK",
+  "icao": "GULB",
+  "latitude": 11.3261,
+  "longitude": -12.2868,
+  "display": "Labe, Guinea (LEK/GULB)"
+ },
+ {
+  "name": "Nzérékoré Airport",
+  "city": "Nzerekore",
+  "country": "Guinea",
+  "iata": "NZE",
+  "icao": "GUNZ",
+  "latitude": 7.80602,
+  "longitude": -8.7018,
+  "display": "Nzerekore, Guinea (NZE/GUNZ)"
+ },
+ {
+  "name": "Siguiri Airport",
+  "city": "Siguiri",
+  "country": "Guinea",
+  "iata": "GII",
+  "icao": "GUSI",
+  "latitude": 11.433,
+  "longitude": -9.167,
+  "display": "Siguiri, Guinea (GII/GUSI)"
+ },
+ {
+  "name": "Osvaldo Vieira International Airport",
+  "city": "Bissau",
+  "country": "Guinea-Bissau",
+  "iata": "OXB",
+  "icao": "GGOV",
+  "latitude": 11.8948,
+  "longitude": -15.6537,
+  "display": "Bissau, Guinea-Bissau (OXB/GGOV)"
+ },
+ {
+  "name": "Bubaque Airport",
+  "city": "Bubaque",
+  "country": "Guinea-Bissau",
+  "iata": "BQE",
+  "icao": "GGBU",
+  "latitude": 11.29736,
+  "longitude": -15.83808,
+  "display": "Bubaque, Guinea-Bissau (BQE/GGBU)"
+ },
+ {
+  "name": "Cufar Airport",
+  "city": "Cufar",
+  "country": "Guinea-Bissau",
+  "iata": null,
+  "icao": "GGCF",
+  "latitude": 11.2879,
+  "longitude": -15.1805,
+  "display": "Cufar, Guinea-Bissau (GGCF)"
+ },
+ {
+  "name": "Amboseli Airport",
+  "city": "Amboseli National Park",
+  "country": "Kenya",
+  "iata": "ASV",
+  "icao": "HKAM",
+  "latitude": -2.64505,
+  "longitude": 37.2531,
+  "display": "Amboseli National Park, Kenya (ASV/HKAM)"
+ },
+ {
+  "name": "Burnet Municipal Kate Craddock Field",
+  "city": "Bamburi",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "KBMQ",
+  "latitude": 30.7389,
+  "longitude": -98.2386,
+  "display": "Bamburi, Kenya (KBMQ)"
+ },
+ {
+  "name": "Bungoma Airport",
+  "city": "Bungoma",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKBU",
+  "latitude": 0.57621,
+  "longitude": 34.55345,
+  "display": "Bungoma, Kenya (HKBU)"
+ },
+ {
+  "name": "Bura East Airport",
+  "city": "Bura",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKBR",
+  "latitude": -1.1,
+  "longitude": 39.95,
+  "display": "Bura, Kenya (HKBR)"
+ },
+ {
+  "name": "Busia Airport",
+  "city": "Busia",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKBA",
+  "latitude": 0.45709,
+  "longitude": 34.13028,
+  "display": "Busia, Kenya (HKBA)"
+ },
+ {
+  "name": "Eldoret International Airport",
+  "city": "Eldoret",
+  "country": "Kenya",
+  "iata": "EDL",
+  "icao": "HKEL",
+  "latitude": 0.40446,
+  "longitude": 35.2389,
+  "display": "Eldoret, Kenya (EDL/HKEL)"
+ },
+ {
+  "name": "Embu Airport",
+  "city": "Embu",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKEM",
+  "latitude": -0.57327,
+  "longitude": 37.49726,
+  "display": "Embu, Kenya (HKEM)"
+ },
+ {
+  "name": "Garba Tula Airport",
+  "city": "Garba Tula",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKGT",
+  "latitude": 0.53333,
+  "longitude": 38.51667,
+  "display": "Garba Tula, Kenya (HKGT)"
+ },
+ {
+  "name": "Garissa Airport",
+  "city": "Garissa",
+  "country": "Kenya",
+  "iata": "GAS",
+  "icao": "HKGA",
+  "latitude": -0.46351,
+  "longitude": 39.6483,
+  "display": "Garissa, Kenya (GAS/HKGA)"
+ },
+ {
+  "name": "Hola Airport",
+  "city": "Hola",
+  "country": "Kenya",
+  "iata": "HOA",
+  "icao": "HKHO",
+  "latitude": -1.522,
+  "longitude": 40.004,
+  "display": "Hola, Kenya (HOA/HKHO)"
+ },
+ {
+  "name": "Homa Bay Airport",
+  "city": "Homa Bay",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKHB",
+  "latitude": -0.6,
+  "longitude": 34.467,
+  "display": "Homa Bay, Kenya (HKHB)"
+ },
+ {
+  "name": "Isiolo Airport",
+  "city": "Isiolo",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKIS",
+  "latitude": 0.33817,
+  "longitude": 37.59169,
+  "display": "Isiolo, Kenya (HKIS)"
+ },
+ {
+  "name": "Kakamega Airport",
+  "city": "Kakamega",
+  "country": "Kenya",
+  "iata": "GGM",
+  "icao": "HKKG",
+  "latitude": 0.27134,
+  "longitude": 34.7873,
+  "display": "Kakamega, Kenya (GGM/HKKG)"
+ },
+ {
+  "name": "Keekorok Airport",
+  "city": "Keekorok",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKKE",
+  "latitude": -1.583,
+  "longitude": 35.25,
+  "display": "Keekorok, Kenya (HKKE)"
+ },
+ {
+  "name": "Kericho Airport",
+  "city": "Kericho",
+  "country": "Kenya",
+  "iata": "KEY",
+  "icao": "HKKR",
+  "latitude": -0.3899,
+  "longitude": 35.24209,
+  "display": "Kericho, Kenya (KEY/HKKR)"
+ },
+ {
+  "name": "Kilaguni Airport",
+  "city": "Kilaguni",
+  "country": "Kenya",
+  "iata": "ILU",
+  "icao": "HKKL",
+  "latitude": -2.91061,
+  "longitude": 38.0652,
+  "display": "Kilaguni, Kenya (ILU/HKKL)"
+ },
+ {
+  "name": "Kisumu Airport",
+  "city": "Kisumu",
+  "country": "Kenya",
+  "iata": "KIS",
+  "icao": "HKKI",
+  "latitude": -0.08614,
+  "longitude": 34.7289,
+  "display": "Kisumu, Kenya (KIS/HKKI)"
+ },
+ {
+  "name": "Kitale Airport",
+  "city": "Kitale",
+  "country": "Kenya",
+  "iata": "KTL",
+  "icao": "HKKT",
+  "latitude": 0.97199,
+  "longitude": 34.9586,
+  "display": "Kitale, Kenya (KTL/HKKT)"
+ },
+ {
+  "name": "Manda Airstrip",
+  "city": "Lamu",
+  "country": "Kenya",
+  "iata": "LAU",
+  "icao": "HKLU",
+  "latitude": -2.25242,
+  "longitude": 40.9131,
+  "display": "Lamu, Kenya (LAU/HKLU)"
+ },
+ {
+  "name": "Lodwar Airport",
+  "city": "Lodwar",
+  "country": "Kenya",
+  "iata": "LOK",
+  "icao": "HKLO",
+  "latitude": 3.12197,
+  "longitude": 35.6087,
+  "display": "Lodwar, Kenya (LOK/HKLO)"
+ },
+ {
+  "name": "Lokichoggio Airport",
+  "city": "Lokichoggio",
+  "country": "Kenya",
+  "iata": "LKG",
+  "icao": "HKLK",
+  "latitude": 4.20412,
+  "longitude": 34.3482,
+  "display": "Lokichoggio, Kenya (LKG/HKLK)"
+ },
+ {
+  "name": "Malindi Airport",
+  "city": "Malindi",
+  "country": "Kenya",
+  "iata": "MYD",
+  "icao": "HKML",
+  "latitude": -3.22931,
+  "longitude": 40.1017,
+  "display": "Malindi, Kenya (MYD/HKML)"
+ },
+ {
+  "name": "Mara Serena Lodge Airstrip",
+  "city": "Masai Mara",
+  "country": "Kenya",
+  "iata": "MRE",
+  "icao": "HKMS",
+  "latitude": -1.40611,
+  "longitude": 35.00806,
+  "display": "Masai Mara, Kenya (MRE/HKMS)"
+ },
+ {
+  "name": "Mulika Lodge Airport",
+  "city": "Meru National Park",
+  "country": "Kenya",
+  "iata": "JJM",
+  "icao": "HKMK",
+  "latitude": 0.16508,
+  "longitude": 38.19514,
+  "display": "Meru National Park, Kenya (JJM/HKMK)"
+ },
+ {
+  "name": "Mombasa Moi International Airport",
+  "city": "Mombasa",
+  "country": "Kenya",
+  "iata": "MBA",
+  "icao": "HKMO",
+  "latitude": -4.03483,
+  "longitude": 39.5942,
+  "display": "Mombasa, Kenya (MBA/HKMO)"
+ },
+ {
+  "name": "Moyale Airport",
+  "city": "Moyale",
+  "country": "Kenya",
+  "iata": "OYL",
+  "icao": "HKMY",
+  "latitude": 3.46972,
+  "longitude": 39.1014,
+  "display": "Moyale, Kenya (OYL/HKMY)"
+ },
+ {
+  "name": "Nyeri Airport",
+  "city": "NYERI",
+  "country": "Kenya",
+  "iata": "NYE",
+  "icao": "HKNI",
+  "latitude": -0.36441,
+  "longitude": 36.97849,
+  "display": "NYERI, Kenya (NYE/HKNI)"
+ },
+ {
+  "name": "Jomo Kenyatta International Airport",
+  "city": "Nairobi",
+  "country": "Kenya",
+  "iata": "NBO",
+  "icao": "HKJK",
+  "latitude": -1.31924,
+  "longitude": 36.9278,
+  "display": "Nairobi, Kenya (NBO/HKJK)"
+ },
+ {
+  "name": "Moi Air Base",
+  "city": "Nairobi",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKRE",
+  "latitude": -1.27727,
+  "longitude": 36.8623,
+  "display": "Nairobi, Kenya (HKRE)"
+ },
+ {
+  "name": "Nairobi Wilson Airport",
+  "city": "Nairobi",
+  "country": "Kenya",
+  "iata": "WIL",
+  "icao": "HKNW",
+  "latitude": -1.32172,
+  "longitude": 36.8148,
+  "display": "Nairobi, Kenya (WIL/HKNW)"
+ },
+ {
+  "name": "Naivasha Airport",
+  "city": "Naivasha",
+  "country": "Kenya",
+  "iata": null,
+  "icao": "HKNV",
+  "latitude": -0.78795,
+  "longitude": 36.43349,
+  "display": "Naivasha, Kenya (HKNV)"
+ },
+ {
+  "name": "Nanyuki Airport",
+  "city": "Nanyuki",
+  "country": "Kenya",
+  "iata": "NYK",
+  "icao": "HKNY",
+  "latitude": -0.0624,
+  "longitude": 37.04101,
+  "display": "Nanyuki, Kenya (NYK/HKNY)"
+ },
+ {
+  "name": "Buffalo Spring",
+  "city": "Samburu South",
+  "country": "Kenya",
+  "iata": "UAS",
+  "icao": "HKSB",
+  "latitude": 0.53058,
+  "longitude": 37.53419,
+  "display": "Samburu South, Kenya (UAS/HKSB)"
+ },
+ {
+  "name": "Ukunda Airstrip",
+  "city": "Ukunda",
+  "country": "Kenya",
+  "iata": "UKA",
+  "icao": "HKUK",
+  "latitude": -4.29333,
+  "longitude": 39.5711,
+  "display": "Ukunda, Kenya (UKA/HKUK)"
+ },
+ {
+  "name": "Wajir Airport",
+  "city": "Wajir",
+  "country": "Kenya",
+  "iata": "WJR",
+  "icao": "HKWJ",
+  "latitude": 1.73324,
+  "longitude": 40.0916,
+  "display": "Wajir, Kenya (WJR/HKWJ)"
+ },
+ {
+  "name": "Mantsonyane Airport",
+  "city": "Mantsonyane",
+  "country": "Lesotho",
+  "iata": null,
+  "icao": "FXMN",
+  "latitude": -29.5461,
+  "longitude": 28.271,
+  "display": "Mantsonyane, Lesotho (FXMN)"
+ },
+ {
+  "name": "Mejametalana Airbase",
+  "city": "Maseru",
+  "country": "Lesotho",
+  "iata": null,
+  "icao": "FXMU",
+  "latitude": -29.3041,
+  "longitude": 27.5035,
+  "display": "Maseru, Lesotho (FXMU)"
+ },
+ {
+  "name": "Moshoeshoe I International Airport",
+  "city": "Maseru",
+  "country": "Lesotho",
+  "iata": "MSU",
+  "icao": "FXMM",
+  "latitude": -29.4623,
+  "longitude": 27.5525,
+  "display": "Maseru, Lesotho (MSU/FXMM)"
+ },
+ {
+  "name": "Cape Palmas Airport",
+  "city": "Greenville",
+  "country": "Liberia",
+  "iata": "CPA",
+  "icao": "GLCP",
+  "latitude": 4.37902,
+  "longitude": -7.69695,
+  "display": "Greenville, Liberia (CPA/GLCP)"
+ },
+ {
+  "name": "Roberts International Airport",
+  "city": "Monrovia",
+  "country": "Liberia",
+  "iata": "ROB",
+  "icao": "GLRB",
+  "latitude": 6.23379,
+  "longitude": -10.3623,
+  "display": "Monrovia, Liberia (ROB/GLRB)"
+ },
+ {
+  "name": "Spriggs Payne Airport",
+  "city": "Monrovia",
+  "country": "Liberia",
+  "iata": "MLW",
+  "icao": "GLMR",
+  "latitude": 6.28906,
+  "longitude": -10.7587,
+  "display": "Monrovia, Liberia (MLW/GLMR)"
+ },
+ {
+  "name": "La Abraq Airport",
+  "city": "Al Bayda'",
+  "country": "Libya",
+  "iata": "LAQ",
+  "icao": "HLLQ",
+  "latitude": 32.7887,
+  "longitude": 21.9643,
+  "display": "Al Bayda', Libya (LAQ/HLLQ)"
+ },
+ {
+  "name": "Benina International Airport",
+  "city": "Benghazi",
+  "country": "Libya",
+  "iata": "BEN",
+  "icao": "HLLB",
+  "latitude": 32.0968,
+  "longitude": 20.2695,
+  "display": "Benghazi, Libya (BEN/HLLB)"
+ },
+ {
+  "name": "Bu Attifel Airport",
+  "city": "Buattifel",
+  "country": "Libya",
+  "iata": null,
+  "icao": "HLFL",
+  "latitude": 28.7954,
+  "longitude": 22.0809,
+  "display": "Buattifel, Libya (HLFL)"
+ },
+ {
+  "name": "Dahra Airport",
+  "city": "Dahra",
+  "country": "Libya",
+  "iata": null,
+  "icao": "HLRA",
+  "latitude": 29.4726,
+  "longitude": 17.9349,
+  "display": "Dahra, Libya (HLRA)"
+ },
+ {
+  "name": "Ghadames East Airport",
+  "city": "Ghadames",
+  "country": "Libya",
+  "iata": "LTD",
+  "icao": "HLTD",
+  "latitude": 30.1517,
+  "longitude": 9.71531,
+  "display": "Ghadames, Libya (LTD/HLTD)"
+ },
+ {
+  "name": "Ghat Airport",
+  "city": "Ghat",
+  "country": "Libya",
+  "iata": "GHT",
+  "icao": "HLGT",
+  "latitude": 25.1456,
+  "longitude": 10.1426,
+  "display": "Ghat, Libya (GHT/HLGT)"
+ },
+ {
+  "name": "Warehouse 59e Airport",
+  "city": "Giallo",
+  "country": "Libya",
+  "iata": null,
+  "icao": "HLGL",
+  "latitude": 28.6385,
+  "longitude": 21.438,
+  "display": "Giallo, Libya (HLGL)"
+ },
+ {
+  "name": "Hon Airport",
+  "city": "Hon",
+  "country": "Libya",
+  "iata": "HUQ",
+  "icao": "HLON",
+  "latitude": 29.1101,
+  "longitude": 15.9656,
+  "display": "Hon, Libya (HUQ/HLON)"
+ },
+ {
+  "name": "Kufra Airport",
+  "city": "Kufra",
+  "country": "Libya",
+  "iata": "AKF",
+  "icao": "HLKF",
+  "latitude": 24.1787,
+  "longitude": 23.314,
+  "display": "Kufra, Libya (AKF/HLKF)"
+ },
+ {
+  "name": "Marsa Brega Airport",
+  "city": "Marsa Brega",
+  "country": "Libya",
+  "iata": "LMQ",
+  "icao": "HLMB",
+  "latitude": 30.3781,
+  "longitude": 19.5764,
+  "display": "Marsa Brega, Libya (LMQ/HLMB)"
+ },
+ {
+  "name": "Ras Lanuf Oil Airport",
+  "city": "Ras Lanouf V 40",
+  "country": "Libya",
+  "iata": null,
+  "icao": "HLNF",
+  "latitude": 30.5,
+  "longitude": 18.5272,
+  "display": "Ras Lanouf V 40, Libya (HLNF)"
+ },
+ {
+  "name": "Sabha Airport",
+  "city": "Sebha",
+  "country": "Libya",
+  "iata": "SEB",
+  "icao": "HLLS",
+  "latitude": 26.987,
+  "longitude": 14.4725,
+  "display": "Sebha, Libya (SEB/HLLS)"
+ },
+ {
+  "name": "Gardabya Airport",
+  "city": "Sirt",
+  "country": "Libya",
+  "iata": "SRX",
+  "icao": "HLGD",
+  "latitude": 31.0635,
+  "longitude": 16.595,
+  "display": "Sirt, Libya (SRX/HLGD)"
+ },
+ {
+  "name": "Gamal Abdel Nasser Airport",
+  "city": "Tobruk",
+  "country": "Libya",
+  "iata": "TOB",
+  "icao": "HLGN",
+  "latitude": 31.861,
+  "longitude": 23.907,
+  "display": "Tobruk, Libya (TOB/HLGN)"
+ },
+ {
+  "name": "Mitiga Airport",
+  "city": "Tripoli",
+  "country": "Libya",
+  "iata": "MJI",
+  "icao": "HLLM",
+  "latitude": 32.8941,
+  "longitude": 13.276,
+  "display": "Tripoli, Libya (MJI/HLLM)"
+ },
+ {
+  "name": "Tripoli International Airport",
+  "city": "Tripoli",
+  "country": "Libya",
+  "iata": "TIP",
+  "icao": "HLLT",
+  "latitude": 32.6635,
+  "longitude": 13.159,
+  "display": "Tripoli, Libya (TIP/HLLT)"
+ },
+ {
+  "name": "Zella 74 Airport",
+  "city": "Zella 74",
+  "country": "Libya",
+  "iata": null,
+  "icao": "HLZA",
+  "latitude": 28.5899,
+  "longitude": 17.2939,
+  "display": "Zella 74, Libya (HLZA)"
+ },
+ {
+  "name": "Alzintan Airport",
+  "city": "Zintan",
+  "country": "Libya",
+  "iata": "ZIS",
+  "icao": "HLZN",
+  "latitude": 31.77488,
+  "longitude": 12.25006,
+  "display": "Zintan, Libya (ZIS/HLZN)"
+ },
+ {
+  "name": "Ambanja Airport",
+  "city": "Ambanja",
+  "country": "Madagascar",
+  "iata": null,
+  "icao": "FMNJ",
+  "latitude": -13.6457,
+  "longitude": 48.45943,
+  "display": "Ambanja, Madagascar (FMNJ)"
+ },
+ {
+  "name": "Ambatondrazaka Airport",
+  "city": "Ambatondrazaka",
+  "country": "Madagascar",
+  "iata": "WAM",
+  "icao": "FMMZ",
+  "latitude": -17.79538,
+  "longitude": 48.44258,
+  "display": "Ambatondrazaka, Madagascar (WAM/FMMZ)"
+ },
+ {
+  "name": "Ambilobe Airport",
+  "city": "Ambilobe",
+  "country": "Madagascar",
+  "iata": "AMB",
+  "icao": "FMNE",
+  "latitude": -13.1884,
+  "longitude": 48.988,
+  "display": "Ambilobe, Madagascar (AMB/FMNE)"
+ },
+ {
+  "name": "Ampampamena Airport",
+  "city": "Ampampamena",
+  "country": "Madagascar",
+  "iata": "IVA",
+  "icao": "FMNZ",
+  "latitude": -13.48482,
+  "longitude": 48.6327,
+  "display": "Ampampamena, Madagascar (IVA/FMNZ)"
+ },
+ {
+  "name": "Analalava Airport",
+  "city": "Analalava",
+  "country": "Madagascar",
+  "iata": "HVA",
+  "icao": "FMNL",
+  "latitude": -14.6297,
+  "longitude": 47.7638,
+  "display": "Analalava, Madagascar (HVA/FMNL)"
+ },
+ {
+  "name": "Andapa Airport",
+  "city": "Andapa",
+  "country": "Madagascar",
+  "iata": "ZWA",
+  "icao": "FMND",
+  "latitude": -14.6517,
+  "longitude": 49.6206,
+  "display": "Andapa, Madagascar (ZWA/FMND)"
+ },
+ {
+  "name": "Ankavandra Airport",
+  "city": "Ankavandra",
+  "country": "Madagascar",
+  "iata": "JVA",
+  "icao": "FMMK",
+  "latitude": -18.80501,
+  "longitude": 45.27347,
+  "display": "Ankavandra, Madagascar (JVA/FMMK)"
+ },
+ {
+  "name": "Antsirabato Airport",
+  "city": "Antalaha",
+  "country": "Madagascar",
+  "iata": "ANM",
+  "icao": "FMNH",
+  "latitude": -14.9994,
+  "longitude": 50.3202,
+  "display": "Antalaha, Madagascar (ANM/FMNH)"
+ },
+ {
+  "name": "Ivato Airport",
+  "city": "Antananarivo",
+  "country": "Madagascar",
+  "iata": "TNR",
+  "icao": "FMMI",
+  "latitude": -18.7969,
+  "longitude": 47.4788,
+  "display": "Antananarivo, Madagascar (TNR/FMMI)"
+ },
+ {
+  "name": "Antsalova Airport",
+  "city": "Antsalova",
+  "country": "Madagascar",
+  "iata": "WAQ",
+  "icao": "FMMG",
+  "latitude": -18.70127,
+  "longitude": 44.61492,
+  "display": "Antsalova, Madagascar (WAQ/FMMG)"
+ },
+ {
+  "name": "Antsirabe Airport",
+  "city": "Antsirabe",
+  "country": "Madagascar",
+  "iata": "ATJ",
+  "icao": "FMME",
+  "latitude": -19.83922,
+  "longitude": 47.06371,
+  "display": "Antsirabe, Madagascar (ATJ/FMME)"
+ },
+ {
+  "name": "Arrachart Airport",
+  "city": "Antsiranana",
+  "country": "Madagascar",
+  "iata": "DIE",
+  "icao": "FMNA",
+  "latitude": -12.3494,
+  "longitude": 49.2917,
+  "display": "Antsiranana, Madagascar (DIE/FMNA)"
+ },
+ {
+  "name": "Ambalabe Airport",
+  "city": "Antsohihy",
+  "country": "Madagascar",
+  "iata": "WAI",
+  "icao": "FMNW",
+  "latitude": -14.8988,
+  "longitude": 47.9939,
+  "display": "Antsohihy, Madagascar (WAI/FMNW)"
+ },
+ {
+  "name": "Bekily Airport",
+  "city": "Bekily",
+  "country": "Madagascar",
+  "iata": "OVA",
+  "icao": "FMSL",
+  "latitude": -24.23569,
+  "longitude": 45.30453,
+  "display": "Bekily, Madagascar (OVA/FMSL)"
+ },
+ {
+  "name": "Belo sur Tsiribihina Airport",
+  "city": "Belo sur Tsiribihina",
+  "country": "Madagascar",
+  "iata": "BMD",
+  "icao": "FMML",
+  "latitude": -19.6867,
+  "longitude": 44.5419,
+  "display": "Belo sur Tsiribihina, Madagascar (BMD/FMML)"
+ },
+ {
+  "name": "Besalampy Airport",
+  "city": "Besalampy",
+  "country": "Madagascar",
+  "iata": "BPY",
+  "icao": "FMNQ",
+  "latitude": -16.74453,
+  "longitude": 44.48248,
+  "display": "Besalampy, Madagascar (BPY/FMNQ)"
+ },
+ {
+  "name": "Farafangana Airport",
+  "city": "Farafangana",
+  "country": "Madagascar",
+  "iata": "RVA",
+  "icao": "FMSG",
+  "latitude": -22.8053,
+  "longitude": 47.8206,
+  "display": "Farafangana, Madagascar (RVA/FMSG)"
+ },
+ {
+  "name": "Fianarantsoa Airport",
+  "city": "Fianarantsoa",
+  "country": "Madagascar",
+  "iata": "WFI",
+  "icao": "FMSF",
+  "latitude": -21.4416,
+  "longitude": 47.1117,
+  "display": "Fianarantsoa, Madagascar (WFI/FMSF)"
+ },
+ {
+  "name": "Amborovy Airport",
+  "city": "Mahajanga",
+  "country": "Madagascar",
+  "iata": "MJN",
+  "icao": "FMNM",
+  "latitude": -15.66684,
+  "longitude": 46.35123,
+  "display": "Mahajanga, Madagascar (MJN/FMNM)"
+ },
+ {
+  "name": "Maintirano Airport",
+  "city": "Maintirano",
+  "country": "Madagascar",
+  "iata": "MXT",
+  "icao": "FMMO",
+  "latitude": -18.05,
+  "longitude": 44.033,
+  "display": "Maintirano, Madagascar (MXT/FMMO)"
+ },
+ {
+  "name": "Mampikony Airport",
+  "city": "Mampikony",
+  "country": "Madagascar",
+  "iata": "WMP",
+  "icao": "FMNP",
+  "latitude": -16.07227,
+  "longitude": 47.64416,
+  "display": "Mampikony, Madagascar (WMP/FMNP)"
+ },
+ {
+  "name": "Manakara Airport",
+  "city": "Manakara",
+  "country": "Madagascar",
+  "iata": "WVK",
+  "icao": "FMSK",
+  "latitude": -22.1197,
+  "longitude": 48.0217,
+  "display": "Manakara, Madagascar (WVK/FMSK)"
+ },
+ {
+  "name": "Mananara Nord Airport",
+  "city": "Mananara",
+  "country": "Madagascar",
+  "iata": "WMR",
+  "icao": "FMNC",
+  "latitude": -16.1639,
+  "longitude": 49.7738,
+  "display": "Mananara, Madagascar (WMR/FMNC)"
+ },
+ {
+  "name": "Mananjary Airport",
+  "city": "Mananjary",
+  "country": "Madagascar",
+  "iata": "MNJ",
+  "icao": "FMSM",
+  "latitude": -21.2018,
+  "longitude": 48.3583,
+  "display": "Mananjary, Madagascar (MNJ/FMSM)"
+ },
+ {
+  "name": "Mandritsara Airport",
+  "city": "Mandritsara",
+  "country": "Madagascar",
+  "iata": "WMA",
+  "icao": "FMNX",
+  "latitude": -15.83305,
+  "longitude": 48.83328,
+  "display": "Mandritsara, Madagascar (WMA/FMNX)"
+ },
+ {
+  "name": "Manja Airport",
+  "city": "Manja",
+  "country": "Madagascar",
+  "iata": "MJA",
+  "icao": "FMSJ",
+  "latitude": -21.4261,
+  "longitude": 44.31651,
+  "display": "Manja, Madagascar (MJA/FMSJ)"
+ },
+ {
+  "name": "Maroantsetra Airport",
+  "city": "Maroantsetra",
+  "country": "Madagascar",
+  "iata": "WMN",
+  "icao": "FMNR",
+  "latitude": -15.4367,
+  "longitude": 49.6883,
+  "display": "Maroantsetra, Madagascar (WMN/FMNR)"
+ },
+ {
+  "name": "Miandrivazo Airport",
+  "city": "Miandrivazo",
+  "country": "Madagascar",
+  "iata": "ZVA",
+  "icao": "FMMN",
+  "latitude": -19.5628,
+  "longitude": 45.4508,
+  "display": "Miandrivazo, Madagascar (ZVA/FMMN)"
+ },
+ {
+  "name": "Morafenobe Airport",
+  "city": "Morafenobe",
+  "country": "Madagascar",
+  "iata": "TVA",
+  "icao": "FMMR",
+  "latitude": -17.85008,
+  "longitude": 44.92047,
+  "display": "Morafenobe, Madagascar (TVA/FMMR)"
+ },
+ {
+  "name": "Morombe Airport",
+  "city": "Morombe",
+  "country": "Madagascar",
+  "iata": "MXM",
+  "icao": "FMSR",
+  "latitude": -21.7539,
+  "longitude": 43.3755,
+  "display": "Morombe, Madagascar (MXM/FMSR)"
+ },
+ {
+  "name": "Morondava Airport",
+  "city": "Morondava",
+  "country": "Madagascar",
+  "iata": "MOQ",
+  "icao": "FMMV",
+  "latitude": -20.2847,
+  "longitude": 44.3176,
+  "display": "Morondava, Madagascar (MOQ/FMMV)"
+ },
+ {
+  "name": "Fascene Airport",
+  "city": "Nosy-be",
+  "country": "Madagascar",
+  "iata": "NOS",
+  "icao": "FMNN",
+  "latitude": -13.3121,
+  "longitude": 48.3148,
+  "display": "Nosy-be, Madagascar (NOS/FMNN)"
+ },
+ {
+  "name": "Port Bergé Airport",
+  "city": "Port Bergé",
+  "country": "Madagascar",
+  "iata": "WPB",
+  "icao": "FMNG",
+  "latitude": -15.58429,
+  "longitude": 47.62359,
+  "display": "Port Bergé, Madagascar (WPB/FMNG)"
+ },
+ {
+  "name": "Sainte Marie Airport",
+  "city": "Sainte Marie",
+  "country": "Madagascar",
+  "iata": "SMS",
+  "icao": "FMMS",
+  "latitude": -17.0939,
+  "longitude": 49.8158,
+  "display": "Sainte Marie, Madagascar (SMS/FMMS)"
+ },
+ {
+  "name": "Sambava Airport",
+  "city": "Sambava",
+  "country": "Madagascar",
+  "iata": "SVB",
+  "icao": "FMNS",
+  "latitude": -14.2786,
+  "longitude": 50.1747,
+  "display": "Sambava, Madagascar (SVB/FMNS)"
+ },
+ {
+  "name": "Soalala Airport",
+  "city": "Soalala",
+  "country": "Madagascar",
+  "iata": "DWB",
+  "icao": "FMNO",
+  "latitude": -16.10169,
+  "longitude": 45.35884,
+  "display": "Soalala, Madagascar (DWB/FMNO)"
+ },
+ {
+  "name": "Tambohorano Airport",
+  "city": "Tambohorano",
+  "country": "Madagascar",
+  "iata": "WTA",
+  "icao": "FMMU",
+  "latitude": -17.4761,
+  "longitude": 43.9728,
+  "display": "Tambohorano, Madagascar (WTA/FMMU)"
+ },
+ {
+  "name": "Toamasina Airport",
+  "city": "Toamasina",
+  "country": "Madagascar",
+  "iata": "TMM",
+  "icao": "FMMT",
+  "latitude": -18.1095,
+  "longitude": 49.3925,
+  "display": "Toamasina, Madagascar (TMM/FMMT)"
+ },
+ {
+  "name": "Tôlanaro Airport",
+  "city": "Tolagnaro",
+  "country": "Madagascar",
+  "iata": "FTU",
+  "icao": "FMSD",
+  "latitude": -25.0381,
+  "longitude": 46.9561,
+  "display": "Tolagnaro, Madagascar (FTU/FMSD)"
+ },
+ {
+  "name": "Toliara Airport",
+  "city": "Toliara",
+  "country": "Madagascar",
+  "iata": "TLE",
+  "icao": "FMST",
+  "latitude": -23.3834,
+  "longitude": 43.7285,
+  "display": "Toliara, Madagascar (TLE/FMST)"
+ },
+ {
+  "name": "Nasa Shuttle Landing Facility Airport",
+  "city": "Tsaratanana",
+  "country": "Madagascar",
+  "iata": null,
+  "icao": "KTTS",
+  "latitude": 28.615,
+  "longitude": -80.6945,
+  "display": "Tsaratanana, Madagascar (KTTS)"
+ },
+ {
+  "name": "Tsiroanomandidy Airport",
+  "city": "Tsiroanomandidy",
+  "country": "Madagascar",
+  "iata": "WTS",
+  "icao": "FMMX",
+  "latitude": -18.75968,
+  "longitude": 46.05407,
+  "display": "Tsiroanomandidy, Madagascar (WTS/FMMX)"
+ },
+ {
+  "name": "Vohimarina Airport",
+  "city": "Vohemar",
+  "country": "Madagascar",
+  "iata": "VOH",
+  "icao": "FMNV",
+  "latitude": -13.3758,
+  "longitude": 50.0028,
+  "display": "Vohemar, Madagascar (VOH/FMNV)"
+ },
+ {
+  "name": "Chileka International Airport",
+  "city": "Blantyre",
+  "country": "Malawi",
+  "iata": "BLZ",
+  "icao": "FWCL",
+  "latitude": -15.6791,
+  "longitude": 34.974,
+  "display": "Blantyre, Malawi (BLZ/FWCL)"
+ },
+ {
+  "name": "Club Makokola Airport",
+  "city": "Club Makokola",
+  "country": "Malawi",
+  "iata": "CMK",
+  "icao": "FWCM",
+  "latitude": -14.3069,
+  "longitude": 35.1325,
+  "display": "Club Makokola, Malawi (CMK/FWCM)"
+ },
+ {
+  "name": "Dwangwa Airport",
+  "city": "Dwangwa",
+  "country": "Malawi",
+  "iata": "DWA",
+  "icao": "FWDW",
+  "latitude": -12.5183,
+  "longitude": 34.1319,
+  "display": "Dwangwa, Malawi (DWA/FWDW)"
+ },
+ {
+  "name": "Karonga Airport",
+  "city": "Karonga",
+  "country": "Malawi",
+  "iata": "KGJ",
+  "icao": "FWKA",
+  "latitude": -9.95357,
+  "longitude": 33.893,
+  "display": "Karonga, Malawi (KGJ/FWKA)"
+ },
+ {
+  "name": "Kasungu Airport",
+  "city": "Kasungu",
+  "country": "Malawi",
+  "iata": "KBQ",
+  "icao": "FWKG",
+  "latitude": -13.0146,
+  "longitude": 33.4686,
+  "display": "Kasungu, Malawi (KBQ/FWKG)"
+ },
+ {
+  "name": "Likoma Island Airport",
+  "city": "Likoma Island",
+  "country": "Malawi",
+  "iata": "LIX",
+  "icao": "FWLK",
+  "latitude": -12.07583,
+  "longitude": 34.73722,
+  "display": "Likoma Island, Malawi (LIX/FWLK)"
+ },
+ {
+  "name": "Lilongwe International Airport",
+  "city": "Lilongwe",
+  "country": "Malawi",
+  "iata": "LLW",
+  "icao": "FWKI",
+  "latitude": -13.7894,
+  "longitude": 33.781,
+  "display": "Lilongwe, Malawi (LLW/FWKI)"
+ },
+ {
+  "name": "Mangochi Airport",
+  "city": "Mangochi",
+  "country": "Malawi",
+  "iata": "MAI",
+  "icao": "FWMG",
+  "latitude": -14.483,
+  "longitude": 35.267,
+  "display": "Mangochi, Malawi (MAI/FWMG)"
+ },
+ {
+  "name": "Monkey Bay Airport",
+  "city": "Monkey Bay",
+  "country": "Malawi",
+  "iata": "MYZ",
+  "icao": "FWMY",
+  "latitude": -14.0836,
+  "longitude": 34.9197,
+  "display": "Monkey Bay, Malawi (MYZ/FWMY)"
+ },
+ {
+  "name": "Mzuzu Airport",
+  "city": "Mzuzu",
+  "country": "Malawi",
+  "iata": "ZZU",
+  "icao": "FWUU",
+  "latitude": -11.4447,
+  "longitude": 34.0118,
+  "display": "Mzuzu, Malawi (ZZU/FWUU)"
+ },
+ {
+  "name": "Modibo Keita International Airport",
+  "city": "Bamako",
+  "country": "Mali",
+  "iata": "BKO",
+  "icao": "GABS",
+  "latitude": 12.5335,
+  "longitude": -7.94994,
+  "display": "Bamako, Mali (BKO/GABS)"
+ },
+ {
+  "name": "Newnan Hospital Heliport",
+  "city": "Bengassi",
+  "country": "Mali",
+  "iata": null,
+  "icao": "GA46",
+  "latitude": 33.3809,
+  "longitude": -84.801,
+  "display": "Bengassi, Mali (GA46)"
+ },
+ {
+  "name": "Bougouni Airport",
+  "city": "Bougouni",
+  "country": "Mali",
+  "iata": null,
+  "icao": "GABG",
+  "latitude": 11.45,
+  "longitude": -7.517,
+  "display": "Bougouni, Mali (GABG)"
+ },
+ {
+  "name": "Gao Airport",
+  "city": "Gao",
+  "country": "Mali",
+  "iata": "GAQ",
+  "icao": "GAGO",
+  "latitude": 16.2484,
+  "longitude": -0.00546,
+  "display": "Gao, Mali (GAQ/GAGO)"
+ },
+ {
+  "name": "Kayes Dag Dag Airport",
+  "city": "Kayes",
+  "country": "Mali",
+  "iata": "KYS",
+  "icao": "GAKY",
+  "latitude": 14.4812,
+  "longitude": -11.4044,
+  "display": "Kayes, Mali (KYS/GAKY)"
+ },
+ {
+  "name": "Mopti Airport",
+  "city": "Mopti",
+  "country": "Mali",
+  "iata": "MZI",
+  "icao": "GAMB",
+  "latitude": 14.5128,
+  "longitude": -4.07956,
+  "display": "Mopti, Mali (MZI/GAMB)"
+ },
+ {
+  "name": "Sikasso Airport",
+  "city": "Sikasso",
+  "country": "Mali",
+  "iata": "KSS",
+  "icao": "GASK",
+  "latitude": 11.333,
+  "longitude": -5.7,
+  "display": "Sikasso, Mali (KSS/GASK)"
+ },
+ {
+  "name": "Tessalit Airport",
+  "city": "Tessalit",
+  "country": "Mali",
+  "iata": null,
+  "icao": "GATS",
+  "latitude": 20.243,
+  "longitude": 0.97731,
+  "display": "Tessalit, Mali (GATS)"
+ },
+ {
+  "name": "Timbuktu Airport",
+  "city": "Tombouctou",
+  "country": "Mali",
+  "iata": "TOM",
+  "icao": "GATB",
+  "latitude": 16.7305,
+  "longitude": -3.00758,
+  "display": "Tombouctou, Mali (TOM/GATB)"
+ },
+ {
+  "name": "Aioun el Atrouss Airport",
+  "city": "Aioun El Atrouss",
+  "country": "Mauritania",
+  "iata": "AEO",
+  "icao": "GQNA",
+  "latitude": 16.7113,
+  "longitude": -9.63788,
+  "display": "Aioun El Atrouss, Mauritania (AEO/GQNA)"
+ },
+ {
+  "name": "Atar International Airport",
+  "city": "Atar",
+  "country": "Mauritania",
+  "iata": "ATR",
+  "icao": "GQPA",
+  "latitude": 20.5068,
+  "longitude": -13.0432,
+  "display": "Atar, Mauritania (ATR/GQPA)"
+ },
+ {
+  "name": "Bir Moghrein Airport",
+  "city": "Bir Moghrein",
+  "country": "Mauritania",
+  "iata": null,
+  "icao": "GQPT",
+  "latitude": 25.2367,
+  "longitude": -11.5887,
+  "display": "Bir Moghrein, Mauritania (GQPT)"
+ },
+ {
+  "name": "Kaédi Airport",
+  "city": "Kaedi",
+  "country": "Mauritania",
+  "iata": "KED",
+  "icao": "GQNK",
+  "latitude": 16.1595,
+  "longitude": -13.5076,
+  "display": "Kaedi, Mauritania (KED/GQNK)"
+ },
+ {
+  "name": "Kiffa Airport",
+  "city": "Kiffa",
+  "country": "Mauritania",
+  "iata": "KFA",
+  "icao": "GQNF",
+  "latitude": 16.59,
+  "longitude": -11.4062,
+  "display": "Kiffa, Mauritania (KFA/GQNF)"
+ },
+ {
+  "name": "Néma Airport",
+  "city": "Nema",
+  "country": "Mauritania",
+  "iata": "EMN",
+  "icao": "GQNI",
+  "latitude": 16.622,
+  "longitude": -7.3166,
+  "display": "Nema, Mauritania (EMN/GQNI)"
+ },
+ {
+  "name": "Nouadhibou International Airport",
+  "city": "Nouadhibou",
+  "country": "Mauritania",
+  "iata": "NDB",
+  "icao": "GQPP",
+  "latitude": 20.9331,
+  "longitude": -17.03,
+  "display": "Nouadhibou, Mauritania (NDB/GQPP)"
+ },
+ {
+  "name": "Nouakchott–Oumtounsy International Airport",
+  "city": "Nouakschott",
+  "country": "Mauritania",
+  "iata": "NKC",
+  "icao": "GQNO",
+  "latitude": 18.31,
+  "longitude": -15.96972,
+  "display": "Nouakschott, Mauritania (NKC/GQNO)"
+ },
+ {
+  "name": "Sélibaby Airport",
+  "city": "Selibabi",
+  "country": "Mauritania",
+  "iata": "SEY",
+  "icao": "GQNS",
+  "latitude": 15.1797,
+  "longitude": -12.2073,
+  "display": "Selibabi, Mauritania (SEY/GQNS)"
+ },
+ {
+  "name": "Tidjikja Airport",
+  "city": "Tidjikja",
+  "country": "Mauritania",
+  "iata": "TIY",
+  "icao": "GQND",
+  "latitude": 18.5701,
+  "longitude": -11.4235,
+  "display": "Tidjikja, Mauritania (TIY/GQND)"
+ },
+ {
+  "name": "Tazadit Airport",
+  "city": "Zouerat",
+  "country": "Mauritania",
+  "iata": "OUZ",
+  "icao": "GQPZ",
+  "latitude": 22.7564,
+  "longitude": -12.4836,
+  "display": "Zouerat, Mauritania (OUZ/GQPZ)"
+ },
+ {
+  "name": "Sir Seewoosagur Ramgoolam International Airport",
+  "city": "Plaisance",
+  "country": "Mauritius",
+  "iata": "MRU",
+  "icao": "FIMP",
+  "latitude": -20.4302,
+  "longitude": 57.6836,
+  "display": "Plaisance, Mauritius (MRU/FIMP)"
+ },
+ {
+  "name": "Sir Charles Gaetan Duval Airport",
+  "city": "Rodriguez Island",
+  "country": "Mauritius",
+  "iata": "RRG",
+  "icao": "FIMR",
+  "latitude": -19.7577,
+  "longitude": 63.361,
+  "display": "Rodriguez Island, Mauritius (RRG/FIMR)"
+ },
+ {
+  "name": "Al Massira Airport",
+  "city": "Agadir",
+  "country": "Morocco",
+  "iata": "AGA",
+  "icao": "GMAD",
+  "latitude": 30.325,
+  "longitude": -9.41307,
+  "display": "Agadir, Morocco (AGA/GMAD)"
+ },
+ {
+  "name": "Cherif Al Idrissi Airport",
+  "city": "Al Hociema",
+  "country": "Morocco",
+  "iata": "AHU",
+  "icao": "GMTA",
+  "latitude": 35.1771,
+  "longitude": -3.83952,
+  "display": "Al Hociema, Morocco (AHU/GMTA)"
+ },
+ {
+  "name": "Ben Slimane Airport",
+  "city": "Ben Slimane",
+  "country": "Morocco",
+  "iata": "GMD",
+  "icao": "GMMB",
+  "latitude": 33.6554,
+  "longitude": -7.22145,
+  "display": "Ben Slimane, Morocco (GMD/GMMB)"
+ },
+ {
+  "name": "Beni Mellal Airport",
+  "city": "Beni Mellal",
+  "country": "Morocco",
+  "iata": "BEM",
+  "icao": "GMMD",
+  "latitude": 32.4019,
+  "longitude": -6.3159,
+  "display": "Beni Mellal, Morocco (BEM/GMMD)"
+ },
+ {
+  "name": "Bouarfa Airport",
+  "city": "Bouarfa",
+  "country": "Morocco",
+  "iata": "UAR",
+  "icao": "GMFB",
+  "latitude": 32.51431,
+  "longitude": -1.98306,
+  "display": "Bouarfa, Morocco (UAR/GMFB)"
+ },
+ {
+  "name": "Mohammed V International Airport",
+  "city": "Casablanca",
+  "country": "Morocco",
+  "iata": "CMN",
+  "icao": "GMMN",
+  "latitude": 33.3675,
+  "longitude": -7.58997,
+  "display": "Casablanca, Morocco (CMN/GMMN)"
+ },
+ {
+  "name": "Nador International Airport",
+  "city": "El Aroui",
+  "country": "Morocco",
+  "iata": "NDR",
+  "icao": "GMMW",
+  "latitude": 34.9888,
+  "longitude": -3.02821,
+  "display": "El Aroui, Morocco (NDR/GMMW)"
+ },
+ {
+  "name": "Moulay Ali Cherif Airport",
+  "city": "Er-rachidia",
+  "country": "Morocco",
+  "iata": "ERH",
+  "icao": "GMFK",
+  "latitude": 31.9475,
+  "longitude": -4.39833,
+  "display": "Er-rachidia, Morocco (ERH/GMFK)"
+ },
+ {
+  "name": "Mogador Airport",
+  "city": "Essadouira",
+  "country": "Morocco",
+  "iata": "ESU",
+  "icao": "GMMI",
+  "latitude": 31.3975,
+  "longitude": -9.68167,
+  "display": "Essadouira, Morocco (ESU/GMMI)"
+ },
+ {
+  "name": "Fes Sefrou Airport",
+  "city": "Fes",
+  "country": "Morocco",
+  "iata": null,
+  "icao": "GMFU",
+  "latitude": 34.0081,
+  "longitude": -4.96556,
+  "display": "Fes, Morocco (GMFU)"
+ },
+ {
+  "name": "Saïss Airport",
+  "city": "Fes",
+  "country": "Morocco",
+  "iata": "FEZ",
+  "icao": "GMFF",
+  "latitude": 33.9273,
+  "longitude": -4.97796,
+  "display": "Fes, Morocco (FEZ/GMFF)"
+ },
+ {
+  "name": "Ifrane Airport",
+  "city": "Ifrane",
+  "country": "Morocco",
+  "iata": null,
+  "icao": "GMFI",
+  "latitude": 33.5053,
+  "longitude": -5.1529,
+  "display": "Ifrane, Morocco (GMFI)"
+ },
+ {
+  "name": "Kenitra Airport",
+  "city": "Kentira",
+  "country": "Morocco",
+  "iata": "NNA",
+  "icao": "GMMY",
+  "latitude": 34.2989,
+  "longitude": -6.59588,
+  "display": "Kentira, Morocco (NNA/GMMY)"
+ },
+ {
+  "name": "Menara Airport",
+  "city": "Marrakech",
+  "country": "Morocco",
+  "iata": "RAK",
+  "icao": "GMMX",
+  "latitude": 31.6069,
+  "longitude": -8.0363,
+  "display": "Marrakech, Morocco (RAK/GMMX)"
+ },
+ {
+  "name": "Bassatine Airport",
+  "city": "Meknes",
+  "country": "Morocco",
+  "iata": "MEK",
+  "icao": "GMFM",
+  "latitude": 33.8791,
+  "longitude": -5.51512,
+  "display": "Meknes, Morocco (MEK/GMFM)"
+ },
+ {
+  "name": "Ouarzazate Airport",
+  "city": "Ouarzazate",
+  "country": "Morocco",
+  "iata": "OZZ",
+  "icao": "GMMZ",
+  "latitude": 30.9391,
+  "longitude": -6.90943,
+  "display": "Ouarzazate, Morocco (OZZ/GMMZ)"
+ },
+ {
+  "name": "Angads Airport",
+  "city": "Oujda",
+  "country": "Morocco",
+  "iata": "OUD",
+  "icao": "GMFO",
+  "latitude": 34.7872,
+  "longitude": -1.92399,
+  "display": "Oujda, Morocco (OUD/GMFO)"
+ },
+ {
+  "name": "Rabat-Salé Airport",
+  "city": "Rabat",
+  "country": "Morocco",
+  "iata": "RBA",
+  "icao": "GMME",
+  "latitude": 34.0515,
+  "longitude": -6.75152,
+  "display": "Rabat, Morocco (RBA/GMME)"
+ },
+ {
+  "name": "Tan Tan Airport",
+  "city": "Tan Tan",
+  "country": "Morocco",
+  "iata": "TTA",
+  "icao": "GMAT",
+  "latitude": 28.4482,
+  "longitude": -11.1613,
+  "display": "Tan Tan, Morocco (TTA/GMAT)"
+ },
+ {
+  "name": "Ibn Batouta Airport",
+  "city": "Tanger",
+  "country": "Morocco",
+  "iata": "TNG",
+  "icao": "GMTT",
+  "latitude": 35.7269,
+  "longitude": -5.91689,
+  "display": "Tanger, Morocco (TNG/GMTT)"
+ },
+ {
+  "name": "Saniat R'mel Airport",
+  "city": "Tetouan",
+  "country": "Morocco",
+  "iata": "TTU",
+  "icao": "GMTN",
+  "latitude": 35.5943,
+  "longitude": -5.32002,
+  "display": "Tetouan, Morocco (TTU/GMTN)"
+ },
+ {
+  "name": "Zagora Airport",
+  "city": "Zagora",
+  "country": "Morocco",
+  "iata": "OZG",
+  "icao": "GMAZ",
+  "latitude": 30.3203,
+  "longitude": -5.86667,
+  "display": "Zagora, Morocco (OZG/GMAZ)"
+ },
+ {
+  "name": "Beira Airport",
+  "city": "Beira",
+  "country": "Mozambique",
+  "iata": "BEW",
+  "icao": "FQBR",
+  "latitude": -19.7964,
+  "longitude": 34.9076,
+  "display": "Beira, Mozambique (BEW/FQBR)"
+ },
+ {
+  "name": "Chimoio Airport",
+  "city": "Chimoio",
+  "country": "Mozambique",
+  "iata": "VPY",
+  "icao": "FQCH",
+  "latitude": -19.1513,
+  "longitude": 33.429,
+  "display": "Chimoio, Mozambique (VPY/FQCH)"
+ },
+ {
+  "name": "Cuamba Airport",
+  "city": "Cuamba",
+  "country": "Mozambique",
+  "iata": "FXO",
+  "icao": "FQCB",
+  "latitude": -14.815,
+  "longitude": 36.53,
+  "display": "Cuamba, Mozambique (FXO/FQCB)"
+ },
+ {
+  "name": "Inhaca Airport",
+  "city": "Inhaca",
+  "country": "Mozambique",
+  "iata": "IHC",
+  "icao": "FQIA",
+  "latitude": -25.99714,
+  "longitude": 32.92935,
+  "display": "Inhaca, Mozambique (IHC/FQIA)"
+ },
+ {
+  "name": "Inhambane Airport",
+  "city": "Inhambane",
+  "country": "Mozambique",
+  "iata": "INH",
+  "icao": "FQIN",
+  "latitude": -23.8764,
+  "longitude": 35.4085,
+  "display": "Inhambane, Mozambique (INH/FQIN)"
+ },
+ {
+  "name": "Lichinga Airport",
+  "city": "Lichinga",
+  "country": "Mozambique",
+  "iata": "VXC",
+  "icao": "FQLC",
+  "latitude": -13.274,
+  "longitude": 35.2663,
+  "display": "Lichinga, Mozambique (VXC/FQLC)"
+ },
+ {
+  "name": "Lumbo Airport",
+  "city": "Lumbo",
+  "country": "Mozambique",
+  "iata": "LFB",
+  "icao": "FQLU",
+  "latitude": -15.0331,
+  "longitude": 40.6717,
+  "display": "Lumbo, Mozambique (LFB/FQLU)"
+ },
+ {
+  "name": "Maputo Airport",
+  "city": "Maputo",
+  "country": "Mozambique",
+  "iata": "MPM",
+  "icao": "FQMA",
+  "latitude": -25.9208,
+  "longitude": 32.5726,
+  "display": "Maputo, Mozambique (MPM/FQMA)"
+ },
+ {
+  "name": "Marrupa Airport",
+  "city": "Marrupa",
+  "country": "Mozambique",
+  "iata": null,
+  "icao": "FQMR",
+  "latitude": -13.2251,
+  "longitude": 37.5521,
+  "display": "Marrupa, Mozambique (FQMR)"
+ },
+ {
+  "name": "Mocímboa da Praia Airport",
+  "city": "Mocimboa Da Praia",
+  "country": "Mozambique",
+  "iata": "MZB",
+  "icao": "FQMP",
+  "latitude": -11.3618,
+  "longitude": 40.3549,
+  "display": "Mocimboa Da Praia, Mozambique (MZB/FQMP)"
+ },
+ {
+  "name": "Mueda Airport",
+  "city": "Mueda",
+  "country": "Mozambique",
+  "iata": "MUD",
+  "icao": "FQMD",
+  "latitude": -11.6729,
+  "longitude": 39.5631,
+  "display": "Mueda, Mozambique (MUD/FQMD)"
+ },
+ {
+  "name": "Nacala Airport",
+  "city": "Nacala",
+  "country": "Mozambique",
+  "iata": "MNC",
+  "icao": "FQNC",
+  "latitude": -14.4882,
+  "longitude": 40.7122,
+  "display": "Nacala, Mozambique (MNC/FQNC)"
+ },
+ {
+  "name": "Nampula Airport",
+  "city": "Nampula",
+  "country": "Mozambique",
+  "iata": "APL",
+  "icao": "FQNP",
+  "latitude": -15.1056,
+  "longitude": 39.2818,
+  "display": "Nampula, Mozambique (APL/FQNP)"
+ },
+ {
+  "name": "Pemba Airport",
+  "city": "Pemba",
+  "country": "Mozambique",
+  "iata": "POL",
+  "icao": "FQPB",
+  "latitude": -12.99176,
+  "longitude": 40.52401,
+  "display": "Pemba, Mozambique (POL/FQPB)"
+ },
+ {
+  "name": "Quelimane Airport",
+  "city": "Quelimane",
+  "country": "Mozambique",
+  "iata": "UEL",
+  "icao": "FQQL",
+  "latitude": -17.8555,
+  "longitude": 36.8691,
+  "display": "Quelimane, Mozambique (UEL/FQQL)"
+ },
+ {
+  "name": "Songo Airport",
+  "city": "Songo",
+  "country": "Mozambique",
+  "iata": null,
+  "icao": "FQSG",
+  "latitude": -15.6027,
+  "longitude": 32.7732,
+  "display": "Songo, Mozambique (FQSG)"
+ },
+ {
+  "name": "Chingozi Airport",
+  "city": "Tete",
+  "country": "Mozambique",
+  "iata": "TET",
+  "icao": "FQTT",
+  "latitude": -16.1048,
+  "longitude": 33.6402,
+  "display": "Tete, Mozambique (TET/FQTT)"
+ },
+ {
+  "name": "Ulongwe Airport",
+  "city": "Ulongwe",
+  "country": "Mozambique",
+  "iata": null,
+  "icao": "FQUG",
+  "latitude": -14.7046,
+  "longitude": 34.3524,
+  "display": "Ulongwe, Mozambique (FQUG)"
+ },
+ {
+  "name": "Vilankulo Airport",
+  "city": "Vilankulu",
+  "country": "Mozambique",
+  "iata": "VNX",
+  "icao": "FQVL",
+  "latitude": -22.0184,
+  "longitude": 35.3133,
+  "display": "Vilankulu, Mozambique (VNX/FQVL)"
+ },
+ {
+  "name": "Arandis Airport",
+  "city": "Arandis",
+  "country": "Namibia",
+  "iata": "ADI",
+  "icao": "FYAR",
+  "latitude": -22.4622,
+  "longitude": 14.98,
+  "display": "Arandis, Namibia (ADI/FYAR)"
+ },
+ {
+  "name": "Grootfontein Airport",
+  "city": "Grootfontein",
+  "country": "Namibia",
+  "iata": "GFY",
+  "icao": "FYGF",
+  "latitude": -19.6022,
+  "longitude": 18.1227,
+  "display": "Grootfontein, Namibia (GFY/FYGF)"
+ },
+ {
+  "name": "Farm Whitwater East Landing Strip",
+  "city": "Hardap",
+  "country": "Namibia",
+  "iata": null,
+  "icao": "FYGK",
+  "latitude": -24.63,
+  "longitude": 15.9392,
+  "display": "Hardap, Namibia (FYGK)"
+ },
+ {
+  "name": "Keetmanshoop Airport",
+  "city": "Keetmanshoop",
+  "country": "Namibia",
+  "iata": "KMP",
+  "icao": "FYKT",
+  "latitude": -26.5398,
+  "longitude": 18.1114,
+  "display": "Keetmanshoop, Namibia (KMP/FYKT)"
+ },
+ {
+  "name": "Luderitz Airport",
+  "city": "Luderitz",
+  "country": "Namibia",
+  "iata": "LUD",
+  "icao": "FYLZ",
+  "latitude": -26.6874,
+  "longitude": 15.2429,
+  "display": "Luderitz, Namibia (LUD/FYLZ)"
+ },
+ {
+  "name": "Mariental Airport",
+  "city": "Mariental",
+  "country": "Namibia",
+  "iata": null,
+  "icao": "FYML",
+  "latitude": -24.6054,
+  "longitude": 17.9254,
+  "display": "Mariental, Namibia (FYML)"
+ },
+ {
+  "name": "Mokuti Lodge Airport",
+  "city": "Mokuti Lodge",
+  "country": "Namibia",
+  "iata": "OKU",
+  "icao": "FYMO",
+  "latitude": -18.8128,
+  "longitude": 17.0594,
+  "display": "Mokuti Lodge, Namibia (OKU/FYMO)"
+ },
+ {
+  "name": "Katima Mulilo Airport",
+  "city": "Mpacha",
+  "country": "Namibia",
+  "iata": "MPA",
+  "icao": "FYKM",
+  "latitude": -17.6344,
+  "longitude": 24.1767,
+  "display": "Mpacha, Namibia (MPA/FYKM)"
+ },
+ {
+  "name": "Okaukuejo Airport",
+  "city": "Okaukuejo",
+  "country": "Namibia",
+  "iata": "OKF",
+  "icao": "FYOO",
+  "latitude": -19.1492,
+  "longitude": 15.9119,
+  "display": "Okaukuejo, Namibia (OKF/FYOO)"
+ },
+ {
+  "name": "Ondangwa Airport",
+  "city": "Ondangwa",
+  "country": "Namibia",
+  "iata": "OND",
+  "icao": "FYOA",
+  "latitude": -17.8782,
+  "longitude": 15.9526,
+  "display": "Ondangwa, Namibia (OND/FYOA)"
+ },
+ {
+  "name": "Oranjemund Airport",
+  "city": "Oranjemund",
+  "country": "Namibia",
+  "iata": "OMD",
+  "icao": "FYOG",
+  "latitude": -28.5847,
+  "longitude": 16.4467,
+  "display": "Oranjemund, Namibia (OMD/FYOG)"
+ },
+ {
+  "name": "Otjiwarongo Airport",
+  "city": "Otjiwarongo",
+  "country": "Namibia",
+  "iata": "OTJ",
+  "icao": "FYOW",
+  "latitude": -20.4347,
+  "longitude": 16.6608,
+  "display": "Otjiwarongo, Namibia (OTJ/FYOW)"
+ },
+ {
+  "name": "Rundu Airport",
+  "city": "Rundu",
+  "country": "Namibia",
+  "iata": "NDU",
+  "icao": "FYRU",
+  "latitude": -17.9565,
+  "longitude": 19.7194,
+  "display": "Rundu, Namibia (NDU/FYRU)"
+ },
+ {
+  "name": "Swakopmund Airport",
+  "city": "Swakopmund",
+  "country": "Namibia",
+  "iata": "SWP",
+  "icao": "FYSM",
+  "latitude": -22.6619,
+  "longitude": 14.5681,
+  "display": "Swakopmund, Namibia (SWP/FYSM)"
+ },
+ {
+  "name": "Tsumeb Airport",
+  "city": "Tsumeb",
+  "country": "Namibia",
+  "iata": "TSB",
+  "icao": "FYTM",
+  "latitude": -19.2619,
+  "longitude": 17.7325,
+  "display": "Tsumeb, Namibia (TSB/FYTM)"
+ },
+ {
+  "name": "Walvis Bay Airport",
+  "city": "Walvis Bay",
+  "country": "Namibia",
+  "iata": "WVB",
+  "icao": "FYWB",
+  "latitude": -22.9799,
+  "longitude": 14.6453,
+  "display": "Walvis Bay, Namibia (WVB/FYWB)"
+ },
+ {
+  "name": "Eros Airport",
+  "city": "Windhoek",
+  "country": "Namibia",
+  "iata": "ERS",
+  "icao": "FYWE",
+  "latitude": -22.6122,
+  "longitude": 17.0804,
+  "display": "Windhoek, Namibia (ERS/FYWE)"
+ },
+ {
+  "name": "Hosea Kutako International Airport",
+  "city": "Windhoek",
+  "country": "Namibia",
+  "iata": "WDH",
+  "icao": "FYWH",
+  "latitude": -22.4799,
+  "longitude": 17.4709,
+  "display": "Windhoek, Namibia (WDH/FYWH)"
+ },
+ {
+  "name": "Mano Dayak International Airport",
+  "city": "Agadez",
+  "country": "Niger",
+  "iata": "AJY",
+  "icao": "DRZA",
+  "latitude": 16.966,
+  "longitude": 8.00011,
+  "display": "Agadez, Niger (AJY/DRZA)"
+ },
+ {
+  "name": "Diffa Airport",
+  "city": "Diffa",
+  "country": "Niger",
+  "iata": null,
+  "icao": "DRZF",
+  "latitude": 13.3729,
+  "longitude": 12.6267,
+  "display": "Diffa, Niger (DRZF)"
+ },
+ {
+  "name": "Dirkou Airport",
+  "city": "Dirkou",
+  "country": "Niger",
+  "iata": null,
+  "icao": "DRZD",
+  "latitude": 18.9687,
+  "longitude": 12.8687,
+  "display": "Dirkou, Niger (DRZD)"
+ },
+ {
+  "name": "Maradi Airport",
+  "city": "Maradi",
+  "country": "Niger",
+  "iata": "MFQ",
+  "icao": "DRRM",
+  "latitude": 13.5025,
+  "longitude": 7.12675,
+  "display": "Maradi, Niger (MFQ/DRRM)"
+ },
+ {
+  "name": "Diori Hamani International Airport",
+  "city": "Niamey",
+  "country": "Niger",
+  "iata": "NIM",
+  "icao": "DRRN",
+  "latitude": 13.4815,
+  "longitude": 2.18361,
+  "display": "Niamey, Niger (NIM/DRRN)"
+ },
+ {
+  "name": "Tahoua Airport",
+  "city": "Tahoua",
+  "country": "Niger",
+  "iata": "THZ",
+  "icao": "DRRT",
+  "latitude": 14.8757,
+  "longitude": 5.26536,
+  "display": "Tahoua, Niger (THZ/DRRT)"
+ },
+ {
+  "name": "Zinder Airport",
+  "city": "Zinder",
+  "country": "Niger",
+  "iata": "ZND",
+  "icao": "DRZR",
+  "latitude": 13.779,
+  "longitude": 8.98376,
+  "display": "Zinder, Niger (ZND/DRZR)"
+ },
+ {
+  "name": "Nnamdi Azikiwe International Airport",
+  "city": "Abuja",
+  "country": "Nigeria",
+  "iata": "ABV",
+  "icao": "DNAA",
+  "latitude": 9.00679,
+  "longitude": 7.26317,
+  "display": "Abuja, Nigeria (ABV/DNAA)"
+ },
+ {
+  "name": "Akure Airport",
+  "city": "Akure",
+  "country": "Nigeria",
+  "iata": "AKR",
+  "icao": "DNAK",
+  "latitude": 7.24674,
+  "longitude": 5.30101,
+  "display": "Akure, Nigeria (AKR/DNAK)"
+ },
+ {
+  "name": "Asaba International Airport",
+  "city": "Asaba",
+  "country": "Nigeria",
+  "iata": "ABB",
+  "icao": "DNAS",
+  "latitude": 6.20417,
+  "longitude": 6.66528,
+  "display": "Asaba, Nigeria (ABB/DNAS)"
+ },
+ {
+  "name": "Sir Abubakar Tafawa Balewa International Airport",
+  "city": "Bauchi",
+  "country": "Nigeria",
+  "iata": "BCU",
+  "icao": "DNBC",
+  "latitude": 10.48283,
+  "longitude": 9.744,
+  "display": "Bauchi, Nigeria (BCU/DNBC)"
+ },
+ {
+  "name": "Benin Airport",
+  "city": "Benin",
+  "country": "Nigeria",
+  "iata": "BNI",
+  "icao": "DNBE",
+  "latitude": 6.31698,
+  "longitude": 5.5995,
+  "display": "Benin, Nigeria (BNI/DNBE)"
+ },
+ {
+  "name": "Srr Ahmadu Bello International Airport",
+  "city": "Birnin Kebbi",
+  "country": "Nigeria",
+  "iata": null,
+  "icao": "DNBK",
+  "latitude": 12.48056,
+  "longitude": 4.36944,
+  "display": "Birnin Kebbi, Nigeria (DNBK)"
+ },
+ {
+  "name": "Margaret Ekpo International Airport",
+  "city": "Calabar",
+  "country": "Nigeria",
+  "iata": "CBQ",
+  "icao": "DNCA",
+  "latitude": 4.97602,
+  "longitude": 8.3472,
+  "display": "Calabar, Nigeria (CBQ/DNCA)"
+ },
+ {
+  "name": "Dutse International Airport",
+  "city": "Dutse",
+  "country": "Nigeria",
+  "iata": null,
+  "icao": "DNDS",
+  "latitude": 11.79517,
+  "longitude": 9.31167,
+  "display": "Dutse, Nigeria (DNDS)"
+ },
+ {
+  "name": "Akanu Ibiam International Airport",
+  "city": "Enugu",
+  "country": "Nigeria",
+  "iata": "ENU",
+  "icao": "DNEN",
+  "latitude": 6.47427,
+  "longitude": 7.56196,
+  "display": "Enugu, Nigeria (ENU/DNEN)"
+ },
+ {
+  "name": "Gombe Lawanti International Airport",
+  "city": "Gombe",
+  "country": "Nigeria",
+  "iata": "GMO",
+  "icao": "DNGO",
+  "latitude": 10.29833,
+  "longitude": 10.89639,
+  "display": "Gombe, Nigeria (GMO/DNGO)"
+ },
+ {
+  "name": "Gusau Airport",
+  "city": "Gusau",
+  "country": "Nigeria",
+  "iata": null,
+  "icao": "DNGU",
+  "latitude": 12.1717,
+  "longitude": 6.69611,
+  "display": "Gusau, Nigeria (DNGU)"
+ },
+ {
+  "name": "Ibadan Airport",
+  "city": "Ibadan",
+  "country": "Nigeria",
+  "iata": "IBA",
+  "icao": "DNIB",
+  "latitude": 7.36246,
+  "longitude": 3.97833,
+  "display": "Ibadan, Nigeria (IBA/DNIB)"
+ },
+ {
+  "name": "Ilorin International Airport",
+  "city": "Ilorin",
+  "country": "Nigeria",
+  "iata": "ILR",
+  "icao": "DNIL",
+  "latitude": 8.44021,
+  "longitude": 4.49392,
+  "display": "Ilorin, Nigeria (ILR/DNIL)"
+ },
+ {
+  "name": "Sam Mbakwe International Airport",
+  "city": "Imo",
+  "country": "Nigeria",
+  "iata": "QOW",
+  "icao": "DNIM",
+  "latitude": 5.42706,
+  "longitude": 7.20603,
+  "display": "Imo, Nigeria (QOW/DNIM)"
+ },
+ {
+  "name": "Jalingo Airport",
+  "city": "Jalingo",
+  "country": "Nigeria",
+  "iata": null,
+  "icao": "DNJA",
+  "latitude": 8.90059,
+  "longitude": 11.27946,
+  "display": "Jalingo, Nigeria (DNJA)"
+ },
+ {
+  "name": "Yakubu Gowon Airport",
+  "city": "Jos",
+  "country": "Nigeria",
+  "iata": "JOS",
+  "icao": "DNJO",
+  "latitude": 9.63983,
+  "longitude": 8.86905,
+  "display": "Jos, Nigeria (JOS/DNJO)"
+ },
+ {
+  "name": "Kaduna Airport",
+  "city": "Kaduna",
+  "country": "Nigeria",
+  "iata": "KAD",
+  "icao": "DNKA",
+  "latitude": 10.696,
+  "longitude": 7.32011,
+  "display": "Kaduna, Nigeria (KAD/DNKA)"
+ },
+ {
+  "name": "Mallam Aminu International Airport",
+  "city": "Kano",
+  "country": "Nigeria",
+  "iata": "KAN",
+  "icao": "DNKN",
+  "latitude": 12.0476,
+  "longitude": 8.52462,
+  "display": "Kano, Nigeria (KAN/DNKN)"
+ },
+ {
+  "name": "Murtala Muhammed International Airport",
+  "city": "Lagos",
+  "country": "Nigeria",
+  "iata": "LOS",
+  "icao": "DNMM",
+  "latitude": 6.57737,
+  "longitude": 3.32116,
+  "display": "Lagos, Nigeria (LOS/DNMM)"
+ },
+ {
+  "name": "Maiduguri International Airport",
+  "city": "Maiduguri",
+  "country": "Nigeria",
+  "iata": "MIU",
+  "icao": "DNMA",
+  "latitude": 11.8553,
+  "longitude": 13.0809,
+  "display": "Maiduguri, Nigeria (MIU/DNMA)"
+ },
+ {
+  "name": "Makurdi Airport",
+  "city": "Makurdi",
+  "country": "Nigeria",
+  "iata": "MDI",
+  "icao": "DNMK",
+  "latitude": 7.70388,
+  "longitude": 8.61394,
+  "display": "Makurdi, Nigeria (MDI/DNMK)"
+ },
+ {
+  "name": "Minna Airport",
+  "city": "Minna",
+  "country": "Nigeria",
+  "iata": "MXJ",
+  "icao": "DNMN",
+  "latitude": 9.65217,
+  "longitude": 6.46226,
+  "display": "Minna, Nigeria (MXJ/DNMN)"
+ },
+ {
+  "name": "Warri Airport",
+  "city": "Osubi",
+  "country": "Nigeria",
+  "iata": "QRW",
+  "icao": "DNSU",
+  "latitude": 5.59611,
+  "longitude": 5.81778,
+  "display": "Osubi, Nigeria (QRW/DNSU)"
+ },
+ {
+  "name": "Port Harcourt International Airport",
+  "city": "Port Hartcourt",
+  "country": "Nigeria",
+  "iata": "PHC",
+  "icao": "DNPO",
+  "latitude": 5.01549,
+  "longitude": 6.94959,
+  "display": "Port Hartcourt, Nigeria (PHC/DNPO)"
+ },
+ {
+  "name": "Sadiq Abubakar III International Airport",
+  "city": "Sokoto",
+  "country": "Nigeria",
+  "iata": "SKO",
+  "icao": "DNSO",
+  "latitude": 12.9163,
+  "longitude": 5.20719,
+  "display": "Sokoto, Nigeria (SKO/DNSO)"
+ },
+ {
+  "name": "Akwa Ibom International Airport",
+  "city": "Uyo",
+  "country": "Nigeria",
+  "iata": "QUO",
+  "icao": "DNAI",
+  "latitude": 4.8725,
+  "longitude": 8.093,
+  "display": "Uyo, Nigeria (QUO/DNAI)"
+ },
+ {
+  "name": "Yola Airport",
+  "city": "Yola",
+  "country": "Nigeria",
+  "iata": "YOL",
+  "icao": "DNYO",
+  "latitude": 9.25755,
+  "longitude": 12.4304,
+  "display": "Yola, Nigeria (YOL/DNYO)"
+ },
+ {
+  "name": "Zaria Airport",
+  "city": "Zaria",
+  "country": "Nigeria",
+  "iata": "ZAR",
+  "icao": "DNZA",
+  "latitude": 11.1302,
+  "longitude": 7.68581,
+  "display": "Zaria, Nigeria (ZAR/DNZA)"
+ },
+ {
+  "name": "Gisenyi Airport",
+  "city": "Gisenyi",
+  "country": "Rwanda",
+  "iata": "GYI",
+  "icao": "HRYG",
+  "latitude": -1.6772,
+  "longitude": 29.2589,
+  "display": "Gisenyi, Rwanda (GYI/HRYG)"
+ },
+ {
+  "name": "Kamembe Airport",
+  "city": "Kamembe",
+  "country": "Rwanda",
+  "iata": "KME",
+  "icao": "HRZA",
+  "latitude": -2.46224,
+  "longitude": 28.9079,
+  "display": "Kamembe, Rwanda (KME/HRZA)"
+ },
+ {
+  "name": "Kigali International Airport",
+  "city": "Kigali",
+  "country": "Rwanda",
+  "iata": "KGL",
+  "icao": "HRYR",
+  "latitude": -1.96863,
+  "longitude": 30.1395,
+  "display": "Kigali, Rwanda (KGL/HRYR)"
+ },
+ {
+  "name": "Principe Airport",
+  "city": "Principe",
+  "country": "Sao Tome and Principe",
+  "iata": "PCP",
+  "icao": "FPPR",
+  "latitude": 1.66294,
+  "longitude": 7.41174,
+  "display": "Principe, Sao Tome and Principe (PCP/FPPR)"
+ },
+ {
+  "name": "São Tomé International Airport",
+  "city": "Sao Tome",
+  "country": "Sao Tome and Principe",
+  "iata": "TMS",
+  "icao": "FPST",
+  "latitude": 0.37817,
+  "longitude": 6.71215,
+  "display": "Sao Tome, Sao Tome and Principe (TMS/FPST)"
+ },
+ {
+  "name": "Bakel Airport",
+  "city": "Bakel",
+  "country": "Senegal",
+  "iata": "BXE",
+  "icao": "GOTB",
+  "latitude": 14.8473,
+  "longitude": -12.4683,
+  "display": "Bakel, Senegal (BXE/GOTB)"
+ },
+ {
+  "name": "Cap Skirring Airport",
+  "city": "Cap Skiring",
+  "country": "Senegal",
+  "iata": "CSK",
+  "icao": "GOGS",
+  "latitude": 12.39533,
+  "longitude": -16.748,
+  "display": "Cap Skiring, Senegal (CSK/GOGS)"
+ },
+ {
+  "name": "Léopold Sédar Senghor International Airport",
+  "city": "Dakar",
+  "country": "Senegal",
+  "iata": "DKR",
+  "icao": "GOOY",
+  "latitude": 14.7397,
+  "longitude": -17.4902,
+  "display": "Dakar, Senegal (DKR/GOOY)"
+ },
+ {
+  "name": "Blaise Diagne International Airport",
+  "city": "Diass",
+  "country": "Senegal",
+  "iata": "DSS",
+  "icao": "GOBD",
+  "latitude": 14.67,
+  "longitude": -17.07333,
+  "display": "Diass, Senegal (DSS/GOBD)"
+ },
+ {
+  "name": "Kaolack Airport",
+  "city": "Kaolack",
+  "country": "Senegal",
+  "iata": "KLC",
+  "icao": "GOOK",
+  "latitude": 14.1469,
+  "longitude": -16.0513,
+  "display": "Kaolack, Senegal (KLC/GOOK)"
+ },
+ {
+  "name": "Kédougou Airport",
+  "city": "Kedougou",
+  "country": "Senegal",
+  "iata": "KGG",
+  "icao": "GOTK",
+  "latitude": 12.5723,
+  "longitude": -12.2203,
+  "display": "Kedougou, Senegal (KGG/GOTK)"
+ },
+ {
+  "name": "Kolda North Airport",
+  "city": "Kolda",
+  "country": "Senegal",
+  "iata": "KDA",
+  "icao": "GODK",
+  "latitude": 12.8985,
+  "longitude": -14.9681,
+  "display": "Kolda, Senegal (KDA/GODK)"
+ },
+ {
+  "name": "Ouro Sogui Airport",
+  "city": "Matam",
+  "country": "Senegal",
+  "iata": "MAX",
+  "icao": "GOSM",
+  "latitude": 15.5936,
+  "longitude": -13.3228,
+  "display": "Matam, Senegal (MAX/GOSM)"
+ },
+ {
+  "name": "Saint Louis Airport",
+  "city": "St. Louis",
+  "country": "Senegal",
+  "iata": "XLS",
+  "icao": "GOSS",
+  "latitude": 16.0508,
+  "longitude": -16.4632,
+  "display": "St. Louis, Senegal (XLS/GOSS)"
+ },
+ {
+  "name": "Tambacounda Airport",
+  "city": "Tambacounda",
+  "country": "Senegal",
+  "iata": "TUD",
+  "icao": "GOTT",
+  "latitude": 13.7368,
+  "longitude": -13.6531,
+  "display": "Tambacounda, Senegal (TUD/GOTT)"
+ },
+ {
+  "name": "Ziguinchor Airport",
+  "city": "Ziguinchor",
+  "country": "Senegal",
+  "iata": "ZIG",
+  "icao": "GOGG",
+  "latitude": 12.5556,
+  "longitude": -16.2818,
+  "display": "Ziguinchor, Senegal (ZIG/GOGG)"
+ },
+ {
+  "name": "Alphonse Airport",
+  "city": "Alphonse",
+  "country": "Seychelles",
+  "iata": null,
+  "icao": "FSAL",
+  "latitude": -7.00478,
+  "longitude": 52.7262,
+  "display": "Alphonse, Seychelles (FSAL)"
+ },
+ {
+  "name": "Assumption Island Airport",
+  "city": "Assumption Island",
+  "country": "Seychelles",
+  "iata": null,
+  "icao": "FSAS",
+  "latitude": -9.74222,
+  "longitude": 46.5068,
+  "display": "Assumption Island, Seychelles (FSAS)"
+ },
+ {
+  "name": "Bird Island Airport",
+  "city": "Bird Island",
+  "country": "Seychelles",
+  "iata": "BDI",
+  "icao": "FSSB",
+  "latitude": -3.72472,
+  "longitude": 55.2053,
+  "display": "Bird Island, Seychelles (BDI/FSSB)"
+ },
+ {
+  "name": "Coetivy Airport",
+  "city": "Coetivy",
+  "country": "Seychelles",
+  "iata": null,
+  "icao": "FSSC",
+  "latitude": -7.13457,
+  "longitude": 56.2782,
+  "display": "Coetivy, Seychelles (FSSC)"
+ },
+ {
+  "name": "Desroches Airport",
+  "city": "Desroches",
+  "country": "Seychelles",
+  "iata": "DES",
+  "icao": "FSDR",
+  "latitude": -5.6967,
+  "longitude": 53.6558,
+  "display": "Desroches, Seychelles (DES/FSDR)"
+ },
+ {
+  "name": "Farquhar Airport",
+  "city": "Farquhar",
+  "country": "Seychelles",
+  "iata": null,
+  "icao": "FSFA",
+  "latitude": -10.1096,
+  "longitude": 51.1761,
+  "display": "Farquhar, Seychelles (FSFA)"
+ },
+ {
+  "name": "Seychelles International Airport",
+  "city": "Mahe",
+  "country": "Seychelles",
+  "iata": "SEZ",
+  "icao": "FSIA",
+  "latitude": -4.67434,
+  "longitude": 55.5218,
+  "display": "Mahe, Seychelles (SEZ/FSIA)"
+ },
+ {
+  "name": "Praslin Airport",
+  "city": "Praslin",
+  "country": "Seychelles",
+  "iata": "PRI",
+  "icao": "FSPP",
+  "latitude": -4.31929,
+  "longitude": 55.6914,
+  "display": "Praslin, Seychelles (PRI/FSPP)"
+ },
+ {
+  "name": "Bo Airport",
+  "city": "Bo",
+  "country": "Sierra Leone",
+  "iata": "KBS",
+  "icao": "GFBO",
+  "latitude": 7.9444,
+  "longitude": -11.761,
+  "display": "Bo, Sierra Leone (KBS/GFBO)"
+ },
+ {
+  "name": "Sherbro International Airport",
+  "city": "Bonthe",
+  "country": "Sierra Leone",
+  "iata": "BTE",
+  "icao": "GFBN",
+  "latitude": 7.53242,
+  "longitude": -12.5189,
+  "display": "Bonthe, Sierra Leone (BTE/GFBN)"
+ },
+ {
+  "name": "Hastings Airport",
+  "city": "Freetown",
+  "country": "Sierra Leone",
+  "iata": "HGS",
+  "icao": "GFHA",
+  "latitude": 8.39713,
+  "longitude": -13.1291,
+  "display": "Freetown, Sierra Leone (HGS/GFHA)"
+ },
+ {
+  "name": "Lungi International Airport",
+  "city": "Freetown",
+  "country": "Sierra Leone",
+  "iata": "FNA",
+  "icao": "GFLL",
+  "latitude": 8.61644,
+  "longitude": -13.1955,
+  "display": "Freetown, Sierra Leone (FNA/GFLL)"
+ },
+ {
+  "name": "Gbangbatok Airport",
+  "city": "Gbangbatok",
+  "country": "Sierra Leone",
+  "iata": "GBK",
+  "icao": "GFGK",
+  "latitude": 7.767,
+  "longitude": -12.383,
+  "display": "Gbangbatok, Sierra Leone (GBK/GFGK)"
+ },
+ {
+  "name": "Kenema Airport",
+  "city": "Kenema",
+  "country": "Sierra Leone",
+  "iata": "KEN",
+  "icao": "GFKE",
+  "latitude": 7.89129,
+  "longitude": -11.1766,
+  "display": "Kenema, Sierra Leone (KEN/GFKE)"
+ },
+ {
+  "name": "Yengema Airport",
+  "city": "Yengema",
+  "country": "Sierra Leone",
+  "iata": "WYE",
+  "icao": "GFYE",
+  "latitude": 8.61047,
+  "longitude": -11.0454,
+  "display": "Yengema, Sierra Leone (WYE/GFYE)"
+ },
+ {
+  "name": "Alula Airport",
+  "city": "Alula",
+  "country": "Somalia",
+  "iata": "ALU",
+  "icao": "HCMA",
+  "latitude": 11.9582,
+  "longitude": 50.748,
+  "display": "Alula, Somalia (ALU/HCMA)"
+ },
+ {
+  "name": "Baidoa Airport",
+  "city": "Baidoa",
+  "country": "Somalia",
+  "iata": "BIB",
+  "icao": "HCMB",
+  "latitude": 3.10222,
+  "longitude": 43.6286,
+  "display": "Baidoa, Somalia (BIB/HCMB)"
+ },
+ {
+  "name": "Berbera Airport",
+  "city": "Berbera",
+  "country": "Somalia",
+  "iata": "BBO",
+  "icao": "HCMI",
+  "latitude": 10.3892,
+  "longitude": 44.9411,
+  "display": "Berbera, Somalia (BBO/HCMI)"
+ },
+ {
+  "name": "Bosaso Airport",
+  "city": "Bosaso",
+  "country": "Somalia",
+  "iata": "BSA",
+  "icao": "HCMF",
+  "latitude": 11.2753,
+  "longitude": 49.1494,
+  "display": "Bosaso, Somalia (BSA/HCMF)"
+ },
+ {
+  "name": "Burao Airport",
+  "city": "Burao",
+  "country": "Somalia",
+  "iata": "BUO",
+  "icao": "HCMV",
+  "latitude": 9.5275,
+  "longitude": 45.5549,
+  "display": "Burao, Somalia (BUO/HCMV)"
+ },
+ {
+  "name": "Galcaio Airport",
+  "city": "Galcaio",
+  "country": "Somalia",
+  "iata": "GLK",
+  "icao": "HCMR",
+  "latitude": 6.78083,
+  "longitude": 47.4547,
+  "display": "Galcaio, Somalia (GLK/HCMR)"
+ },
+ {
+  "name": "Egal International Airport",
+  "city": "Hargeisa",
+  "country": "Somalia",
+  "iata": "HGA",
+  "icao": "HCMH",
+  "latitude": 9.51817,
+  "longitude": 44.0888,
+  "display": "Hargeisa, Somalia (HGA/HCMH)"
+ },
+ {
+  "name": "Kisimayu Airport",
+  "city": "Kismayu",
+  "country": "Somalia",
+  "iata": "KMU",
+  "icao": "HCMK",
+  "latitude": -0.37735,
+  "longitude": 42.4592,
+  "display": "Kismayu, Somalia (KMU/HCMK)"
+ },
+ {
+  "name": "Aden Adde International Airport",
+  "city": "Mogadishu",
+  "country": "Somalia",
+  "iata": "MGQ",
+  "icao": "HCMM",
+  "latitude": 2.01444,
+  "longitude": 45.3047,
+  "display": "Mogadishu, Somalia (MGQ/HCMM)"
+ },
+ {
+  "name": "Aggeneys Airport",
+  "city": "Aggeneys",
+  "country": "South Africa",
+  "iata": "AGZ",
+  "icao": "FAAG",
+  "latitude": -29.2818,
+  "longitude": 18.8139,
+  "display": "Aggeneys, South Africa (AGZ/FAAG)"
+ },
+ {
+  "name": "Alexander Bay Airport",
+  "city": "Alexander Bay",
+  "country": "South Africa",
+  "iata": "ALJ",
+  "icao": "FAAB",
+  "latitude": -28.575,
+  "longitude": 16.5333,
+  "display": "Alexander Bay, South Africa (ALJ/FAAB)"
+ },
+ {
+  "name": "Aliwal North Airport",
+  "city": "Aliwal North",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAAN",
+  "latitude": -30.68,
+  "longitude": 26.73,
+  "display": "Aliwal North, South Africa (FAAN)"
+ },
+ {
+  "name": "Alkantpan Copper Airport",
+  "city": "Alkantpan",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FACO",
+  "latitude": -29.9064,
+  "longitude": 22.3167,
+  "display": "Alkantpan, South Africa (FACO)"
+ },
+ {
+  "name": "Alldays Airport",
+  "city": "Alldays",
+  "country": "South Africa",
+  "iata": "ADY",
+  "icao": "FAAL",
+  "latitude": -22.679,
+  "longitude": 29.0555,
+  "display": "Alldays, South Africa (ADY/FAAL)"
+ },
+ {
+  "name": "Arathusa Safari Lodge Airport",
+  "city": "Arathusa",
+  "country": "South Africa",
+  "iata": "ASS",
+  "icao": "FACC",
+  "latitude": -24.74416,
+  "longitude": 31.5225,
+  "display": "Arathusa, South Africa (ASS/FACC)"
+ },
+ {
+  "name": "Bredasdorp Airport",
+  "city": "Barberton",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FABR",
+  "latitude": -34.665,
+  "longitude": 20.0628,
+  "display": "Barberton, South Africa (FABR)"
+ },
+ {
+  "name": "Bethlehem Airport",
+  "city": "Bethlehem",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FABM",
+  "latitude": -28.2484,
+  "longitude": 28.3361,
+  "display": "Bethlehem, South Africa (FABM)"
+ },
+ {
+  "name": "Bisho Airport",
+  "city": "Bisho",
+  "country": "South Africa",
+  "iata": "BIY",
+  "icao": "FABE",
+  "latitude": -32.8971,
+  "longitude": 27.2791,
+  "display": "Bisho, South Africa (BIY/FABE)"
+ },
+ {
+  "name": "Bram Fischer International Airport",
+  "city": "Bloemfontein",
+  "country": "South Africa",
+  "iata": "BFN",
+  "icao": "FABL",
+  "latitude": -29.0927,
+  "longitude": 26.3024,
+  "display": "Bloemfontein, South Africa (BFN/FABL)"
+ },
+ {
+  "name": "New Tempe Airport",
+  "city": "Bloemfontein",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FATP",
+  "latitude": -29.0329,
+  "longitude": 26.1576,
+  "display": "Bloemfontein, South Africa (FATP)"
+ },
+ {
+  "name": "Hendrik Potgieter Airport",
+  "city": "Bothaville",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FABO",
+  "latitude": -27.3668,
+  "longitude": 26.6292,
+  "display": "Bothaville, South Africa (FABO)"
+ },
+ {
+  "name": "Brakpan Airport",
+  "city": "Brakpan",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FABB",
+  "latitude": -26.2386,
+  "longitude": 28.3018,
+  "display": "Brakpan, South Africa (FABB)"
+ },
+ {
+  "name": "Brits Airport",
+  "city": "Brits",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FABS",
+  "latitude": -25.5323,
+  "longitude": 27.7759,
+  "display": "Brits, South Africa (FABS)"
+ },
+ {
+  "name": "Calvinia Airport",
+  "city": "Calvinia",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FACV",
+  "latitude": -31.5003,
+  "longitude": 19.7259,
+  "display": "Calvinia, South Africa (FACV)"
+ },
+ {
+  "name": "Cape Town Waterfort Heliport",
+  "city": "Cap Town",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FADW",
+  "latitude": 0.0,
+  "longitude": 0.0,
+  "display": "Cap Town, South Africa (FADW)"
+ },
+ {
+  "name": "Cape Town International Airport",
+  "city": "Cape Town",
+  "country": "South Africa",
+  "iata": "CPT",
+  "icao": "FACT",
+  "latitude": -33.9648,
+  "longitude": 18.6017,
+  "display": "Cape Town, South Africa (CPT/FACT)"
+ },
+ {
+  "name": "Witberg Tswalu Airport",
+  "city": "Dedeben",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FATW",
+  "latitude": -27.205,
+  "longitude": 22.4819,
+  "display": "Dedeben, South Africa (FATW)"
+ },
+ {
+  "name": "King Shaka International Airport",
+  "city": "Durban",
+  "country": "South Africa",
+  "iata": "DUR",
+  "icao": "FALE",
+  "latitude": -29.61444,
+  "longitude": 31.11972,
+  "display": "Durban, South Africa (DUR/FALE)"
+ },
+ {
+  "name": "Virginia Airport",
+  "city": "Durban",
+  "country": "South Africa",
+  "iata": "VIR",
+  "icao": "FAVG",
+  "latitude": -29.7706,
+  "longitude": 31.0584,
+  "display": "Durban, South Africa (VIR/FAVG)"
+ },
+ {
+  "name": "Ben Schoeman Airport",
+  "city": "East London",
+  "country": "South Africa",
+  "iata": "ELS",
+  "icao": "FAEL",
+  "latitude": -33.0356,
+  "longitude": 27.8259,
+  "display": "East London, South Africa (ELS/FAEL)"
+ },
+ {
+  "name": "Ermelo Airport",
+  "city": "Ermelo",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAEO",
+  "latitude": -26.4956,
+  "longitude": 29.9798,
+  "display": "Ermelo, South Africa (FAEO)"
+ },
+ {
+  "name": "Ficksburg Sentraoes Airport",
+  "city": "Ficksburg",
+  "country": "South Africa",
+  "iata": "FCB",
+  "icao": "FAFB",
+  "latitude": -28.8231,
+  "longitude": 27.9089,
+  "display": "Ficksburg, South Africa (FCB/FAFB)"
+ },
+ {
+  "name": "George Airport",
+  "city": "George",
+  "country": "South Africa",
+  "iata": "GRJ",
+  "icao": "FAGG",
+  "latitude": -34.0056,
+  "longitude": 22.3789,
+  "display": "George, South Africa (GRJ/FAGG)"
+ },
+ {
+  "name": "Graaff Reinet Airport",
+  "city": "Graaff Reinet",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAGR",
+  "latitude": -32.1936,
+  "longitude": 24.5414,
+  "display": "Graaff Reinet, South Africa (FAGR)"
+ },
+ {
+  "name": "Grahamstown Airport",
+  "city": "Grahamstown",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAGT",
+  "latitude": -33.2847,
+  "longitude": 26.4981,
+  "display": "Grahamstown, South Africa (FAGT)"
+ },
+ {
+  "name": "Greytown Airport",
+  "city": "Greytown",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAGY",
+  "latitude": -29.122,
+  "longitude": 30.5867,
+  "display": "Greytown, South Africa (FAGY)"
+ },
+ {
+  "name": "Harmony Airport",
+  "city": "Harmony",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAHA",
+  "latitude": -28.0787,
+  "longitude": 26.8612,
+  "display": "Harmony, South Africa (FAHA)"
+ },
+ {
+  "name": "Harrismith Airport",
+  "city": "Harrismith",
+  "country": "South Africa",
+  "iata": "HRS",
+  "icao": "FAHR",
+  "latitude": -28.2351,
+  "longitude": 29.1062,
+  "display": "Harrismith, South Africa (HRS/FAHR)"
+ },
+ {
+  "name": "Gariep Dam Airport",
+  "city": "Hendrik Verwoerddam",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAHV",
+  "latitude": -30.5622,
+  "longitude": 25.5283,
+  "display": "Hendrik Verwoerddam, South Africa (FAHV)"
+ },
+ {
+  "name": "Hoedspruit Air Force Base Airport",
+  "city": "Hoedspruit",
+  "country": "South Africa",
+  "iata": "HDS",
+  "icao": "FAHS",
+  "latitude": -24.3686,
+  "longitude": 31.0487,
+  "display": "Hoedspruit, South Africa (HDS/FAHS)"
+ },
+ {
+  "name": "Grand Central Airport",
+  "city": "Johannesburg",
+  "country": "South Africa",
+  "iata": "GCJ",
+  "icao": "FAGC",
+  "latitude": -25.9863,
+  "longitude": 28.1401,
+  "display": "Johannesburg, South Africa (GCJ/FAGC)"
+ },
+ {
+  "name": "Lanseria Airport",
+  "city": "Johannesburg",
+  "country": "South Africa",
+  "iata": "HLA",
+  "icao": "FALA",
+  "latitude": -25.9385,
+  "longitude": 27.9261,
+  "display": "Johannesburg, South Africa (HLA/FALA)"
+ },
+ {
+  "name": "OR Tambo International Airport",
+  "city": "Johannesburg",
+  "country": "South Africa",
+  "iata": "JNB",
+  "icao": "FAOR",
+  "latitude": -26.1392,
+  "longitude": 28.246,
+  "display": "Johannesburg, South Africa (JNB/FAOR)"
+ },
+ {
+  "name": "Rand Airport",
+  "city": "Johannesburg",
+  "country": "South Africa",
+  "iata": "QRA",
+  "icao": "FAGM",
+  "latitude": -26.2425,
+  "longitude": 28.1512,
+  "display": "Johannesburg, South Africa (QRA/FAGM)"
+ },
+ {
+  "name": "Kimberley Airport",
+  "city": "Kimberley",
+  "country": "South Africa",
+  "iata": "KIM",
+  "icao": "FAKM",
+  "latitude": -28.8028,
+  "longitude": 24.7652,
+  "display": "Kimberley, South Africa (KIM/FAKM)"
+ },
+ {
+  "name": "Kleinsee Airport",
+  "city": "Kleinsee",
+  "country": "South Africa",
+  "iata": "KLZ",
+  "icao": "FAKZ",
+  "latitude": -29.6884,
+  "longitude": 17.094,
+  "display": "Kleinsee, South Africa (KLZ/FAKZ)"
+ },
+ {
+  "name": "P C Pelser Airport",
+  "city": "Klerksdorp",
+  "country": "South Africa",
+  "iata": "KXE",
+  "icao": "FAKD",
+  "latitude": -26.8711,
+  "longitude": 26.718,
+  "display": "Klerksdorp, South Africa (KXE/FAKD)"
+ },
+ {
+  "name": "Kroonstad Airport",
+  "city": "Kroonstad",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAKS",
+  "latitude": -27.6606,
+  "longitude": 27.3158,
+  "display": "Kroonstad, South Africa (FAKS)"
+ },
+ {
+  "name": "Krugersdorp Airport",
+  "city": "Krugersdorp",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAKR",
+  "latitude": -26.08083,
+  "longitude": 27.72591,
+  "display": "Krugersdorp, South Africa (FAKR)"
+ },
+ {
+  "name": "Johan Pienaar Airport",
+  "city": "Kuruman",
+  "country": "South Africa",
+  "iata": "KMH",
+  "icao": "FAKU",
+  "latitude": -27.4567,
+  "longitude": 23.4114,
+  "display": "Kuruman, South Africa (KMH/FAKU)"
+ },
+ {
+  "name": "Ladysmith Airport",
+  "city": "Ladysmith",
+  "country": "South Africa",
+  "iata": "LAY",
+  "icao": "FALY",
+  "latitude": -28.5817,
+  "longitude": 29.7497,
+  "display": "Ladysmith, South Africa (LAY/FALY)"
+ },
+ {
+  "name": "Makhado Air Force Base Airport",
+  "city": "Lambertsbaai",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FALM",
+  "latitude": -23.1599,
+  "longitude": 29.6965,
+  "display": "Lambertsbaai, South Africa (FALM)"
+ },
+ {
+  "name": "Langebaanweg Airport",
+  "city": "Langebaanweg",
+  "country": "South Africa",
+  "iata": "SDB",
+  "icao": "FALW",
+  "latitude": -32.9689,
+  "longitude": 18.1603,
+  "display": "Langebaanweg, South Africa (SDB/FALW)"
+ },
+ {
+  "name": "Lichtenburg Airport",
+  "city": "Lichtenburg",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FALI",
+  "latitude": -26.1757,
+  "longitude": 26.1846,
+  "display": "Lichtenburg, South Africa (FALI)"
+ },
+ {
+  "name": "Lime Acres Finsch Mine Airport",
+  "city": "Lime Acres",
+  "country": "South Africa",
+  "iata": "LMR",
+  "icao": "FALC",
+  "latitude": -28.3601,
+  "longitude": 23.4391,
+  "display": "Lime Acres, South Africa (LMR/FALC)"
+ },
+ {
+  "name": "Mmabatho International Airport",
+  "city": "Mafeking",
+  "country": "South Africa",
+  "iata": "MBD",
+  "icao": "FAMM",
+  "latitude": -25.7984,
+  "longitude": 25.548,
+  "display": "Mafeking, South Africa (MBD/FAMM)"
+ },
+ {
+  "name": "Majuba Power Station Airport",
+  "city": "Majuba Power Station",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAMJ",
+  "latitude": -27.0793,
+  "longitude": 29.7785,
+  "display": "Majuba Power Station, South Africa (FAMJ)"
+ },
+ {
+  "name": "Riverside Airport",
+  "city": "Malalane",
+  "country": "South Africa",
+  "iata": "LLE",
+  "icao": "FAMN",
+  "latitude": -25.43,
+  "longitude": 31.5767,
+  "display": "Malalane, South Africa (LLE/FAMN)"
+ },
+ {
+  "name": "Malamala Airport",
+  "city": "Malamala",
+  "country": "South Africa",
+  "iata": "AAM",
+  "icao": "FAMD",
+  "latitude": -24.8181,
+  "longitude": 31.5446,
+  "display": "Malamala, South Africa (AAM/FAMD)"
+ },
+ {
+  "name": "Marble Hall Airport",
+  "city": "Marble Hall",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAMI",
+  "latitude": -24.9891,
+  "longitude": 29.2831,
+  "display": "Marble Hall, South Africa (FAMI)"
+ },
+ {
+  "name": "Margate Airport",
+  "city": "Margate",
+  "country": "South Africa",
+  "iata": "MGH",
+  "icao": "FAMG",
+  "latitude": -30.8574,
+  "longitude": 30.343,
+  "display": "Margate, South Africa (MGH/FAMG)"
+ },
+ {
+  "name": "Middelburg Airport",
+  "city": "Middelburg",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAMB",
+  "latitude": -25.6848,
+  "longitude": 29.4402,
+  "display": "Middelburg, South Africa (FAMB)"
+ },
+ {
+  "name": "Mkuze Airport",
+  "city": "Mkuze",
+  "country": "South Africa",
+  "iata": "MZQ",
+  "icao": "FAMU",
+  "latitude": -27.6261,
+  "longitude": 32.0443,
+  "display": "Mkuze, South Africa (MZQ/FAMU)"
+ },
+ {
+  "name": "Kruger Mpumalanga International Airport",
+  "city": "Mpumalanga",
+  "country": "South Africa",
+  "iata": "MQP",
+  "icao": "FAKN",
+  "latitude": -25.3832,
+  "longitude": 31.1056,
+  "display": "Mpumalanga, South Africa (MQP/FAKN)"
+ },
+ {
+  "name": "Morningside Farm Airport",
+  "city": "Musina",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAMS",
+  "latitude": -25.7045,
+  "longitude": 26.909,
+  "display": "Musina, South Africa (FAMS)"
+ },
+ {
+  "name": "Nelspruit Airport",
+  "city": "Nelspruit",
+  "country": "South Africa",
+  "iata": "NLP",
+  "icao": "FANS",
+  "latitude": -25.5,
+  "longitude": 30.9138,
+  "display": "Nelspruit, South Africa (NLP/FANS)"
+ },
+ {
+  "name": "Newcastle Airport",
+  "city": "Newcastle",
+  "country": "South Africa",
+  "iata": "NCS",
+  "icao": "FANC",
+  "latitude": -27.7706,
+  "longitude": 29.9769,
+  "display": "Newcastle, South Africa (NCS/FANC)"
+ },
+ {
+  "name": "Nylstroom Airfield",
+  "city": "Nylstroom",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FANY",
+  "latitude": -24.6861,
+  "longitude": 28.4349,
+  "display": "Nylstroom, South Africa (FANY)"
+ },
+ {
+  "name": "Oudtshoorn Airport",
+  "city": "Oudtshoorn",
+  "country": "South Africa",
+  "iata": "OUH",
+  "icao": "FAOH",
+  "latitude": -33.607,
+  "longitude": 22.189,
+  "display": "Oudtshoorn, South Africa (OUH/FAOH)"
+ },
+ {
+  "name": "Overberg Airport",
+  "city": "Overberg",
+  "country": "South Africa",
+  "iata": "OVG",
+  "icao": "FAOB",
+  "latitude": -34.5549,
+  "longitude": 20.2507,
+  "display": "Overberg, South Africa (OVG/FAOB)"
+ },
+ {
+  "name": "Parys Airport",
+  "city": "Parys",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAPY",
+  "latitude": -26.8893,
+  "longitude": 27.5034,
+  "display": "Parys, South Africa (FAPY)"
+ },
+ {
+  "name": "Hendrik Van Eck Airport",
+  "city": "Phalaborwa",
+  "country": "South Africa",
+  "iata": "PHW",
+  "icao": "FAPH",
+  "latitude": -23.9372,
+  "longitude": 31.1554,
+  "display": "Phalaborwa, South Africa (PHW/FAPH)"
+ },
+ {
+  "name": "Zulu Inyala Airport",
+  "city": "Phinda",
+  "country": "South Africa",
+  "iata": "PZL",
+  "icao": "FADQ",
+  "latitude": -27.8494,
+  "longitude": 32.3097,
+  "display": "Phinda, South Africa (PZL/FADQ)"
+ },
+ {
+  "name": "Pietermaritzburg Airport",
+  "city": "Pietermaritzburg",
+  "country": "South Africa",
+  "iata": "PZB",
+  "icao": "FAPM",
+  "latitude": -29.649,
+  "longitude": 30.3987,
+  "display": "Pietermaritzburg, South Africa (PZB/FAPM)"
+ },
+ {
+  "name": "Pilanesberg International Airport",
+  "city": "Pilanesberg",
+  "country": "South Africa",
+  "iata": "NTY",
+  "icao": "FAPN",
+  "latitude": -25.3338,
+  "longitude": 27.1734,
+  "display": "Pilanesberg, South Africa (NTY/FAPN)"
+ },
+ {
+  "name": "Plettenberg Bay Airport",
+  "city": "Plettenberg Bay",
+  "country": "South Africa",
+  "iata": "PBZ",
+  "icao": "FAPG",
+  "latitude": -34.08816,
+  "longitude": 23.32872,
+  "display": "Plettenberg Bay, South Africa (PBZ/FAPG)"
+ },
+ {
+  "name": "Pietersburg Municipal Airport",
+  "city": "Polokwane",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAPI",
+  "latitude": -23.9261,
+  "longitude": 29.4844,
+  "display": "Polokwane, South Africa (FAPI)"
+ },
+ {
+  "name": "Port Elizabeth Airport",
+  "city": "Port Elizabeth",
+  "country": "South Africa",
+  "iata": "PLZ",
+  "icao": "FAPE",
+  "latitude": -33.9849,
+  "longitude": 25.6173,
+  "display": "Port Elizabeth, South Africa (PLZ/FAPE)"
+ },
+ {
+  "name": "Port St Johns Airport",
+  "city": "Port Saint Johns",
+  "country": "South Africa",
+  "iata": "JOH",
+  "icao": "FAPJ",
+  "latitude": -31.6059,
+  "longitude": 29.5198,
+  "display": "Port Saint Johns, South Africa (JOH/FAPJ)"
+ },
+ {
+  "name": "Potchefstroom Airport",
+  "city": "Potchefstroom",
+  "country": "South Africa",
+  "iata": "PCF",
+  "icao": "FAPS",
+  "latitude": -26.671,
+  "longitude": 27.0819,
+  "display": "Potchefstroom, South Africa (PCF/FAPS)"
+ },
+ {
+  "name": "Polokwane International Airport",
+  "city": "Potgietersrus",
+  "country": "South Africa",
+  "iata": "PTG",
+  "icao": "FAPP",
+  "latitude": -23.84527,
+  "longitude": 29.45862,
+  "display": "Potgietersrus, South Africa (PTG/FAPP)"
+ },
+ {
+  "name": "Wonderboom Airport",
+  "city": "Pretoria",
+  "country": "South Africa",
+  "iata": "PRY",
+  "icao": "FAWB",
+  "latitude": -25.6539,
+  "longitude": 28.2242,
+  "display": "Pretoria, South Africa (PRY/FAWB)"
+ },
+ {
+  "name": "Queenstown Airport",
+  "city": "Queenstown",
+  "country": "South Africa",
+  "iata": "UTW",
+  "icao": "FAQT",
+  "latitude": -31.9202,
+  "longitude": 26.8822,
+  "display": "Queenstown, South Africa (UTW/FAQT)"
+ },
+ {
+  "name": "Richards Bay Airport",
+  "city": "Richard's Bay",
+  "country": "South Africa",
+  "iata": "RCB",
+  "icao": "FARB",
+  "latitude": -28.741,
+  "longitude": 32.0921,
+  "display": "Richard's Bay, South Africa (RCB/FARB)"
+ },
+ {
+  "name": "Robertson Airport",
+  "city": "Robertson",
+  "country": "South Africa",
+  "iata": "ROD",
+  "icao": "FARS",
+  "latitude": -33.8122,
+  "longitude": 19.9028,
+  "display": "Robertson, South Africa (ROD/FARS)"
+ },
+ {
+  "name": "Rustenburg Airport",
+  "city": "Rustenburg",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FARG",
+  "latitude": -25.6443,
+  "longitude": 27.2711,
+  "display": "Rustenburg, South Africa (FARG)"
+ },
+ {
+  "name": "Saldanha /Vredenburg Airport",
+  "city": "Saldanha",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FASD",
+  "latitude": -32.9641,
+  "longitude": 17.9693,
+  "display": "Saldanha, South Africa (FASD)"
+ },
+ {
+  "name": "Secunda Airport",
+  "city": "Secunda",
+  "country": "South Africa",
+  "iata": "ZEC",
+  "icao": "FASC",
+  "latitude": -26.5241,
+  "longitude": 29.1701,
+  "display": "Secunda, South Africa (ZEC/FASC)"
+ },
+ {
+  "name": "Sishen Airport",
+  "city": "Sishen",
+  "country": "South Africa",
+  "iata": "SIS",
+  "icao": "FASS",
+  "latitude": -27.6486,
+  "longitude": 22.9993,
+  "display": "Sishen, South Africa (SIS/FASS)"
+ },
+ {
+  "name": "Skukuza Airport",
+  "city": "Skukuza",
+  "country": "South Africa",
+  "iata": "SZK",
+  "icao": "FASZ",
+  "latitude": -24.9609,
+  "longitude": 31.5887,
+  "display": "Skukuza, South Africa (SZK/FASZ)"
+ },
+ {
+  "name": "Springbok Airport",
+  "city": "Springbok",
+  "country": "South Africa",
+  "iata": "SBU",
+  "icao": "FASB",
+  "latitude": -29.6893,
+  "longitude": 17.9396,
+  "display": "Springbok, South Africa (SBU/FASB)"
+ },
+ {
+  "name": "Springs Airfield",
+  "city": "Springs",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FASI",
+  "latitude": -26.2494,
+  "longitude": 28.39827,
+  "display": "Springs, South Africa (FASI)"
+ },
+ {
+  "name": "Swartkop Air Force Base",
+  "city": "Swartkop",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FASK",
+  "latitude": -25.8097,
+  "longitude": 28.1646,
+  "display": "Swartkop, South Africa (FASK)"
+ },
+ {
+  "name": "Hendrik Swellengrebel Airport",
+  "city": "Swellendam",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FASX",
+  "latitude": -34.0482,
+  "longitude": 20.4746,
+  "display": "Swellendam, South Africa (FASX)"
+ },
+ {
+  "name": "Tommys Field Airport",
+  "city": "Tommy's Field",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FATF",
+  "latitude": -28.26,
+  "longitude": 22.9932,
+  "display": "Tommy's Field, South Africa (FATF)"
+ },
+ {
+  "name": "Tutuka Power Station Airport",
+  "city": "Tutuka",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FATT",
+  "latitude": -26.7766,
+  "longitude": 29.3388,
+  "display": "Tutuka, South Africa (FATT)"
+ },
+ {
+  "name": "Tzaneen Airport",
+  "city": "Tzaneen",
+  "country": "South Africa",
+  "iata": "LTA",
+  "icao": "FATZ",
+  "latitude": -23.8244,
+  "longitude": 30.3293,
+  "display": "Tzaneen, South Africa (LTA/FATZ)"
+ },
+ {
+  "name": "Prince Mangosuthu Buthelezi Airport",
+  "city": "Ulundi",
+  "country": "South Africa",
+  "iata": "ULD",
+  "icao": "FAUL",
+  "latitude": -28.3206,
+  "longitude": 31.4165,
+  "display": "Ulundi, South Africa (ULD/FAUL)"
+ },
+ {
+  "name": "K. D. Matanzima Airport",
+  "city": "Umtata",
+  "country": "South Africa",
+  "iata": "UTT",
+  "icao": "FAUT",
+  "latitude": -31.54636,
+  "longitude": 28.67336,
+  "display": "Umtata, South Africa (UTT/FAUT)"
+ },
+ {
+  "name": "Pierre Van Ryneveld Airport",
+  "city": "Upington",
+  "country": "South Africa",
+  "iata": "UTN",
+  "icao": "FAUP",
+  "latitude": -28.3991,
+  "longitude": 21.2602,
+  "display": "Upington, South Africa (UTN/FAUP)"
+ },
+ {
+  "name": "Vereeniging Airport",
+  "city": "Vereeniging",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAVV",
+  "latitude": -26.5664,
+  "longitude": 27.9608,
+  "display": "Vereeniging, South Africa (FAVV)"
+ },
+ {
+  "name": "Vredendal Airport",
+  "city": "Vredendal",
+  "country": "South Africa",
+  "iata": "VRE",
+  "icao": "FAVR",
+  "latitude": -31.641,
+  "longitude": 18.5448,
+  "display": "Vredendal, South Africa (VRE/FAVR)"
+ },
+ {
+  "name": "Vryburg Airport",
+  "city": "Vryburg",
+  "country": "South Africa",
+  "iata": "VRU",
+  "icao": "FAVB",
+  "latitude": -26.9824,
+  "longitude": 24.7288,
+  "display": "Vryburg, South Africa (VRU/FAVB)"
+ },
+ {
+  "name": "Waterkloof Air Force Base",
+  "city": "Waterkloof",
+  "country": "South Africa",
+  "iata": "WKF",
+  "icao": "FAWK",
+  "latitude": -25.83,
+  "longitude": 28.2225,
+  "display": "Waterkloof, South Africa (WKF/FAWK)"
+ },
+ {
+  "name": "Welkom Airport",
+  "city": "Welkom",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAWM",
+  "latitude": -27.99682,
+  "longitude": 26.66333,
+  "display": "Welkom, South Africa (FAWM)"
+ },
+ {
+  "name": "Witbank Airport",
+  "city": "Witbank",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAWI",
+  "latitude": -25.8323,
+  "longitude": 29.192,
+  "display": "Witbank, South Africa (FAWI)"
+ },
+ {
+  "name": "Ysterplaat Air Force Base",
+  "city": "Ysterplaat",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAYP",
+  "latitude": -33.9002,
+  "longitude": 18.4983,
+  "display": "Ysterplaat, South Africa (FAYP)"
+ },
+ {
+  "name": "Zeerust Airport",
+  "city": "Zeerust",
+  "country": "South Africa",
+  "iata": null,
+  "icao": "FAZR",
+  "latitude": -25.599,
+  "longitude": 26.0423,
+  "display": "Zeerust, South Africa (FAZR)"
+ },
+ {
+  "name": "Paloich Airport, Heliport",
+  "city": "Higleig",
+  "country": "South Sudan",
+  "iata": "HGI",
+  "icao": "HSFA",
+  "latitude": 10.52917,
+  "longitude": 32.50056,
+  "display": "Higleig, South Sudan (HGI/HSFA)"
+ },
+ {
+  "name": "Juba International Airport",
+  "city": "Juba",
+  "country": "South Sudan",
+  "iata": "JUB",
+  "icao": "HSSJ",
+  "latitude": 4.87201,
+  "longitude": 31.6011,
+  "display": "Juba, South Sudan (JUB/HSSJ)"
+ },
+ {
+  "name": "Torit Airport",
+  "city": "Torit",
+  "country": "South Sudan",
+  "iata": null,
+  "icao": "HSTR",
+  "latitude": 4.4,
+  "longitude": 32.583,
+  "display": "Torit, South Sudan (HSTR)"
+ },
+ {
+  "name": "Atbara Airport",
+  "city": "Atbara",
+  "country": "Sudan",
+  "iata": "ATB",
+  "icao": "HSAT",
+  "latitude": 17.71034,
+  "longitude": 34.05702,
+  "display": "Atbara, Sudan (ATB/HSAT)"
+ },
+ {
+  "name": "Aweil Airport",
+  "city": "Aweil",
+  "country": "Sudan",
+  "iata": null,
+  "icao": "HSAW",
+  "latitude": 8.767,
+  "longitude": 27.4,
+  "display": "Aweil, Sudan (HSAW)"
+ },
+ {
+  "name": "Damazin Airport",
+  "city": "Damazin",
+  "country": "Sudan",
+  "iata": "RSS",
+  "icao": "HSDZ",
+  "latitude": 11.7859,
+  "longitude": 34.3367,
+  "display": "Damazin, Sudan (RSS/HSDZ)"
+ },
+ {
+  "name": "Dongola Airport",
+  "city": "Dongola",
+  "country": "Sudan",
+  "iata": "DOG",
+  "icao": "HSDN",
+  "latitude": 19.1539,
+  "longitude": 30.4301,
+  "display": "Dongola, Sudan (DOG/HSDN)"
+ },
+ {
+  "name": "El Fasher Airport",
+  "city": "El Fasher",
+  "country": "Sudan",
+  "iata": "ELF",
+  "icao": "HSFS",
+  "latitude": 13.6149,
+  "longitude": 25.3246,
+  "display": "El Fasher, Sudan (ELF/HSFS)"
+ },
+ {
+  "name": "El Obeid Airport",
+  "city": "El Obeid",
+  "country": "Sudan",
+  "iata": "EBD",
+  "icao": "HSOB",
+  "latitude": 13.1532,
+  "longitude": 30.2327,
+  "display": "El Obeid, Sudan (EBD/HSOB)"
+ },
+ {
+  "name": "Geneina Airport",
+  "city": "Geneina",
+  "country": "Sudan",
+  "iata": "EGN",
+  "icao": "HSGN",
+  "latitude": 13.4817,
+  "longitude": 22.4672,
+  "display": "Geneina, Sudan (EGN/HSGN)"
+ },
+ {
+  "name": "Kadugli Airport",
+  "city": "Kadugli",
+  "country": "Sudan",
+  "iata": "KDX",
+  "icao": "HSLI",
+  "latitude": 11.138,
+  "longitude": 29.7011,
+  "display": "Kadugli, Sudan (KDX/HSLI)"
+ },
+ {
+  "name": "Kassala Airport",
+  "city": "Kassala",
+  "country": "Sudan",
+  "iata": "KSL",
+  "icao": "HSKA",
+  "latitude": 15.3875,
+  "longitude": 36.3288,
+  "display": "Kassala, Sudan (KSL/HSKA)"
+ },
+ {
+  "name": "Khartoum International Airport",
+  "city": "Khartoum",
+  "country": "Sudan",
+  "iata": "KRT",
+  "icao": "HSSS",
+  "latitude": 15.5895,
+  "longitude": 32.5532,
+  "display": "Khartoum, Sudan (KRT/HSSS)"
+ },
+ {
+  "name": "Malakal Airport",
+  "city": "Malakal",
+  "country": "Sudan",
+  "iata": "MAK",
+  "icao": "HSSM",
+  "latitude": 9.55897,
+  "longitude": 31.6522,
+  "display": "Malakal, Sudan (MAK/HSSM)"
+ },
+ {
+  "name": "Merowe New Airport",
+  "city": "Merowe",
+  "country": "Sudan",
+  "iata": "MWE",
+  "icao": "HSMN",
+  "latitude": 18.44333,
+  "longitude": 31.84333,
+  "display": "Merowe, Sudan (MWE/HSMN)"
+ },
+ {
+  "name": "Nyala Airport",
+  "city": "Nyala",
+  "country": "Sudan",
+  "iata": "UYL",
+  "icao": "HSNN",
+  "latitude": 12.0535,
+  "longitude": 24.9562,
+  "display": "Nyala, Sudan (UYL/HSNN)"
+ },
+ {
+  "name": "Port Sudan New International Airport",
+  "city": "Port Sudan",
+  "country": "Sudan",
+  "iata": "PZU",
+  "icao": "HSPN",
+  "latitude": 19.4336,
+  "longitude": 37.2341,
+  "display": "Port Sudan, Sudan (PZU/HSPN)"
+ },
+ {
+  "name": "Rumbek Airport",
+  "city": "Rumbek",
+  "country": "Sudan",
+  "iata": "RBX",
+  "icao": "HSMK",
+  "latitude": 6.825,
+  "longitude": 29.669,
+  "display": "Rumbek, Sudan (RBX/HSMK)"
+ },
+ {
+  "name": "Wadi Halfa Airport",
+  "city": "Wadi Halfa",
+  "country": "Sudan",
+  "iata": "WHF",
+  "icao": "HSSW",
+  "latitude": 21.8027,
+  "longitude": 31.52158,
+  "display": "Wadi Halfa, Sudan (WHF/HSSW)"
+ },
+ {
+  "name": "Wau Airport",
+  "city": "Wau",
+  "country": "Sudan",
+  "iata": "WUU",
+  "icao": "HSWW",
+  "latitude": 7.72583,
+  "longitude": 27.975,
+  "display": "Wau, Sudan (WUU/HSWW)"
+ },
+ {
+  "name": "Yei Airport",
+  "city": "Yei",
+  "country": "Sudan",
+  "iata": null,
+  "icao": "HSYE",
+  "latitude": 4.13028,
+  "longitude": 30.72807,
+  "display": "Yei, Sudan (HSYE)"
+ },
+ {
+  "name": "King Mswati III International Airport",
+  "city": "Manzini",
+  "country": "Swaziland",
+  "iata": "SHO",
+  "icao": "FDSK",
+  "latitude": -26.35861,
+  "longitude": 31.71694,
+  "display": "Manzini, Swaziland (SHO/FDSK)"
+ },
+ {
+  "name": "Matsapha Airport",
+  "city": "Manzini",
+  "country": "Swaziland",
+  "iata": "MTS",
+  "icao": "FDMS",
+  "latitude": -26.529,
+  "longitude": 31.3075,
+  "display": "Manzini, Swaziland (MTS/FDMS)"
+ },
+ {
+  "name": "Arusha Airport",
+  "city": "Arusha",
+  "country": "Tanzania",
+  "iata": "ARK",
+  "icao": "HTAR",
+  "latitude": -3.36779,
+  "longitude": 36.6333,
+  "display": "Arusha, Tanzania (ARK/HTAR)"
+ },
+ {
+  "name": "Bukoba Airport",
+  "city": "Bukoba",
+  "country": "Tanzania",
+  "iata": "BKZ",
+  "icao": "HTBU",
+  "latitude": -1.332,
+  "longitude": 31.8212,
+  "display": "Bukoba, Tanzania (BKZ/HTBU)"
+ },
+ {
+  "name": "Julius Nyerere International Airport",
+  "city": "Dar Es Salaam",
+  "country": "Tanzania",
+  "iata": "DAR",
+  "icao": "HTDA",
+  "latitude": -6.87811,
+  "longitude": 39.2026,
+  "display": "Dar Es Salaam, Tanzania (DAR/HTDA)"
+ },
+ {
+  "name": "Dodoma Airport",
+  "city": "Dodoma",
+  "country": "Tanzania",
+  "iata": "DOD",
+  "icao": "HTDO",
+  "latitude": -6.17044,
+  "longitude": 35.7526,
+  "display": "Dodoma, Tanzania (DOD/HTDO)"
+ },
+ {
+  "name": "Mchauru Airport",
+  "city": "Geita",
+  "country": "Tanzania",
+  "iata": "GIT",
+  "icao": "HTRU",
+  "latitude": -2.81367,
+  "longitude": 32.17247,
+  "display": "Geita, Tanzania (GIT/HTRU)"
+ },
+ {
+  "name": "Iringa Airport",
+  "city": "Iringa",
+  "country": "Tanzania",
+  "iata": "IRI",
+  "icao": "HTIR",
+  "latitude": -7.66863,
+  "longitude": 35.7521,
+  "display": "Iringa, Tanzania (IRI/HTIR)"
+ },
+ {
+  "name": "Kigoma Airport",
+  "city": "Kigoma",
+  "country": "Tanzania",
+  "iata": "TKQ",
+  "icao": "HTKA",
+  "latitude": -4.8862,
+  "longitude": 29.6709,
+  "display": "Kigoma, Tanzania (TKQ/HTKA)"
+ },
+ {
+  "name": "Kilimanjaro International Airport",
+  "city": "Kilimanjaro",
+  "country": "Tanzania",
+  "iata": "JRO",
+  "icao": "HTKJ",
+  "latitude": -3.42941,
+  "longitude": 37.0745,
+  "display": "Kilimanjaro, Tanzania (JRO/HTKJ)"
+ },
+ {
+  "name": "West Kilimanjaro Airport",
+  "city": "Kilimanjaro",
+  "country": "Tanzania",
+  "iata": null,
+  "icao": "HTWK",
+  "latitude": -3.05,
+  "longitude": 37.0,
+  "display": "Kilimanjaro, Tanzania (HTWK)"
+ },
+ {
+  "name": "Kilwa Masoko Airport",
+  "city": "Kilwa Masoko",
+  "country": "Tanzania",
+  "iata": "KIY",
+  "icao": "HTKI",
+  "latitude": -8.91123,
+  "longitude": 39.50862,
+  "display": "Kilwa Masoko, Tanzania (KIY/HTKI)"
+ },
+ {
+  "name": "Lake Manyara Airport",
+  "city": "Lake Manyara",
+  "country": "Tanzania",
+  "iata": "LKY",
+  "icao": "HTLM",
+  "latitude": -3.37631,
+  "longitude": 35.8183,
+  "display": "Lake Manyara, Tanzania (LKY/HTLM)"
+ },
+ {
+  "name": "Lindi Airport",
+  "city": "Lindi",
+  "country": "Tanzania",
+  "iata": "LDI",
+  "icao": "HTLI",
+  "latitude": -9.85111,
+  "longitude": 39.7578,
+  "display": "Lindi, Tanzania (LDI/HTLI)"
+ },
+ {
+  "name": "Mafia Island Airport",
+  "city": "Mafia Island",
+  "country": "Tanzania",
+  "iata": "MFA",
+  "icao": "HTMA",
+  "latitude": -7.91748,
+  "longitude": 39.6685,
+  "display": "Mafia Island, Tanzania (MFA/HTMA)"
+ },
+ {
+  "name": "Mbeya Airport",
+  "city": "Mbeya",
+  "country": "Tanzania",
+  "iata": null,
+  "icao": "HTMB",
+  "latitude": -8.91944,
+  "longitude": 33.46389,
+  "display": "Mbeya, Tanzania (HTMB)"
+ },
+ {
+  "name": "Songwe Airport",
+  "city": "Mbeya",
+  "country": "Tanzania",
+  "iata": "MBI",
+  "icao": "HTGW",
+  "latitude": -8.91994,
+  "longitude": 33.27398,
+  "display": "Mbeya, Tanzania (MBI/HTGW)"
+ },
+ {
+  "name": "Morogoro Airport",
+  "city": "Morogoro",
+  "country": "Tanzania",
+  "iata": null,
+  "icao": "HTMG",
+  "latitude": -6.79722,
+  "longitude": 37.6531,
+  "display": "Morogoro, Tanzania (HTMG)"
+ },
+ {
+  "name": "Moshi Airport",
+  "city": "Moshi",
+  "country": "Tanzania",
+  "iata": "QSI",
+  "icao": "HTMS",
+  "latitude": -3.36333,
+  "longitude": 37.3269,
+  "display": "Moshi, Tanzania (QSI/HTMS)"
+ },
+ {
+  "name": "Mpanda Airport",
+  "city": "Mpanda",
+  "country": "Tanzania",
+  "iata": null,
+  "icao": "HTMP",
+  "latitude": -6.35537,
+  "longitude": 31.08412,
+  "display": "Mpanda, Tanzania (HTMP)"
+ },
+ {
+  "name": "Msembe Airport",
+  "city": "Msembe",
+  "country": "Tanzania",
+  "iata": null,
+  "icao": "HTMR",
+  "latitude": -7.68481,
+  "longitude": 34.92228,
+  "display": "Msembe, Tanzania (HTMR)"
+ },
+ {
+  "name": "Mtwara Airport",
+  "city": "Mtwara",
+  "country": "Tanzania",
+  "iata": "MYW",
+  "icao": "HTMT",
+  "latitude": -10.3391,
+  "longitude": 40.1818,
+  "display": "Mtwara, Tanzania (MYW/HTMT)"
+ },
+ {
+  "name": "Musoma Airport",
+  "city": "Musoma",
+  "country": "Tanzania",
+  "iata": "MUZ",
+  "icao": "HTMU",
+  "latitude": -1.503,
+  "longitude": 33.8021,
+  "display": "Musoma, Tanzania (MUZ/HTMU)"
+ },
+ {
+  "name": "Mwanza Airport",
+  "city": "Mwanza",
+  "country": "Tanzania",
+  "iata": "MWZ",
+  "icao": "HTMW",
+  "latitude": -2.44449,
+  "longitude": 32.9327,
+  "display": "Mwanza, Tanzania (MWZ/HTMW)"
+ },
+ {
+  "name": "Pemba Airport",
+  "city": "Pemba",
+  "country": "Tanzania",
+  "iata": "PMA",
+  "icao": "HTPE",
+  "latitude": -5.25726,
+  "longitude": 39.8114,
+  "display": "Pemba, Tanzania (PMA/HTPE)"
+ },
+ {
+  "name": "Seronera Airport",
+  "city": "Seronera",
+  "country": "Tanzania",
+  "iata": "SEU",
+  "icao": "HTSN",
+  "latitude": -2.45806,
+  "longitude": 34.8225,
+  "display": "Seronera, Tanzania (SEU/HTSN)"
+ },
+ {
+  "name": "Shinyanga Airport",
+  "city": "Shinyanga",
+  "country": "Tanzania",
+  "iata": "SHY",
+  "icao": "HTSY",
+  "latitude": -3.6093,
+  "longitude": 33.5035,
+  "display": "Shinyanga, Tanzania (SHY/HTSY)"
+ },
+ {
+  "name": "Songea Airport",
+  "city": "Songea",
+  "country": "Tanzania",
+  "iata": "SGX",
+  "icao": "HTSO",
+  "latitude": -10.683,
+  "longitude": 35.583,
+  "display": "Songea, Tanzania (SGX/HTSO)"
+ },
+ {
+  "name": "Tabora Airport",
+  "city": "Tabora",
+  "country": "Tanzania",
+  "iata": "TBO",
+  "icao": "HTTB",
+  "latitude": -5.07639,
+  "longitude": 32.8333,
+  "display": "Tabora, Tanzania (TBO/HTTB)"
+ },
+ {
+  "name": "Tanga Airport",
+  "city": "Tanga",
+  "country": "Tanzania",
+  "iata": "TGT",
+  "icao": "HTTG",
+  "latitude": -5.09236,
+  "longitude": 39.0712,
+  "display": "Tanga, Tanzania (TGT/HTTG)"
+ },
+ {
+  "name": "Abeid Amani Karume International Airport",
+  "city": "Zanzibar",
+  "country": "Tanzania",
+  "iata": "ZNZ",
+  "icao": "HTZA",
+  "latitude": -6.22202,
+  "longitude": 39.2249,
+  "display": "Zanzibar, Tanzania (ZNZ/HTZA)"
+ },
+ {
+  "name": "Lomé-Tokoin Airport",
+  "city": "Lome",
+  "country": "Togo",
+  "iata": "LFW",
+  "icao": "DXXX",
+  "latitude": 6.16561,
+  "longitude": 1.25451,
+  "display": "Lome, Togo (LFW/DXXX)"
+ },
+ {
+  "name": "Sansanné-Mango Airport",
+  "city": "Mango",
+  "country": "Togo",
+  "iata": null,
+  "icao": "DXMG",
+  "latitude": 10.37301,
+  "longitude": 0.47138,
+  "display": "Mango, Togo (DXMG)"
+ },
+ {
+  "name": "Niamtougou International Airport",
+  "city": "Niatougou",
+  "country": "Togo",
+  "iata": "LRL",
+  "icao": "DXNG",
+  "latitude": 9.76733,
+  "longitude": 1.09125,
+  "display": "Niatougou, Togo (LRL/DXNG)"
+ },
+ {
+  "name": "Sokodé Airport",
+  "city": "Sokode",
+  "country": "Togo",
+  "iata": null,
+  "icao": "DXSK",
+  "latitude": 8.99428,
+  "longitude": 1.153,
+  "display": "Sokode, Togo (DXSK)"
+ },
+ {
+  "name": "Sidi Ahmed Air Base",
+  "city": "Bizerte",
+  "country": "Tunisia",
+  "iata": null,
+  "icao": "DTTB",
+  "latitude": 37.2454,
+  "longitude": 9.79145,
+  "display": "Bizerte, Tunisia (DTTB)"
+ },
+ {
+  "name": "Borj El Amri Airport",
+  "city": "Bordj El Amri",
+  "country": "Tunisia",
+  "iata": null,
+  "icao": "DTTI",
+  "latitude": 36.7213,
+  "longitude": 9.94315,
+  "display": "Bordj El Amri, Tunisia (DTTI)"
+ },
+ {
+  "name": "Djerba Zarzis International Airport",
+  "city": "Djerba",
+  "country": "Tunisia",
+  "iata": "DJE",
+  "icao": "DTTJ",
+  "latitude": 33.875,
+  "longitude": 10.7755,
+  "display": "Djerba, Tunisia (DJE/DTTJ)"
+ },
+ {
+  "name": "El Borma Airport",
+  "city": "El Borma",
+  "country": "Tunisia",
+  "iata": "EBM",
+  "icao": "DTTR",
+  "latitude": 31.7043,
+  "longitude": 9.25462,
+  "display": "El Borma, Tunisia (EBM/DTTR)"
+ },
+ {
+  "name": "Enfidha - Hammamet International Airport",
+  "city": "Enfidha",
+  "country": "Tunisia",
+  "iata": "NBE",
+  "icao": "DTNH",
+  "latitude": 36.07583,
+  "longitude": 10.43861,
+  "display": "Enfidha, Tunisia (NBE/DTNH)"
+ },
+ {
+  "name": "Gabès Matmata International Airport",
+  "city": "Gabes",
+  "country": "Tunisia",
+  "iata": "GAE",
+  "icao": "DTTG",
+  "latitude": 33.8769,
+  "longitude": 10.1033,
+  "display": "Gabes, Tunisia (GAE/DTTG)"
+ },
+ {
+  "name": "Gafsa Ksar International Airport",
+  "city": "Gafsa",
+  "country": "Tunisia",
+  "iata": "GAF",
+  "icao": "DTTF",
+  "latitude": 34.422,
+  "longitude": 8.8225,
+  "display": "Gafsa, Tunisia (GAF/DTTF)"
+ },
+ {
+  "name": "Monastir Habib Bourguiba International Airport",
+  "city": "Monastir",
+  "country": "Tunisia",
+  "iata": "MIR",
+  "icao": "DTMB",
+  "latitude": 35.7581,
+  "longitude": 10.7547,
+  "display": "Monastir, Tunisia (MIR/DTMB)"
+ },
+ {
+  "name": "Remada Air Base",
+  "city": "Remada",
+  "country": "Tunisia",
+  "iata": null,
+  "icao": "DTTD",
+  "latitude": 32.3062,
+  "longitude": 10.3821,
+  "display": "Remada, Tunisia (DTTD)"
+ },
+ {
+  "name": "Sfax Thyna International Airport",
+  "city": "Sfax",
+  "country": "Tunisia",
+  "iata": "SFA",
+  "icao": "DTTX",
+  "latitude": 34.718,
+  "longitude": 10.691,
+  "display": "Sfax, Tunisia (SFA/DTTX)"
+ },
+ {
+  "name": "Tabarka 7 Novembre Airport",
+  "city": "Tabarka",
+  "country": "Tunisia",
+  "iata": "TBJ",
+  "icao": "DTKA",
+  "latitude": 36.98,
+  "longitude": 8.87694,
+  "display": "Tabarka, Tunisia (TBJ/DTKA)"
+ },
+ {
+  "name": "Tozeur Nefta International Airport",
+  "city": "Tozeur",
+  "country": "Tunisia",
+  "iata": "TOE",
+  "icao": "DTTZ",
+  "latitude": 33.9397,
+  "longitude": 8.11056,
+  "display": "Tozeur, Tunisia (TOE/DTTZ)"
+ },
+ {
+  "name": "Tunis Carthage International Airport",
+  "city": "Tunis",
+  "country": "Tunisia",
+  "iata": "TUN",
+  "icao": "DTTA",
+  "latitude": 36.851,
+  "longitude": 10.2272,
+  "display": "Tunis, Tunisia (TUN/DTTA)"
+ },
+ {
+  "name": "Arua Airport",
+  "city": "Arua",
+  "country": "Uganda",
+  "iata": "RUA",
+  "icao": "HUAR",
+  "latitude": 3.05,
+  "longitude": 30.917,
+  "display": "Arua, Uganda (RUA/HUAR)"
+ },
+ {
+  "name": "Entebbe International Airport",
+  "city": "Entebbe",
+  "country": "Uganda",
+  "iata": "EBB",
+  "icao": "HUEN",
+  "latitude": 0.04239,
+  "longitude": 32.4435,
+  "display": "Entebbe, Uganda (EBB/HUEN)"
+ },
+ {
+  "name": "Gulu Airport",
+  "city": "Gulu",
+  "country": "Uganda",
+  "iata": "ULU",
+  "icao": "HUGU",
+  "latitude": 2.80556,
+  "longitude": 32.2718,
+  "display": "Gulu, Uganda (ULU/HUGU)"
+ },
+ {
+  "name": "Kabale Airport",
+  "city": "Kabale",
+  "country": "Uganda",
+  "iata": null,
+  "icao": "HUKB",
+  "latitude": -1.22611,
+  "longitude": 29.96,
+  "display": "Kabale, Uganda (HUKB)"
+ },
+ {
+  "name": "Kajjansi Airfield",
+  "city": "Kampala",
+  "country": "Uganda",
+  "iata": null,
+  "icao": "HUKJ",
+  "latitude": 0.1968,
+  "longitude": 32.55297,
+  "display": "Kampala, Uganda (HUKJ)"
+ },
+ {
+  "name": "Kasese Airport",
+  "city": "Kasese",
+  "country": "Uganda",
+  "iata": "KSE",
+  "icao": "HUKS",
+  "latitude": 0.183,
+  "longitude": 30.1,
+  "display": "Kasese, Uganda (KSE/HUKS)"
+ },
+ {
+  "name": "Kidepo Airport",
+  "city": "Kidepo",
+  "country": "Uganda",
+  "iata": null,
+  "icao": "HUKD",
+  "latitude": 3.7176,
+  "longitude": 33.7487,
+  "display": "Kidepo, Uganda (HUKD)"
+ },
+ {
+  "name": "Kisoro Airport",
+  "city": "Kisoro",
+  "country": "Uganda",
+  "iata": null,
+  "icao": "HUKI",
+  "latitude": -1.2837,
+  "longitude": 29.7197,
+  "display": "Kisoro, Uganda (HUKI)"
+ },
+ {
+  "name": "Kitgum Airport",
+  "city": "Kitgum",
+  "country": "Uganda",
+  "iata": null,
+  "icao": "HUKT",
+  "latitude": 3.2817,
+  "longitude": 32.8882,
+  "display": "Kitgum, Uganda (HUKT)"
+ },
+ {
+  "name": "Kotido Airport",
+  "city": "Kotido",
+  "country": "Uganda",
+  "iata": null,
+  "icao": "HUKO",
+  "latitude": 2.953,
+  "longitude": 34.1232,
+  "display": "Kotido, Uganda (HUKO)"
+ },
+ {
+  "name": "Bugungu Airport",
+  "city": "Pakuba",
+  "country": "Uganda",
+  "iata": null,
+  "icao": "HUPA",
+  "latitude": 2.2,
+  "longitude": 31.55,
+  "display": "Pakuba, Uganda (HUPA)"
+ },
+ {
+  "name": "Soroti Airport",
+  "city": "Soroti",
+  "country": "Uganda",
+  "iata": "SRT",
+  "icao": "HUSO",
+  "latitude": 1.72769,
+  "longitude": 33.6228,
+  "display": "Soroti, Uganda (SRT/HUSO)"
+ },
+ {
+  "name": "Chipata Airport",
+  "city": "Chipata",
+  "country": "Zambia",
+  "iata": "CIP",
+  "icao": "FLCP",
+  "latitude": -13.5583,
+  "longitude": 32.5872,
+  "display": "Chipata, Zambia (CIP/FLCP)"
+ },
+ {
+  "name": "Kasaba Bay Airport",
+  "city": "Kasaba Bay",
+  "country": "Zambia",
+  "iata": "ZKB",
+  "icao": "FLKY",
+  "latitude": -8.525,
+  "longitude": 30.663,
+  "display": "Kasaba Bay, Zambia (ZKB/FLKY)"
+ },
+ {
+  "name": "Kasama Airport",
+  "city": "Kasama",
+  "country": "Zambia",
+  "iata": "KAA",
+  "icao": "FLKS",
+  "latitude": -10.2167,
+  "longitude": 31.1333,
+  "display": "Kasama, Zambia (KAA/FLKS)"
+ },
+ {
+  "name": "Kasompe Airport",
+  "city": "Kasompe",
+  "country": "Zambia",
+  "iata": "CGJ",
+  "icao": "FLKE",
+  "latitude": -12.5728,
+  "longitude": 27.8939,
+  "display": "Kasompe, Zambia (CGJ/FLKE)"
+ },
+ {
+  "name": "Livingstone Airport",
+  "city": "Livingstone",
+  "country": "Zambia",
+  "iata": "LVI",
+  "icao": "FLLI",
+  "latitude": -17.8218,
+  "longitude": 25.8227,
+  "display": "Livingstone, Zambia (LVI/FLLI)"
+ },
+ {
+  "name": "Kenneth Kaunda International Airport Lusaka",
+  "city": "Lusaka",
+  "country": "Zambia",
+  "iata": "LUN",
+  "icao": "FLLS",
+  "latitude": -15.3308,
+  "longitude": 28.4526,
+  "display": "Lusaka, Zambia (LUN/FLLS)"
+ },
+ {
+  "name": "Lusaka City Airport",
+  "city": "Lusaka",
+  "country": "Zambia",
+  "iata": null,
+  "icao": "FLLC",
+  "latitude": -15.4138,
+  "longitude": 28.3307,
+  "display": "Lusaka, Zambia (FLLC)"
+ },
+ {
+  "name": "Mansa Airport",
+  "city": "Mansa",
+  "country": "Zambia",
+  "iata": "MNS",
+  "icao": "FLMA",
+  "latitude": -11.137,
+  "longitude": 28.8726,
+  "display": "Mansa, Zambia (MNS/FLMA)"
+ },
+ {
+  "name": "Mfuwe Airport",
+  "city": "Mfuwe",
+  "country": "Zambia",
+  "iata": "MFU",
+  "icao": "FLMF",
+  "latitude": -13.2589,
+  "longitude": 31.9366,
+  "display": "Mfuwe, Zambia (MFU/FLMF)"
+ },
+ {
+  "name": "Mongu Airport",
+  "city": "Mongu",
+  "country": "Zambia",
+  "iata": "MNR",
+  "icao": "FLMG",
+  "latitude": -15.2545,
+  "longitude": 23.1623,
+  "display": "Mongu, Zambia (MNR/FLMG)"
+ },
+ {
+  "name": "Simon Mwansa Kapwepwe International Airport",
+  "city": "Ndola",
+  "country": "Zambia",
+  "iata": "NLA",
+  "icao": "FLND",
+  "latitude": -12.9981,
+  "longitude": 28.6649,
+  "display": "Ndola, Zambia (NLA/FLND)"
+ },
+ {
+  "name": "Los Alamitos Army Air Field",
+  "city": "Solwesi",
+  "country": "Zambia",
+  "iata": null,
+  "icao": "KSLI",
+  "latitude": 33.79,
+  "longitude": -118.052,
+  "display": "Solwesi, Zambia (KSLI)"
+ },
+ {
+  "name": "Southdowns Airport",
+  "city": "Southdowns",
+  "country": "Zambia",
+  "iata": "KIW",
+  "icao": "FLSO",
+  "latitude": -12.9005,
+  "longitude": 28.1499,
+  "display": "Southdowns, Zambia (KIW/FLSO)"
+ },
+ {
+  "name": "Joshua Mqabuko Nkomo International Airport",
+  "city": "Bulawayo",
+  "country": "Zimbabwe",
+  "iata": "BUQ",
+  "icao": "FVBU",
+  "latitude": -20.0174,
+  "longitude": 28.6179,
+  "display": "Bulawayo, Zimbabwe (BUQ/FVBU)"
+ },
+ {
+  "name": "Bumi Airport",
+  "city": "Bumi Hills",
+  "country": "Zimbabwe",
+  "iata": "BZH",
+  "icao": "FVBM",
+  "latitude": -16.817,
+  "longitude": 28.35,
+  "display": "Bumi Hills, Zimbabwe (BZH/FVBM)"
+ },
+ {
+  "name": "Buffalo Range Airport",
+  "city": "Chiredzi",
+  "country": "Zimbabwe",
+  "iata": "BFO",
+  "icao": "FVCZ",
+  "latitude": -21.0081,
+  "longitude": 31.5786,
+  "display": "Chiredzi, Zimbabwe (BFO/FVCZ)"
+ },
+ {
+  "name": "Thornhill Air Base",
+  "city": "Gwert",
+  "country": "Zimbabwe",
+  "iata": "GWE",
+  "icao": "FVTL",
+  "latitude": -19.4364,
+  "longitude": 29.8619,
+  "display": "Gwert, Zimbabwe (GWE/FVTL)"
+ },
+ {
+  "name": "Charles Prince Airport",
+  "city": "Harare",
+  "country": "Zimbabwe",
+  "iata": null,
+  "icao": "FVCP",
+  "latitude": -17.7516,
+  "longitude": 30.9247,
+  "display": "Harare, Zimbabwe (FVCP)"
+ },
+ {
+  "name": "Robert Gabriel Mugabe International Airport",
+  "city": "Harare",
+  "country": "Zimbabwe",
+  "iata": "HRE",
+  "icao": "FVHA",
+  "latitude": -17.9318,
+  "longitude": 31.0928,
+  "display": "Harare, Zimbabwe (HRE/FVHA)"
+ },
+ {
+  "name": "Hwange (Town) Airport",
+  "city": "Hwange",
+  "country": "Zimbabwe",
+  "iata": "WKI",
+  "icao": "FVWT",
+  "latitude": -18.36297,
+  "longitude": 26.51979,
+  "display": "Hwange, Zimbabwe (WKI/FVWT)"
+ },
+ {
+  "name": "Hwange National Park Airport",
+  "city": "Hwange National Park",
+  "country": "Zimbabwe",
+  "iata": "HWN",
+  "icao": "FVWN",
+  "latitude": -18.6299,
+  "longitude": 27.021,
+  "display": "Hwange National Park, Zimbabwe (HWN/FVWN)"
+ },
+ {
+  "name": "Kariba International Airport",
+  "city": "Kariba",
+  "country": "Zimbabwe",
+  "iata": "KAB",
+  "icao": "FVKB",
+  "latitude": -16.5198,
+  "longitude": 28.885,
+  "display": "Kariba, Zimbabwe (KAB/FVKB)"
+ },
+ {
+  "name": "Mana Pools Airport",
+  "city": "Mana Pools",
+  "country": "Zimbabwe",
+  "iata": null,
+  "icao": "FVMN",
+  "latitude": -15.76873,
+  "longitude": 29.38562,
+  "display": "Mana Pools, Zimbabwe (FVMN)"
+ },
+ {
+  "name": "Masvingo International Airport",
+  "city": "Masvingo",
+  "country": "Zimbabwe",
+  "iata": "MVZ",
+  "icao": "FVMV",
+  "latitude": -20.0553,
+  "longitude": 30.8591,
+  "display": "Masvingo, Zimbabwe (MVZ/FVMV)"
+ },
+ {
+  "name": "Mutare Airport",
+  "city": "Mutare",
+  "country": "Zimbabwe",
+  "iata": "UTA",
+  "icao": "FVMU",
+  "latitude": -18.9975,
+  "longitude": 32.6272,
+  "display": "Mutare, Zimbabwe (UTA/FVMU)"
+ },
+ {
+  "name": "Mutoko Airport",
+  "city": "Mutoko",
+  "country": "Zimbabwe",
+  "iata": null,
+  "icao": "FVMT",
+  "latitude": -17.4319,
+  "longitude": 32.1845,
+  "display": "Mutoko, Zimbabwe (FVMT)"
+ },
+ {
+  "name": "Spray View Airport",
+  "city": "Spray View",
+  "country": "Zimbabwe",
+  "iata": null,
+  "icao": "FVSV",
+  "latitude": -17.917,
+  "longitude": 25.817,
+  "display": "Spray View, Zimbabwe (FVSV)"
+ },
+ {
+  "name": "Victoria Falls International Airport",
+  "city": "Victoria Falls",
+  "country": "Zimbabwe",
+  "iata": "VFA",
+  "icao": "FVFA",
+  "latitude": -18.0959,
+  "longitude": 25.839,
+  "display": "Victoria Falls, Zimbabwe (VFA/FVFA)"
+ },
+ {
+  "name": "Zvishavane Airport",
+  "city": "Zvishavane",
+  "country": "Zimbabwe",
+  "iata": null,
+  "icao": "FVSH",
+  "latitude": -20.2895,
+  "longitude": 30.0882,
+  "display": "Zvishavane, Zimbabwe (FVSH)"
+ }
+]

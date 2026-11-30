@@ -1,0 +1,1509 @@
+"""Streamlit presentation layer for OPHION METEO.
+
+Pure logic lives in sibling modules; this file only renders.  The app
+is explicit that all values are **model estimates**, never invented,
+and never presented as station observations.
+"""
+
+from __future__ import annotations
+
+import base64
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import streamlit as st
+
+from .advisory import generate_farmer_advisory
+from .config import (
+    APP_NAME,
+    APP_TAGLINE,
+    APP_VERSION,
+    CACHE_TTL_SECONDS,
+    DEFAULT_FORECAST_DAYS,
+    DEFAULT_RAIN_THRESHOLD_MM,
+    APP_FOOTER,
+    LOCATIONS,
+    MAX_FORECAST_DAYS,
+    MIN_FORECAST_DAYS,
+    PROVIDER_NAME,
+)
+from .meteorology import (
+    WEATHER_CODES,
+    WEATHER_CODE_GROUPS,
+    beaufort_scale,
+    cardinal_direction,
+    derived_thermodynamics,
+    describe_weather_code,
+    kmh_to_knots,
+    kmh_to_ms,
+    safe_float,
+    wind_arrow,
+)
+from .generate import generate_metar_for_location, generate_synop_for_location
+from .icons import compass_arrow, weather_icon
+from .geo import geolocate, ip_based_location
+from .provider import fetch_weather
+from .rainfall import analyze_rainfall, create_daily_rainfall, period_summary
+from .metar import decode_metar, encode_metar, fetch_live_metar
+from .nasa_power import fetch_nasa_power, nasa_power_daily_frame
+from .pwa import inject_pwa
+from .scene import SCENE_UNKNOWN, scene_for_weather, scene_label
+from .synop import (
+    SYNOP_GROUPS_OMITTED,
+    decode_synop,
+    encode_synop_core,
+    synop_breakdown,
+)
+
+# --------------------------------------------------------------------
+# Shared honesty copy
+# --------------------------------------------------------------------
+MODEL_ESTIMATE_NOTE = (
+    "Model-based estimate, not a direct station observation. "
+    "Verify critical decisions against authoritative local meteorology."
+)
+PROVIDER_CAPTION = f"Provider: {PROVIDER_NAME} | Model-derived current conditions, not direct station readings."
+
+CSS = """
+<style>
+    /* ---- real-weather-app layout ---- */
+    .stApp { background: #0b1220; color: #e5e7eb; }
+    [data-testid="stSidebar"] { background: #0e1829; border-right: 1px solid #1f3050; }
+    [data-testid="stMetric"] {
+        background: rgba(20, 34, 56, 0.72); border: 1px solid #263c57;
+        padding: 16px; border-radius: 14px;
+    }
+    .block-container { padding-top: 1.2rem; }
+
+    /* app header */
+    .hero {
+        padding: 22px 26px; border-radius: 18px;
+        background: linear-gradient(120deg, rgba(20,43,69,.85), rgba(18,61,80,.85));
+        border: 1px solid #28506b; margin-bottom: 18px;
+    }
+    .hero h1 { color: #ffffff; margin-bottom: 5px; font-size: 1.6rem; }
+    .hero p { color: #b8d6e8; margin-bottom: 0; }
+
+    /* weather hero (current conditions) */
+    .wx-hero {
+        padding: 26px 28px; border-radius: 22px; margin: 6px 0 18px 0;
+        background: linear-gradient(160deg, rgba(18,52,84,.62), rgba(11,29,52,.72));
+        border: 1px solid rgba(90,160,210,.35); backdrop-filter: blur(8px);
+        box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .wx-loc { font-size: 1.05rem; color: #cfe3f5; font-weight: 600; letter-spacing:.2px; }
+    .wx-time { color:#9bb4cf; font-size:.85rem; }
+    .wx-temp-row { display:flex; align-items:center; gap:18px; margin:8px 0 4px 0; flex-wrap:wrap; }
+    .wx-icon { font-size: 4.6rem; line-height: 1; filter: drop-shadow(0 4px 12px rgba(0,0,0,.4)); }
+    .wx-temp { font-size: 4.2rem; font-weight: 800; color:#ffffff; line-height:1; }
+    .wx-cond { font-size: 1.15rem; color:#d7e8f7; }
+    .wx-feels { color:#9bb4cf; font-size:.95rem; }
+    .wx-hilo { color:#cfe3f5; font-weight:600; }
+    .wx-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .wx-chip {
+        background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10);
+        border-radius:999px; padding:6px 12px; font-size:.82rem; color:#d7e8f7; white-space:nowrap;
+    }
+
+    /* hourly strip */
+    .wx-hour {
+        min-width: 78px; text-align:center; padding:12px 10px; border-radius:14px;
+        background: rgba(20,34,56,.66); border:1px solid #22364f; margin-right:8px;
+    }
+    .wx-hour .t { color:#9bb4cf; font-size:.78rem; }
+    .wx-hour .i { font-size:1.5rem; margin:6px 0; }
+    .wx-hour .v { color:#ffffff; font-weight:700; }
+    .wx-hour .p { color:#7dd3fc; font-size:.76rem; margin-top:4px; }
+
+    /* daily forecast rows */
+    .wx-day {
+        display:flex; align-items:center; justify-content:space-between; gap:10px;
+        padding:12px 14px; border-radius:12px; background: rgba(20,34,56,.55);
+        border:1px solid #22364f; margin-bottom:8px;
+    }
+    .wx-day .name { font-weight:600; color:#e5e7eb; min-width:90px; }
+    .wx-day .icon { font-size:1.3rem; }
+    .wx-day .pop { color:#7dd3fc; font-size:.85rem; min-width:44px; text-align:center; }
+    .wx-day .rng { font-weight:700; min-width:96px; text-align:right; color:#ffffff; }
+    .wx-day .lo { color:#9bb4cf; font-weight:500; }
+
+    /* metric cards */
+    .wx-metric-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:6px; }
+    .wx-metric {
+        background: rgba(20,34,56,.66); border:1px solid #22364f; border-radius:14px; padding:14px 16px;
+    }
+    .wx-metric .k { color:#9bb4cf; font-size:.78rem; text-transform:uppercase; letter-spacing:.5px; }
+    .wx-metric .v { color:#ffffff; font-size:1.25rem; font-weight:700; margin-top:4px; }
+    .wx-metric .s { color:#9bb4cf; font-size:.8rem; margin-top:2px; }
+
+    .section-card { background: rgba(20,34,56,.66); padding:18px; border:1px solid #263c57; border-radius:12px; margin-bottom:12px; }
+    .muted { color: #9caec2; font-size: 0.85rem; }
+    div[data-testid="stAlert"] { border-radius: 10px; }
+    code { color: #bae6fd; }
+</style>
+"""
+
+
+# ====================================================================
+# Small helpers
+# ====================================================================
+def display_metric(label: str, value: Any, suffix: str = "", help: str | None = None):
+    if value is None:
+        st.metric(label, "Unavailable", help=help)
+    else:
+        st.metric(label, f"{value}{suffix}", help=help)
+
+
+def numeric_series(frame: pd.DataFrame, column: str) -> pd.Series:
+    """Return a numeric Series for `column`, or empty Series if absent."""
+    if frame is None or frame.empty or column not in frame.columns:
+        return pd.Series(dtype="float64")
+    return pd.to_numeric(frame[column], errors="coerce").dropna()
+
+
+def _fmt(value: Any, ndigits: int = 1) -> str:
+    number = safe_float(value)
+    return "Unavailable" if number is None else f"{number:.{ndigits}f}"
+
+
+def _cell(value: Any) -> str:
+    """Stringify any value for a mixed-type key/value table (Arrow-safe)."""
+    if value is None:
+        return "—"
+    if isinstance(value, float):
+        return f"{value:.4g}"
+    return str(value)
+
+
+# ====================================================================
+# Weather loading (cached)
+# ====================================================================
+@st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
+def cached_weather(lat: float, lon: float, days: int) -> dict:
+    return fetch_weather(lat, lon, days)
+
+
+# ====================================================================
+# Styling + page chrome
+# ====================================================================
+# Lifelike polish: smooth transitions, hover lift, animated hero, fade-in.
+LIVELY_CSS = """
+<style>
+    /* transparent inner containers so the background image shows through */
+    [data-testid="stAppViewContainer"], section.main, .block-container,
+    [data-testid="stHeader"], .stApp { background: transparent; }
+
+    /* smooth transitions */
+    [data-testid="stMetric"], div[data-testid="stAlert"], .hero,
+    .stButton > button, .stDownloadButton > button, div[data-testid="stForm"] {
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .25s ease;
+    }
+
+    /* hover lift */
+    [data-testid="stMetric"]:hover {
+        transform: translateY(-3px);
+        border-color: #38bdf8;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .38);
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        transform: translateY(-1px); filter: brightness(1.08);
+    }
+
+    /* animated hero */
+    .hero {
+        background-size: 200% 200% !important;
+        animation: heroShift 14s ease infinite;
+    }
+    @keyframes heroShift {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* gentle fade-in on render */
+    .stApp { animation: appFade .55s ease; }
+    @keyframes appFade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* metric accent */
+    [data-testid="stMetric"] { backdrop-filter: blur(6px); }
+    div[data-testid="stAlert"] { backdrop-filter: blur(4px); }
+</style>
+"""
+
+
+_BG_EXTS = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+            ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml"}
+
+
+def _background_data_uri(scene: str | None = None) -> str | None:
+    """Find a background image and inline it as a data URI.
+
+    **Weather-conditional:** for `scene`, first look for
+    `weather_<scene>.*` then `background_<scene>.*`; finally fall back
+    to a default `background.*`.  Searched in `assets/`, `static/`,
+    `weatherx/static/`.
+    """
+    here = Path(__file__).resolve().parent
+    folders = [here / "assets", here.parent / "static", here / "static"]
+
+    names: list[str] = []
+    if scene:
+        names += [f"weather_{scene}", f"background_{scene}"]
+    names.append("background")
+
+    def _load(path: Path) -> str | None:
+        mime = _BG_EXTS.get(path.suffix.lower())
+        if mime and path.is_file():
+            return f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
+        return None
+
+    for name in names:
+        for folder in folders:
+            if not folder.is_dir():
+                continue
+            for ext in _BG_EXTS:
+                hit = _load(folder / f"{name}{ext}")
+                if hit:
+                    return hit
+    # last resort: any background* in any folder
+    for folder in folders:
+        if folder.is_dir():
+            for path in sorted(folder.glob("background*")):
+                hit = _load(path)
+                if hit:
+                    return hit
+    return None
+
+
+_APP_CSS_FILE = Path(__file__).resolve().parent / "assets" / "app.css"
+
+
+def _app_css() -> str:
+    """Load the professional theme; fall back to inline CSS if missing."""
+    try:
+        return _APP_CSS_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return CSS + LIVELY_CSS
+
+
+def inject_css(scene: str | None = None) -> None:
+    background = _background_data_uri(scene)
+    bg_css = ""
+    if background:
+        # LIGHT real-weather theme (NOT black): light canvas + light overlay
+        # keeps text readable over your image.
+        bg_css = (
+            ".stApp { background-color: #eef3f9 !important; "
+            "background-image: linear-gradient(rgba(238,243,249,0.72), rgba(238,243,249,0.90)), url(\""
+            + background
+            + "\") !important; background-size: cover !important; background-position: center !important; "
+            "background-attachment: fixed !important; background-repeat: no-repeat !important; }"
+        )
+    st.markdown("<style>" + _app_css() + "\n" + bg_css + "</style>", unsafe_allow_html=True)
+
+
+def render_sidebar() -> dict:
+    st.sidebar.title(f"🌦️ {APP_NAME}")
+    st.sidebar.caption(f"Weather intelligence platform · v{APP_VERSION}")
+
+    location_names = list(LOCATIONS.keys())
+    selected_location = st.sidebar.selectbox(
+        "Select location", location_names, index=0,
+        help=f"{len(location_names)} locations: presets + every African location with an airport. Type to search.",
+    )
+    location = LOCATIONS[selected_location]
+
+    custom_coordinates = st.sidebar.checkbox("Enter custom coordinates")
+    if custom_coordinates:
+        latitude = st.sidebar.number_input(
+            "Latitude", min_value=-90.0, max_value=90.0,
+            value=float(location["latitude"]), format="%.5f",
+            help="Degrees north; valid range -90 to 90.",
+        )
+        longitude = st.sidebar.number_input(
+            "Longitude", min_value=-180.0, max_value=180.0,
+            value=float(location["longitude"]), format="%.5f",
+            help="Degrees east; valid range -180 to 180.",
+        )
+    else:
+        latitude = location["latitude"]
+        longitude = location["longitude"]
+
+    # ---------------- Real-time location ----------------
+    st.sidebar.divider()
+    st.sidebar.subheader("📍 Real-time location")
+
+    geo = geolocate(key="geolocate")
+    if isinstance(geo, dict) and geo.get("latitude") is not None and not geo.get("error"):
+        st.session_state["rt_location"] = (float(geo["latitude"]), float(geo["longitude"]))
+        st.session_state["rt_accuracy"] = geo.get("accuracy")
+        st.session_state["rt_source"] = geo.get("source", "browser_geolocation")
+
+    if st.sidebar.button("🌐 Use my IP location (approx.)", key="use_ip_location", width="stretch"):
+        result = ip_based_location()
+        if result.get("status") == "success":
+            st.session_state["rt_location"] = (result["latitude"], result["longitude"])
+            st.session_state["rt_accuracy"] = None
+            st.session_state["rt_source"] = "ip_geolocation"
+            label = ", ".join(x for x in (result.get("city"), result.get("country")) if x)
+            if label:
+                st.session_state["rt_label"] = label
+        else:
+            st.sidebar.warning(result.get("reason", "Location unavailable."))
+
+    rt_location = st.session_state.get("rt_location")
+    if rt_location:
+        latitude, longitude = float(rt_location[0]), float(rt_location[1])
+        rt_label = st.session_state.get("rt_label")
+        selected_location = rt_label or f"Real-time location ({latitude:.4f}, {longitude:.4f})"
+        accuracy = st.session_state.get("rt_accuracy")
+        acc_txt = f" · ±{accuracy:.0f} m" if isinstance(accuracy, (int, float)) else ""
+        source = st.session_state.get("rt_source", "")
+        st.sidebar.success(f"{latitude:.4f}, {longitude:.4f}{acc_txt}" + (f" · {source}" if source else ""))
+        if st.sidebar.button("🧹 Clear real-time location", key="clear_rt_location", width="stretch"):
+            for k in ("rt_location", "rt_accuracy", "rt_source", "rt_label"):
+                st.session_state.pop(k, None)
+            st.rerun()
+
+    forecast_days = st.sidebar.slider(
+        "Forecast period (days)", MIN_FORECAST_DAYS, MAX_FORECAST_DAYS, DEFAULT_FORECAST_DAYS,
+    )
+    rain_threshold = st.sidebar.number_input(
+        "Rain-hour threshold (mm)", min_value=0.01, max_value=10.0,
+        value=DEFAULT_RAIN_THRESHOLD_MM, step=0.01,
+        help="An hourly timestep counts as a 'rain hour' when accumulation ≥ this.",
+    )
+
+    st.sidebar.divider()
+    if st.sidebar.button("🔄 Refresh weather", width="stretch"):
+        st.cache_data.clear()
+        st.rerun()
+
+    st.sidebar.caption(
+        f"Weather data is retrieved from {PROVIDER_NAME}. "
+        "Internet access is required for a fresh request."
+    )
+    st.sidebar.divider()
+    st.sidebar.caption(MODEL_ESTIMATE_NOTE)
+
+    return {
+        "selected_location": selected_location,
+        "latitude": float(latitude),
+        "longitude": float(longitude),
+        "icao": location.get("icao") if isinstance(location, dict) else None,
+        "forecast_days": int(forecast_days),
+        "rain_threshold": float(rain_threshold),
+    }
+
+
+def render_header(selected_location: str, latitude: float, longitude: float) -> None:
+    st.markdown(
+        f"""
+        <div class="hero">
+            <h1>🌍 {APP_NAME}</h1>
+            <p>{APP_TAGLINE}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.caption(
+        f"Selected location: {selected_location} | "
+        f"Coordinates: {latitude:.4f}, {longitude:.4f}"
+    )
+
+
+# ====================================================================
+# Current conditions
+# ====================================================================
+def display_current_weather(
+    current: dict,
+    location_name: str = "",
+    hilo: tuple[float | None, float | None] | None = None,
+    sunrise: str | None = None,
+    sunset: str | None = None,
+    provider_tz: str | None = None,
+    current_time: str | None = None,
+) -> None:
+    """Real-weather-app current-conditions hero + detail metric grid."""
+    import html as _html
+
+    temperature = safe_float(current.get("temperature_2m"))
+    humidity = safe_float(current.get("relative_humidity_2m"))
+    dew_point = safe_float(current.get("dew_point_2m"))
+    wind = safe_float(current.get("wind_speed_10m"))
+    direction = safe_float(current.get("wind_direction_10m"))
+    gusts = safe_float(current.get("wind_gusts_10m"))
+    pressure = safe_float(current.get("surface_pressure"))
+    pressure_msl = safe_float(current.get("pressure_msl"))
+    cloud = safe_float(current.get("cloud_cover"))
+    precipitation = safe_float(current.get("precipitation"))
+    apparent = safe_float(current.get("apparent_temperature"))
+    visibility = safe_float(current.get("visibility"))
+    uv_index = safe_float(current.get("uv_index"))
+    snowfall = safe_float(current.get("snowfall"))
+    is_day = current.get("is_day")
+    code = current.get("weather_code")
+
+    icon = weather_icon(code)
+    condition = describe_weather_code(code)
+    temp_txt = _fmt(temperature, 1)
+    apparent_txt = _fmt(apparent, 1)
+
+    hi_txt, lo_txt = (None, None)
+    if hilo:
+        hi_txt = _fmt(hilo[0], 0) if hilo[0] is not None else None
+        lo_txt = _fmt(hilo[1], 0) if hilo[1] is not None else None
+    hilo_html = ""
+    if hi_txt or lo_txt:
+        hilo_html = f'<span class="wx-hilo">H {hi_txt or "–"}° · L {lo_txt or "–"}°</span>'
+
+    loc_html = _html.escape(location_name) if location_name else "Current location"
+    when = current_time or current.get("time") or ""
+    tz_html = _html.escape(provider_tz or "")
+    night = " · night" if is_day == 0 else (" · day" if is_day == 1 else "")
+
+    hero = f"""
+    <div class="wx-hero">
+      <div class="wx-loc">📍 {loc_html}</div>
+      <div class="wx-time">{_html.escape(str(when))} {tz_html}{night} · model estimate</div>
+      <div class="wx-temp-row">
+        <div class="wx-icon">{icon}</div>
+        <div>
+          <div class="wx-temp">{temp_txt}°</div>
+          <div class="wx-cond">{_html.escape(condition)}</div>
+          <div class="wx-feels">Feels like {apparent_txt}° {hilo_html}</div>
+        </div>
+      </div>
+      <div class="wx-chips">
+        <span class="wx-chip">💧 {_fmt(humidity, 0)}% humidity</span>
+        <span class="wx-chip">🌡️ Dew point {_fmt(dew_point, 1)}°</span>
+        <span class="wx-chip">💨 {_fmt(wind, 1)} km/h {cardinal_direction(direction)}</span>
+        <span class="wx-chip">🌬️ Gusts {_fmt(gusts, 1)} km/h</span>
+        <span class="wx-chip">🧭 {_fmt(direction, 0)}° FROM</span>
+        <span class="wx-chip">☁️ Cloud {_fmt(cloud, 0)}%</span>
+        <span class="wx-chip">📊 {_fmt(pressure_msl, 0)} hPa (MSL)</span>
+        <span class="wx-chip">🌧️ {_fmt(precipitation, 1)} mm</span>
+        <span class="wx-chip">☀️ UV {_fmt(uv_index, 1)}</span>
+        <span class="wx-chip">👁️ {_fmt((visibility or 0)/1000.0 if visibility is not None else None, 1)} km vis</span>
+        <span class="wx-chip">🌅 {sunrise or '–'} · 🌇 {sunset or '–'}</span>
+      </div>
+    </div>
+    """
+    st.markdown(hero, unsafe_allow_html=True)
+
+    # detailed metric grid
+    metrics = [
+        ("Air temperature", _fmt(temperature, 1), "°C"),
+        ("Feels like", apparent_txt, "°C"),
+        ("Relative humidity", _fmt(humidity, 0), "%"),
+        ("Dew point", _fmt(dew_point, 1), "°C"),
+        ("Wind", _fmt(wind, 1), f"km/h {cardinal_direction(direction)}"),
+        ("Wind gusts", _fmt(gusts, 1), "km/h"),
+        ("Wind direction", _fmt(direction, 0), f"° FROM {cardinal_direction(direction)}"),
+        ("Cloud cover", _fmt(cloud, 0), "%"),
+        ("Surface pressure", _fmt(pressure, 0), "hPa"),
+        ("Sea-level pressure", _fmt(pressure_msl, 0), "hPa"),
+        ("Precipitation", _fmt(precipitation, 1), "mm"),
+        ("Snowfall", _fmt(snowfall, 1), "cm"),
+        ("UV index", _fmt(uv_index, 1), ""),
+        ("Visibility", _fmt((visibility or 0)/1000.0 if visibility is not None else None, 1), "km"),
+        ("Sunrise", sunrise or "–", ""),
+        ("Sunset", sunset or "–", ""),
+    ]
+    cells = "".join(
+        f'<div class="wx-metric"><div class="k">{_html.escape(k)}</div>'
+        f'<div class="v">{_html.escape(str(v))}</div>'
+        f'<div class="s">{_html.escape(str(s))}</div></div>'
+        for k, v, s in metrics
+    )
+    st.markdown(f'<div class="wx-metric-grid">{cells}</div>', unsafe_allow_html=True)
+    st.caption(PROVIDER_CAPTION + " · 1 knot = 1.852 km/h · wind direction is where it blows FROM.")
+
+
+# ====================================================================
+# Tabs
+# ====================================================================
+def render_hourly_strip(hourly: pd.DataFrame, hours: int = 24) -> None:
+    """Real-weather-app hourly forecast strip."""
+    import html as _html
+
+    if hourly is None or hourly.empty:
+        st.info("No hourly data.")
+        return
+    st.subheader("Hourly forecast")
+    cells = []
+    window = hourly.head(hours)
+    for _, row in window.iterrows():
+        t = row.get("time")
+        if hasattr(t, "strftime"):
+            time_label = t.strftime("%H:%M")
+        else:
+            time_label = str(t)[-5:] if t else ""
+        temp = safe_float(row.get("temperature_2m"))
+        pop = safe_float(row.get("precipitation_probability"))
+        icon = weather_icon(row.get("weather_code"))
+        cells.append(
+            f'<div class="wx-hour"><div class="t">{_html.escape(time_label)}</div>'
+            f'<div class="i">{icon}</div>'
+            f'<div class="v">{_fmt(temp, 0)}°</div>'
+            f'<div class="p">💧 {_fmt(pop, 0)}%</div></div>'
+        )
+    st.markdown('<div class="wx-hourly">' + "".join(cells) + "</div>", unsafe_allow_html=True)
+
+
+def render_daily_forecast(daily_frame: pd.DataFrame, days: int = 16) -> None:
+    """Real-weather-app daily forecast list."""
+    import html as _html
+
+    if daily_frame is None or daily_frame.empty:
+        st.info("No daily forecast.")
+        return
+    st.subheader("Daily forecast")
+    frame = daily_frame.head(days)
+    today = datetime.now().date()
+    rows_html = []
+    for _, row in frame.iterrows():
+        date_raw = row.get("date")
+        try:
+            d = pd.to_datetime(date_raw).date()
+        except Exception:
+            d = None
+        if d is None:
+            name = str(date_raw)
+        elif d == today:
+            name = "Today"
+        elif d.toordinal() == today.toordinal() + 1:
+            name = "Tomorrow"
+        else:
+            name = d.strftime("%a, %d %b")
+        hi = safe_float(row.get("temperature_2m_max"))
+        lo = safe_float(row.get("temperature_2m_min"))
+        pop = safe_float(row.get("precipitation_probability_max"))
+        rain = safe_float(row.get("precipitation_sum"))
+        icon = weather_icon(row.get("weather_code"))
+        rows_html.append(
+            f'<div class="wx-day"><span class="name">{_html.escape(name)}</span>'
+            f'<span class="icon">{icon}</span>'
+            f'<span class="pop">💧 {_fmt(pop, 0)}%</span>'
+            f'<span class="muted" style="min-width:52px;text-align:right;">{_fmt(rain, 1)} mm</span>'
+            f'<span class="rng">{_fmt(hi, 0)}° <span class="lo">{_fmt(lo, 0)}°</span></span></div>'
+        )
+    st.markdown("".join(rows_html), unsafe_allow_html=True)
+
+
+def render_farmer_tab(current: dict, hourly: pd.DataFrame, rain_analysis: dict, daily_rain: pd.DataFrame) -> None:
+    st.header("Agricultural Weather Intelligence")
+    st.write(
+        "Weather-based information to support agricultural planning. "
+        "These are general indicators, not crop-specific prescriptions."
+    )
+
+    total_mm = rain_analysis["total_mm"]
+    cols = st.columns(4)
+    with cols[0]:
+        display_metric("Forecast rainfall", None if total_mm is None else round(total_mm, 2), " mm")
+    with cols[1]:
+        display_metric("Rain hours", rain_analysis["rain_hours"], " hours")
+    with cols[2]:
+        display_metric(
+            "Maximum rain probability",
+            None if rain_analysis["maximum_probability"] is None else round(rain_analysis["maximum_probability"], 1),
+            " %",
+        )
+    # Vapour pressure deficit — key driver of evapotranspiration.
+    temp = safe_float(current.get("temperature_2m"))
+    rh = safe_float(current.get("relative_humidity_2m"))
+    pressure = safe_float(current.get("surface_pressure"))
+    dew = safe_float(current.get("dew_point_2m"))
+    thermo = derived_thermodynamics(temp, dew, rh, pressure)
+    with cols[3]:
+        display_metric(
+            "Vapour pressure deficit", _fmt(thermo["vapor_pressure_deficit_hpa"]), " hPa",
+            help="VPD = e_s − e_a; higher VPD → greater atmospheric drying demand.",
+        )
+
+    st.subheader("Agricultural advisories")
+    for advisory in generate_farmer_advisory(current, rain_analysis):
+        st.info(advisory)
+
+    st.subheader("Soil-related model information")
+    soil_moisture = numeric_series(hourly, "soil_moisture_0_to_7cm")
+    soil_temperature = numeric_series(hourly, "soil_temperature_0cm")
+
+    cols = st.columns(2)
+    with cols[0]:
+        if not soil_moisture.empty:
+            st.metric("Modelled soil moisture (0–7 cm)", f"{soil_moisture.iloc[0]:.3f} m³/m³")
+            st.caption("Model estimate, not a physical soil sensor reading.")
+        else:
+            st.metric("Modelled soil moisture", "Unavailable")
+    with cols[1]:
+        if not soil_temperature.empty:
+            st.metric("Modelled soil temperature (surface)", f"{soil_temperature.iloc[0]:.1f} °C")
+        else:
+            st.metric("Modelled soil temperature", "Unavailable")
+
+    st.warning(
+        "Atmospheric relative humidity is not soil moisture. "
+        "Irrigation decisions require actual field conditions, "
+        "crop type, growth stage, soil characteristics and water availability."
+    )
+
+    st.subheader("Rainfall outlook")
+    if not daily_rain.empty and "rainfall_mm" in daily_rain.columns:
+        st.bar_chart(daily_rain.set_index("date")["rainfall_mm"], y_label="Rainfall (mm)")
+
+
+def render_everyday_tab(current: dict, daily_frame: pd.DataFrame, selected_location: str) -> None:
+    st.header("Everyday Weather Report")
+
+    temperature = safe_float(current.get("temperature_2m"))
+    humidity = safe_float(current.get("relative_humidity_2m"))
+    wind = safe_float(current.get("wind_speed_10m"))
+    precipitation = safe_float(current.get("precipitation"))
+    description = describe_weather_code(current.get("weather_code"))
+
+    st.subheader(selected_location)
+    st.title(f"{temperature:.1f} °C" if temperature is not None else "Temperature unavailable")
+    st.write(description)
+
+    summary_parts: list[str] = []
+    if humidity is not None:
+        summary_parts.append(f"Relative humidity is {humidity:.0f}%.")
+    if wind is not None:
+        summary_parts.append(f"Wind speed is approximately {wind:.1f} km/h.")
+    if precipitation is not None:
+        summary_parts.append(f"The current model estimate indicates {precipitation:.1f} mm of precipitation.")
+    if summary_parts:
+        st.write(" ".join(summary_parts))
+
+    st.caption(MODEL_ESTIMATE_NOTE)
+
+    st.subheader("Daily outlook")
+    if daily_frame is not None and not daily_frame.empty:
+        cols = [c for c in (
+            "temperature_2m_max", "temperature_2m_min", "precipitation_sum",
+            "precipitation_probability_max", "wind_speed_10m_max", "sunrise", "sunset",
+        ) if c in daily_frame.columns]
+        out = daily_frame[["date"] + cols].rename(columns={
+            "date": "Date",
+            "temperature_2m_max": "Maximum temperature (°C)",
+            "temperature_2m_min": "Minimum temperature (°C)",
+            "precipitation_sum": "Rainfall (mm)",
+            "precipitation_probability_max": "Maximum rain probability (%)",
+            "wind_speed_10m_max": "Max wind (km/h)",
+            "sunrise": "Sunrise",
+            "sunset": "Sunset",
+        })
+        st.dataframe(out, width="stretch", hide_index=True)
+        st.download_button(
+            "Download daily outlook CSV",
+            data=out.to_csv(index=False).encode("utf-8"),
+            file_name="ophion_meteo_daily_outlook.csv",
+            mime="text/csv",
+        )
+
+
+def render_forecast_tab(hourly: pd.DataFrame, rain_analysis: dict, rain_threshold: float, daily_rain: pd.DataFrame) -> None:
+    st.header("Rainfall and Forecast Intelligence")
+    st.write("Hourly forecast analysis for rainfall timing, accumulation and precipitation probability.")
+    st.caption(
+        f"Rain-hour threshold: {rain_threshold:.2f} mm per hour. "
+        "A rain hour is an hourly forecast timestep meeting or exceeding this threshold."
+    )
+
+    cols = st.columns(4)
+    with cols[0]:
+        display_metric("Total rainfall", None if rain_analysis["total_mm"] is None else round(rain_analysis["total_mm"], 2), " mm")
+    with cols[1]:
+        display_metric("Rain hours", rain_analysis["rain_hours"], "")
+    with cols[2]:
+        display_metric("Forecast rain duration", rain_analysis["duration_hours"], " hours")
+    with cols[3]:
+        display_metric(
+            "Maximum probability",
+            None if rain_analysis["maximum_probability"] is None else round(rain_analysis["maximum_probability"], 1),
+            " %",
+        )
+
+    st.subheader("Rain onset and cessation")
+    if rain_analysis["onset"] is not None:
+        cols = st.columns(2)
+        with cols[0]:
+            st.metric("First forecast rain hour", str(rain_analysis["onset"]))
+        with cols[1]:
+            st.metric("Last forecast rain hour", str(rain_analysis["cessation"]))
+        st.caption(
+            "First and last forecast rain timesteps within the selected period. "
+            "They do not necessarily represent one continuous rainfall event."
+        )
+    else:
+        st.info("No hourly timestep meets the selected rainfall threshold in this forecast period.")
+
+    st.subheader("Period statistics (model data)")
+    stats = period_summary(hourly)
+    pretty = {k.replace("_", " "): v for k, v in stats.items()}
+    st.dataframe(pd.DataFrame([{"Statistic": k, "Value": _cell(v)} for k, v in pretty.items()]),
+                 width="stretch", hide_index=True)
+
+    st.subheader("Hourly rainfall forecast")
+    chart_frame = hourly[["time", "precipitation", "precipitation_probability"]].copy().set_index("time")
+    st.line_chart(chart_frame, y=["precipitation", "precipitation_probability"])
+    st.caption(
+        "The chart contains two different units: rainfall in mm and precipitation probability in percent. "
+        "Compare individual values in the table below."
+    )
+
+    st.subheader("Hourly forecast data")
+    display_frame = hourly[[
+        "time", "temperature_2m", "relative_humidity_2m", "dew_point_2m",
+        "precipitation", "precipitation_probability", "wind_speed_10m",
+        "wind_gusts_10m", "wind_direction_10m", "weather_code",
+    ]].copy().rename(columns={
+        "time": "Time",
+        "temperature_2m": "Temperature °C",
+        "relative_humidity_2m": "Humidity %",
+        "dew_point_2m": "Dew point °C",
+        "precipitation": "Precipitation mm",
+        "precipitation_probability": "Rain probability %",
+        "wind_speed_10m": "Wind km/h",
+        "wind_gusts_10m": "Gusts km/h",
+        "wind_direction_10m": "Wind dir °",
+        "weather_code": "Weather code",
+    })
+    st.dataframe(display_frame, width="stretch", hide_index=True)
+    st.download_button(
+        "Download hourly forecast CSV",
+        data=display_frame.to_csv(index=False).encode("utf-8"),
+        file_name="ophion_meteo_hourly_forecast.csv",
+        mime="text/csv",
+    )
+
+    st.subheader("Daily rainfall accumulation")
+    if not daily_rain.empty and "rainfall_mm" in daily_rain.columns:
+        st.bar_chart(daily_rain.set_index("date")["rainfall_mm"], y_label="Rainfall (mm)")
+        st.dataframe(daily_rain, width="stretch", hide_index=True)
+
+
+def render_meteorologist_tab(current: dict, hourly: pd.DataFrame, weather: dict) -> None:
+    st.header("Meteorologist Workspace")
+    st.write(
+        "Inspect model-derived atmospheric parameters, study derived thermodynamics "
+        "and wind conventions, and prepare a limited SYNOP core sequence from "
+        "manually entered station observations."
+    )
+    with st.expander("📖 How to read this tab (and what's honest vs. derived)"):
+        st.markdown(
+            """
+- **Raw values** come from **Open-Meteo (model estimates)**, *not* automatic station observations.
+- **Derived** values (e_s, e_a, VPD, mixing ratio, q, T_v, ρ, …) are **computed locally** from
+  those model values for study; they are not independent observations. Formulas + units are shown.
+- **Wind direction** is *where wind blows FROM* (meteorological convention); arrow points where it goes TO.
+- **Pressure:** *surface* = station elevation; *MSL/QNH* = reduced to sea level.
+- **SYNOP** output is a **partial FM-12 core sequence**, not an operational report.
+- **Meteorological code lab** can **show**, **encode**, and **decode** SYNOP / METAR / WMO weather codes,
+  with **real** data (live METAR; real SYNOP samples; real observed re-encoding); decoding is **partial**.
+- See **📚 Meteorology Reference** for a WMO-code table, unit conversions, and exercises.
+"""
+        )
+
+    # ---- Atmospheric parameters -----------------------------------
+    st.subheader("Atmospheric parameters")
+    parameters = {
+        "Air temperature (°C)": current.get("temperature_2m"),
+        "Air temperature (K)": _kelvin(current.get("temperature_2m")),
+        "Dew point (°C)": current.get("dew_point_2m"),
+        "Relative humidity (%)": current.get("relative_humidity_2m"),
+        "Apparent temperature (°C)": current.get("apparent_temperature"),
+        "Surface pressure (hPa)": current.get("surface_pressure"),
+        "Mean sea-level pressure (hPa)": current.get("pressure_msl"),
+        "Wind speed (km/h)": current.get("wind_speed_10m"),
+        "Wind speed (m/s)": _fmt(kmh_to_ms(safe_float(current.get("wind_speed_10m")) or 0), 2),
+        "Wind speed (knots)": _fmt(kmh_to_knots(safe_float(current.get("wind_speed_10m")) or 0), 2),
+        "Wind direction (° FROM)": current.get("wind_direction_10m"),
+        "Wind direction (compass)": cardinal_direction(current.get("wind_direction_10m")),
+        "Wind gusts (km/h)": current.get("wind_gusts_10m"),
+        "Cloud cover (%)": current.get("cloud_cover"),
+        "Precipitation (mm)": current.get("precipitation"),
+        "Rain (mm)": current.get("rain"),
+        "Showers (mm)": current.get("showers"),
+        "Weather code (WMO)": current.get("weather_code"),
+        "Weather condition": describe_weather_code(current.get("weather_code")),
+    }
+    st.dataframe(
+        pd.DataFrame([{"Parameter": k, "Value": _cell(v)} for k, v in parameters.items()]),
+        width="stretch", hide_index=True,
+    )
+
+    # ---- Derived thermodynamics -----------------------------------
+    st.subheader("Derived thermodynamics (computed locally from model data)")
+    st.caption(
+        "Diagnostic quantities derived from temperature, dew point, RH and pressure. "
+        "They are not independent observations. Tetens/Magnus saturation formula; "
+        "R_d = 287.05 J kg⁻¹ K⁻¹."
+    )
+    temp = safe_float(current.get("temperature_2m"))
+    dew = safe_float(current.get("dew_point_2m"))
+    rh = safe_float(current.get("relative_humidity_2m"))
+    pressure = safe_float(current.get("surface_pressure")) or safe_float(current.get("pressure_msl"))
+    thermo = derived_thermodynamics(temp, dew, rh, pressure)
+
+    rows = [
+        ("Temperature (K)", thermo["temperature_kelvin"], "K = °C + 273.15"),
+        ("Saturation vapour pressure e_s(T)", thermo["saturation_vapor_pressure_hpa"], "hPa; e_s = 6.112·exp(17.62T/(243.12+T))"),
+        ("Actual vapour pressure e_a", thermo["vapor_pressure_hpa"], "hPa; e_a = e_s(T_d), else e_s(T)·RH/100"),
+        ("Vapour pressure deficit VPD", thermo["vapor_pressure_deficit_hpa"], "hPa; VPD = e_s − e_a"),
+        ("Dew-point deficit (spread)", thermo["dew_point_deficit_c"], "°C; T − T_d"),
+        ("RH recomputed from T & T_d", thermo["relative_humidity_recomputed"], "%; 100·e_s(T_d)/e_s(T)"),
+        ("Mixing ratio w", thermo["mixing_ratio_g_per_kg"], "g kg⁻¹; w = 622·e/(p−e)"),
+        ("Specific humidity q", thermo["specific_humidity_g_per_kg"], "g kg⁻¹; q = 622·e/(p−0.378·e)"),
+        ("Virtual temperature T_v", thermo["virtual_temperature_c"], "°C; T_v = T_k·(1+0.61w) − 273.15"),
+        ("Air density ρ", thermo["air_density_kg_m3"], "kg m⁻³; ρ = p/(R_d·T_v)"),
+    ]
+    st.dataframe(
+        pd.DataFrame([{"Quantity": name, "Value": _fmt(val, 3), "Definition / units": note} for name, val, note in rows]),
+        width="stretch", hide_index=True,
+    )
+
+    # ---- Wind ------------------------------------------------------
+    st.subheader("Wind")
+    wind_kmh = safe_float(current.get("wind_speed_10m"))
+    beaufort = beaufort_scale(wind_kmh)
+    cols = st.columns(3)
+    with cols[0]:
+        st.metric("Speed km/h · m/s · knots",
+                  "—" if wind_kmh is None else f"{wind_kmh:.1f} · {kmh_to_ms(wind_kmh):.1f} · {kmh_to_knots(wind_kmh):.1f}")
+    with cols[1]:
+        _dir = safe_float(current.get("wind_direction_10m"))
+        st.metric("Direction (FROM)", "Unavailable" if _dir is None else f"{_dir:.0f}° {cardinal_direction(_dir)}")
+    with cols[2]:
+        st.metric("Beaufort", f"B{beaufort['number']} {beaufort['name']}")
+    st.caption(beaufort["description"] + ". Wind direction is where wind blows FROM; calm/variable conventions differ in SYNOP.")
+
+    st.divider()
+    _render_synop_section()
+
+    st.divider()
+    _render_nasa_power(weather)
+
+    st.divider()
+    _render_code_lab(weather, current)
+
+    st.divider()
+    _render_provenance(weather, current)
+
+
+def _render_synop_section() -> None:
+    st.subheader("Manual SYNOP core sequence helper")
+    st.warning(
+        "This produces a PARTIAL SYNOP core sequence only. It is not a complete "
+        "operational SYNOP report and must not be transmitted as an official "
+        "observation without the remaining required code groups and national validation."
+    )
+    st.write(
+        "Enter actual station observations and an authorized WMO station identifier. "
+        "Do not use model estimates as measured station observations. "
+        "Wind speed is in knots; choose iw=3 (estimated) or iw=4 (anemometer)."
+    )
+
+    with st.form("synop_form"):
+        station_id = st.text_input(
+            "Official five-digit WMO station identifier",
+            max_chars=5, placeholder="Enter verified station ID",
+        )
+        observation_date = st.date_input("Observation date (UTC)", value=datetime.now(timezone.utc).date())
+        observation_hour = st.selectbox("Observation hour (UTC)", list(range(24)), index=0,
+                                        help="Synoptic hours are typically 00/06/12/18 UTC.")
+        wind_indicator = st.selectbox(
+            "Wind indicator (iw)", options=[3, 4],
+            format_func=lambda v: "3 - Estimated wind speed in knots" if v == 3 else "4 - Anemometer-measured wind speed in knots",
+        )
+        cloud_oktas = st.number_input("Total cloud amount (oktas)", min_value=0, max_value=8, value=0)
+        wind_direction = st.number_input("Observed wind direction (degrees FROM)", min_value=0, max_value=360, value=180)
+        wind_speed_knots = st.number_input("Observed wind speed (knots)", min_value=0.0, max_value=99.0, value=5.0)
+        temperature_c = st.number_input("Observed air temperature (°C)", min_value=-99.9, max_value=99.9, value=25.0)
+        dew_point_c = st.number_input("Observed dew point (°C)", min_value=-99.9, max_value=99.9, value=20.0)
+        submit_synop = st.form_submit_button("Generate partial SYNOP sequence")
+
+    if not submit_synop:
+        return
+
+    try:
+        observation_time = datetime(
+            observation_date.year, observation_date.month, observation_date.day,
+            int(observation_hour), 0, tzinfo=timezone.utc,
+        )
+        synop_code = encode_synop_core(
+            station_id=station_id,
+            observation_time=observation_time,
+            wind_indicator=int(wind_indicator),
+            cloud_oktas=int(cloud_oktas),
+            wind_direction=int(wind_direction),
+            wind_speed_knots=float(wind_speed_knots),
+            temperature_c=float(temperature_c),
+            dew_point_c=float(dew_point_c),
+        )
+    except ValueError as error:
+        st.error(str(error))
+        return
+
+    st.success("Partial SYNOP core sequence generated.")
+    st.code(synop_code, language="text")
+
+    st.markdown("**Group-by-group breakdown**")
+    st.dataframe(
+        pd.DataFrame(synop_breakdown(synop_code)),
+        width="stretch", hide_index=True,
+    )
+    st.warning(
+        "This sequence omits the mandatory iRixhVV group and other potentially "
+        "required or applicable groups. It has not been validated against a "
+        "complete WMO/national reporting procedure."
+    )
+    with st.expander("What this partial SYNOP omits"):
+        for item in SYNOP_GROUPS_OMITTED:
+            st.write(f"- {item}")
+
+
+def _render_nasa_power(weather: dict) -> None:
+    """Cross-check location against NASA POWER agroclimatology."""
+    st.subheader("🛰️ Cross-check accuracy: NASA POWER agroclimatology")
+    st.caption(
+        "Second, independent **satellite/reanalysis** source (NASA POWER, `community=AG`, "
+        "no key). Compare against Open-Meteo above to judge accuracy. Not a station "
+        "observation; not guaranteed."
+    )
+    latitude = weather.get("latitude")
+    longitude = weather.get("longitude")
+    if st.button("Fetch NASA POWER daily data for this location", key="nasa_power_btn"):
+        # NASA POWER has a few-day latency; query a completed window.
+        end = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y%m%d")
+        result = fetch_nasa_power(latitude, longitude, days_back=10, end=end)
+        if result.get("status") != "success":
+            st.error("NASA POWER unavailable: " + result.get("reason", "unknown"))
+            return
+        st.success(f"NASA POWER · {result['start']} → {result['end']} · grid {result.get('grid_coordinates')}")
+        frame = nasa_power_daily_frame(result)
+        if not frame.empty:
+            st.dataframe(frame, width="stretch", hide_index=True)
+            st.download_button("Download NASA POWER CSV", data=frame.to_csv(index=False).encode("utf-8"),
+                               file_name="nasa_power.csv", mime="text/csv", key="nasa_power_csv")
+        with st.expander("Parameters & units"):
+            st.json(result.get("units", {}))
+        st.caption("data_type: satellite_reanalysis_estimate · source: NASA POWER")
+
+
+def _render_code_lab(weather: dict | None = None, current: dict | None = None) -> None:
+    """Show, encode and decode meteorological codes (SYNOP + METAR)."""
+    st.subheader("Meteorological code lab — show, encode & decode (real data)")
+    with st.expander("What are 'meteorological codes'? (plain explanation)"):
+        st.markdown(
+            """
+- **Meteorological codes** are compact standardized messages.
+- **SYNOP (FM-12):** land surface synoptic report. Here we *encode* observations and *decode* real reports.
+- **METAR (FM-15):** aerodrome observation. Here we *encode*, *decode*, and *fetch live real* METAR.
+- **WMO weather codes (WW):** integer codes for current weather (e.g. `61` = slight rain); shown + a full table.
+- This app produces a **partial** SYNOP core, **not** an official transmittable WMO message;
+  model estimates are never encoded as real observations.
+"""
+        )
+    st.caption(
+        "WMO/ICAO coded messages. **SYNOP** (FM-12, land surface synoptic) above encodes observations; "
+        "**METAR** (FM-15, aerodrome) carries real station observations. Decoding is partial and for study."
+    )
+
+    real_synop = "AAXX 29004 03772 07142 82903 10110 20103 30134 40165 52010 60011 761// 88/// 333 55/// 20071 55300 20000 60015 88/03 91007 90710 91107"
+    real_metar = "KJFK 291751Z 21009KT 10SM FEW200 BKN250 11/03 A3003 RMK SLP170 T01060033 10128 20050 58002"
+
+    # ---------------- DECODE ----------------
+    st.markdown("#### Decode a meteorological code")
+    fmt = st.radio("Code format", ["SYNOP (FM-12)", "METAR (FM-15)"], horizontal=True, key="code_lab_fmt")
+    if fmt.startswith("SYNOP"):
+        message = st.text_area("SYNOP message", value=real_synop, height=90, key="decode_synop_input")
+        if st.button("Decode SYNOP", key="decode_synop_btn"):
+            try:
+                decoded = decode_synop(message)
+                _show_decoded_message(message, decoded)
+            except ValueError as error:
+                st.error(str(error))
+    else:
+        message = st.text_area("METAR message", value=real_metar, height=90, key="decode_metar_input")
+        col = st.columns([1, 1, 3])
+        with col[0]:
+            if st.button("Decode METAR", key="decode_metar_btn"):
+                _show_decoded_message(message, decode_metar(message))
+        with col[1]:
+            station = st.text_input("ICAO station", value="KJFK", max_chars=4, key="live_metar_station")
+        with col[2]:
+            if st.button("Fetch & decode LIVE METAR (real data)", key="live_metar_btn"):
+                result = fetch_live_metar(station)
+                if result["status"] != "success":
+                    st.error(result.get("reason", "Unavailable"))
+                else:
+                    st.success(f"Real observation from {result['source']}")
+                    if result.get("retrieved_line"):
+                        st.caption("Feed line: " + result["retrieved_line"])
+                    _show_decoded_message(result["message"], result["decoded"])
+
+    # ---------------- REAL-DATA ROUND TRIP ----------------
+    st.markdown("#### Real-data round trip: fetch real METAR → re-encode → re-decode")
+    rt = st.columns([1, 1, 3])
+    with rt[0]:
+        rt_station = st.text_input("ICAO station", value="KJFK", max_chars=4, key="roundtrip_station")
+    with rt[1]:
+        st.write("")
+        st.write("")
+        rt_go = st.button("Run round trip on live real data", key="roundtrip_btn")
+    if rt_go:
+        res = fetch_live_metar(rt_station)
+        if res["status"] != "success":
+            st.error(res.get("reason", "Unavailable"))
+        else:
+            d = res["decoded"]
+            st.caption("Raw real observation:")
+            st.code(res["message"], language="text")
+            time_str = (
+                f"{d['day']:02d}{d['hour']:02d}{d['minute']:02d}Z"
+                if d.get("day") is not None else datetime.now(timezone.utc).strftime("%d%H%MZ")
+            )
+            clouds = [
+                (c["cover"], int(c["base_ft"] or 0))
+                for c in d.get("clouds", [])
+                if c.get("cover") in ("FEW", "SCT", "BKN", "OVC")
+            ]
+            rebuilt = encode_metar(
+                station=d["station"] or rt_station.strip().upper(),
+                observation_time_utc=time_str,
+                wind_direction_deg=d.get("wind_direction_deg"),
+                wind_speed_kt=d.get("wind_speed_kt") or 0.0,
+                temperature_c=(d.get("precise_temperature_c") if d.get("precise_temperature_c") is not None else d.get("temperature_c") or 0.0),
+                dew_point_c=(d.get("precise_dew_point_c") if d.get("precise_dew_point_c") is not None else d.get("dew_point_c") or 0.0),
+                visibility_m=int(d.get("visibility_m") or 9999),
+                wind_gust_kt=d.get("wind_gust_kt"),
+                clouds=clouds or None,
+                altimeter_hpa=d.get("qnh_hpa") or d.get("altimeter_hpa") or d.get("sea_level_pressure_hpa"),
+            )
+            st.success("Re-encoded from real observation (approximate; subset of elements).")
+            _show_decoded_message(rebuilt, decode_metar(rebuilt))
+
+    # ---------------- GENERATE FOR THIS LOCATION ----------------
+    _render_generate_for_location(weather or {}, current or {})
+
+    # ---------------- ENCODE (METAR) ----------------
+    st.markdown("#### Encode a meteorological code (METAR)")
+    st.caption("Build a METAR from **real observed** values (not model estimates). SYNOP encoding is in the helper above.")
+    with st.form("metar_encode_form"):
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            station = st.text_input("ICAO station", value="KJFK", max_chars=4)
+            obs_time = st.text_input("Observation time (DDHHMMZ)", value=datetime.now(timezone.utc).strftime("%d%H%MZ"))
+        with c2:
+            wind_dir = st.number_input("Wind direction (° FROM)", min_value=0, max_value=360, value=180)
+            wind_kt = st.number_input("Wind speed (knots)", min_value=0.0, value=5.0)
+            gust = st.number_input("Wind gust (knots, 0=none)", min_value=0.0, value=0.0)
+        with c3:
+            temp = st.number_input("Air temperature (°C)", value=20.0)
+            dew = st.number_input("Dew point (°C)", value=15.0)
+            qnh = st.number_input("QNH (hPa)", min_value=800.0, max_value=1100.0, value=1013.0)
+        vis = st.number_input("Visibility (m)", min_value=0, value=9999)
+        cloud_cover = st.selectbox("Cloud", ["SKC", "FEW", "SCT", "BKN", "OVC"], index=0)
+        cloud_base = st.number_input("Cloud base (ft)", min_value=0, value=20000, step=100)
+        submit = st.form_submit_button("Encode METAR")
+
+    if submit:
+        try:
+            clouds = None if cloud_cover == "SKC" else [(cloud_cover, int(cloud_base))]
+            built = encode_metar(
+                station=station, observation_time_utc=obs_time,
+                wind_direction_deg=int(wind_dir), wind_speed_kt=float(wind_kt),
+                temperature_c=float(temp), dew_point_c=float(dew),
+                visibility_m=int(vis), wind_gust_kt=(float(gust) or None),
+                clouds=clouds, altimeter_hpa=float(qnh),
+            )
+            st.success("METAR encoded.")
+            st.code(built, language="text")
+            st.markdown("**Round-trip decode check**")
+            _show_decoded_message(built, decode_metar(built))
+        except ValueError as error:
+            st.error(str(error))
+
+
+def _show_decoded_message(raw: str, decoded: dict) -> None:
+    st.markdown("**Raw message**")
+    st.code(raw.strip(), language="text")
+
+    fmt = decoded.get("format", "METAR")
+    if fmt == "SYNOP":
+        keys = [
+            ("report_type", "Report type"), ("station_id", "Station (IIiii)"),
+            ("day", "Day"), ("hour_utc", "Hour UTC"), ("wind_indicator", "Wind indicator iw"),
+            ("cloud_oktas", "Cloud N (oktas)"), ("cloud_oktas_meaning", "Cloud meaning"),
+            ("wind_direction_deg", "Wind dir ° (FROM)"), ("wind_variable", "Wind variable"),
+            ("wind_speed_knots", "Wind speed knots"), ("temperature_c", "Temperature °C"),
+            ("dew_point_c", "Dew point °C"), ("station_pressure_hpa", "Station pressure hPa"),
+            ("sea_level_pressure_hpa", "Sea-level pressure hPa"), ("pressure_tendency", "Pressure tendency"),
+            ("pressure_change_hpa", "Pressure change hPa"), ("precipitation_mm", "Precipitation mm"),
+            ("present_weather_ww", "Present weather ww (WMO 4677)"), ("iRixhVV", "iRixhVV"),
+        ]
+        rows = [{"Field": label, "Value": _cell(decoded.get(key))} for key, label in keys]
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+        if decoded.get("section1_extra"):
+            st.caption("Additional section-1 groups (not fully decoded): " + ", ".join(decoded["section1_extra"]))
+        if decoded.get("sections"):
+            with st.expander("Additional sections (raw, not fully decoded)"):
+                st.json(decoded["sections"])
+    else:
+        keys = [
+            ("type", "Type"), ("station", "Station"), ("observation_time_utc", "Observed UTC"),
+            ("automatic", "AUTO"), ("corrected", "COR"), ("wind_direction_deg", "Wind dir ° (FROM)"),
+            ("wind_direction_cardinal", "Wind cardinal"), ("wind_variable", "Wind variable"),
+            ("wind_speed_kt", "Wind knots"), ("wind_speed_ms", "Wind m/s"), ("wind_speed_kmh", "Wind km/h"),
+            ("wind_gust_kt", "Gust knots"), ("wind_variability", "Wind variability"),
+            ("visibility_m", "Visibility m"), ("visibility_sm", "Visibility SM"), ("cavok", "CAVOK"),
+            ("temperature_c", "Temperature °C"), ("dew_point_c", "Dew point °C"),
+            ("relative_humidity_pct", "RH recomputed %"), ("precise_temperature_c", "Precise T °C"),
+            ("precise_dew_point_c", "Precise Td °C"), ("altimeter_inhg", "Altimeter inHg"),
+            ("altimeter_hpa", "Altimeter hPa"), ("qnh_hpa", "QNH hPa"),
+            ("sea_level_pressure_hpa", "SLP hPa (RMK)"), ("sky_clear", "Sky clear"),
+            ("vertical_visibility_ft", "Vertical visibility ft"),
+        ]
+        rows = [{"Field": label, "Value": _cell(decoded.get(key))} for key, label in keys]
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+
+        if decoded.get("weather"):
+            st.markdown("**Weather phenomena**")
+            st.dataframe(pd.DataFrame(decoded["weather"]), width="stretch", hide_index=True)
+        if decoded.get("clouds"):
+            st.markdown("**Clouds**")
+            st.dataframe(pd.DataFrame(decoded["clouds"]), width="stretch", hide_index=True)
+        if decoded.get("remarks_raw"):
+            with st.expander("Remarks (RMK, raw)"):
+                st.text(decoded["remarks_raw"])
+
+    st.caption(decoded.get("notes", "Partial decode for study; not full WMO validation."))
+
+
+def _render_generate_for_location(weather: dict, current: dict) -> None:
+    """Generate a METAR + SYNOP for THIS location; ask if no real station."""
+    st.markdown("#### Generate METAR & SYNOP for **this location**")
+    st.caption(
+        "Real station observation when a real station is available; otherwise a "
+        "**clearly-labelled synthetic draft** from model data; **if there's no real "
+        "station and no data, it asks you** for what's missing. Never presents "
+        "model data as an official observation."
+    )
+    latitude = weather.get("latitude")
+    longitude = weather.get("longitude")
+    st.caption(f"Location: {latitude}, {longitude}")
+
+    c1, c2 = st.columns(2)
+    with c1:
+        icao = st.text_input("ICAO station (real, 4 letters) — blank if none", key="gen_icao", max_chars=4)
+    with c2:
+        wmo = st.text_input("WMO station id (real, 5 digits) — blank if none", key="gen_wmo", max_chars=5)
+
+    allow_draft = st.checkbox("Also show a synthetic draft from model data (not official)", value=True, key="gen_draft")
+
+    g1, g2 = st.columns(2)
+    with g1:
+        gen_metar = st.button("Generate METAR for this location", key="gen_metar_btn", width="stretch")
+    with g2:
+        gen_synop = st.button("Generate SYNOP for this location", key="gen_synop_btn", width="stretch")
+
+    if gen_metar:
+        result = generate_metar_for_location(
+            latitude, longitude, station=icao or None,
+            model_current=current if allow_draft else None,
+        )
+        _show_generated(result)
+
+    if gen_synop:
+        result = generate_synop_for_location(
+            latitude, longitude, wmo_station_id=wmo or None,
+            model_current=current if allow_draft else None,
+        )
+        _show_generated(result)
+
+
+def _show_generated(result: dict) -> None:
+    fmt = result.get("format", "")
+    mode = result.get("mode")
+    if mode == "needs_input":
+        st.warning("❓ **Needs input — not at a real station.** " + (result.get("ask") or ""))
+        missing = result.get("missing") or []
+        if missing:
+            st.markdown("**Please provide:**")
+            for item in missing:
+                st.write(f"- {item}")
+        st.caption(result.get("honesty", ""))
+        return
+
+    if not result.get("code"):
+        st.error("Could not generate code. " + (result.get("notes") or ""))
+        return
+
+    badge = {
+        "real_station": ("✅ real station observation", "station_observation"),
+        "encoded_real_obs": ("✅ encoded real observations", "station_observation"),
+        "synthetic_draft": ("⚠️ synthetic draft (NOT official)", "model_estimate"),
+    }.get(mode, (mode, result.get("data_type")))
+    st.success(f"{fmt} generated — {badge[0]}")
+    st.code(result["code"], language="text")
+    st.caption(f"source: {result.get('source')} · data_type: {result.get('data_type')} · real_data: {result.get('real_data')}")
+    if result.get("notes"):
+        st.info(result["notes"])
+    st.caption(result.get("honesty", ""))
+    if result.get("decoded"):
+        with st.expander("Decoded check (round-trip)"):
+            st.json(result["decoded"])
+
+
+def _render_provenance(weather: dict, current: dict) -> None:
+    st.subheader("Data provenance")
+    requested_lat = weather.get("requested_latitude")
+    requested_lon = weather.get("requested_longitude")
+    grid_lat = weather.get("latitude")
+    grid_lon = weather.get("longitude")
+    provenance = {
+        "Provider": weather.get("source", PROVIDER_NAME),
+        "Data classification": weather.get("data_type", "model_estimate"),
+        "Location (requested)": f"{requested_lat}, {requested_lon}",
+        "Location (provider model grid)": f"{grid_lat}, {grid_lon}",
+        "Elevation (m)": weather.get("elevation_m"),
+        "Timezone": weather.get("timezone"),
+        "Timezone abbreviation": weather.get("timezone_abbreviation"),
+        "UTC offset (seconds)": weather.get("utc_offset_seconds"),
+        "Retrieved at (UTC)": weather.get("retrieved_at"),
+        "Current data timestamp": current.get("time"),
+        "Provider generation time (ms)": weather.get("generationtime_ms"),
+    }
+    st.dataframe(pd.DataFrame([{"Field": k, "Value": _cell(v)} for k, v in provenance.items()]),
+                 width="stretch", hide_index=True)
+
+    cols = st.columns(3)
+    with cols[0]:
+        with st.expander("Units (current)"):
+            st.json(weather.get("current_units", {}))
+    with cols[1]:
+        with st.expander("Units (hourly)"):
+            st.json(weather.get("hourly_units", {}))
+    with cols[2]:
+        with st.expander("Units (daily)"):
+            st.json(weather.get("daily_units", {}))
+
+    st.info(
+        "For operational meteorology, distinguish station observations, model analysis, "
+        "satellite estimates and numerical weather forecasts."
+    )
+
+
+def _render_trust_panel() -> None:
+    """Why this app is trustworthy — honesty, accuracy, provenance, privacy."""
+    with st.expander("🛡️ Trust & honesty — why you can rely on this app", expanded=False):
+        st.markdown(
+            f"""
+- **Nothing is fabricated.** On provider failure it shows an error and stops — no invented weather.
+- **Model vs observation.** Open-Meteo = **model estimate**; **NASA POWER** = satellite/reanalysis;
+  **real station obs** only via **OGIMET (WMO SYNOP)** / **NWS (METAR)**. Apparent ≠ measured;
+  modelled soil moisture ≠ sensor; atmospheric RH ≠ soil moisture.
+- **Provenance shown:** source, classification, model-grid vs requested point, elevation, timezone +
+  UTC offset, units, timestamps, retrieval time, **app v{APP_VERSION}**.
+- **Accuracy honest:** no guarantee; **cross-check** sources; **transparent thresholds**; advisories
+  are **general, not crop-specific**; derived values computed locally, **not** independent obs.
+- **Codes honest:** SYNOP/METAR **partial, not full WMO validation**; **synthetic drafts not official**;
+  model data never encoded as a real observation; **asks** if no real station.
+- **Privacy:** location only to fetch weather, **not stored**, **clearable**; no keys required.
+- **Full details:** `docs/TRUST.md`. Verify critical decisions with authoritative local meteorology.
+"""
+        )
+
+
+def render_reference_tab() -> None:
+    st.header("Meteorology Reference")
+    st.write("A compact reference for students. Definitions follow WMO conventions; verify against your course materials.")
+
+    _render_trust_panel()
+
+    st.subheader("WMO weather codes (WW)")
+    st.caption("Open-Meteo `weather_code`. Groups below are convenience groupings, not extra codes.")
+    codes_df = pd.DataFrame(
+        [{"Code": code, "Meaning": meaning} for code, meaning in sorted(WEATHER_CODES.items())]
+    )
+    st.dataframe(codes_df, width="stretch", hide_index=True)
+    with st.expander("Code groups"):
+        st.json(WEATHER_CODE_GROUPS)
+
+    st.subheader("Units & conversions")
+    st.markdown(
+        """
+| Quantity | SI / WMO unit | Conversions |
+|---|---|---|
+| Temperature | °C (SI: K) | K = °C + 273.15; Δ1 °C = Δ1 K |
+| Pressure | hPa (= mb) | 1 hPa = 100 Pa = 0.1 kPa; surface vs mean sea level (MSL) |
+| Wind speed | m/s (SI); km/h; knots | 1 m/s = 3.6 km/h; 1 knot = 1.852 km/h = 0.5144 m/s |
+| Wind direction | degrees clockwise FROM north | meteorological convention; 360°=N, dd in SYNOP tens of degrees, 36=360° |
+| Precipitation | mm (= kg m⁻²) | 1 mm over 1 m² = 1 L = 1 kg water |
+| Relative humidity | % | 100·e_a/e_s(T); not a water-content measure by itself |
+| Soil moisture | m³ m⁻³ (volumetric) | 0 = dry; ~0.5 saturated; not equal to atmospheric RH |
+| Cloud amount | oktas (0–8) | eighths of sky; 0 clear, 8 overcast, 9 obscured |
+"""
+    )
+
+    st.subheader("Key concepts")
+    st.markdown(
+        """
+- **Model estimate vs observation.** Open-Meteo returns numerical-weather-prediction/reanalysis output,
+  not automatic weather-station observations. This app never relabels it as measured data and never invents values.
+- **Grid cell vs point.** The provider snaps your requested coordinates to its model grid; returned
+  latitude/longitude/elevation may differ slightly from your input.
+- **Relative humidity** depends on temperature; **dew point** is conserved in unsaturated adiabatic change.
+  **Dew-point deficit** T − T_d → 0 at saturation. **Vapour pressure deficit** VPD = e_s − e_a drives evapotranspiration.
+- **Apparent temperature** adjusts air temperature for wind/humidity (feels-like); it is not the measured temperature.
+- **Surface pressure** is at station elevation; **mean sea-level pressure (MSL)** is reduced to sea level for synoptic mapping.
+- **Beaufort scale** (WMO) maps wind speed to sea/ground effects; thresholds are in m/s.
+- **SYNOP (FM-12)** land surface synoptic code; this app emits a *partial* core sequence, not an operational report.
+- **Synoptic hours** are typically 00/06/12/18 UTC; all times here are shown in the location's local timezone
+  unless marked UTC.
+- **Rainfall rate** classes (hourly mm): Light < 2.5, Moderate 2.5–7.5, Heavy 7.5–50, Violent ≥ 50.
+- **A 'rain hour'** here is an hourly timestep with accumulation ≥ your threshold (not measured wet hours on the ground).
+"""
+    )
+
+    st.subheader("Suggested student exercises")
+    st.markdown(
+        """
+1. Compare **T − T_d** and provider RH; recompute RH from T & T_d and check consistency.
+2. Track **VPD** and **virtual temperature** through a diurnal cycle; explain the physics.
+3. Verify **surface pressure** vs **MSL pressure** against the station elevation shown in provenance.
+4. Read the **Beaufort** level from wind speed and relate it to the description.
+5. Generate a **partial SYNOP**, decode each group, then list which mandatory groups are missing.
+6. Compare a **model forecast** here with an official **station observation**; discuss grid vs point.
+"""
+    )
+
+    st.info(MODEL_ESTIMATE_NOTE)
+
+
+def _kelvin(temp_c: Any) -> float | None:
+    value = safe_float(temp_c)
+    return None if value is None else round(value + 273.15, 2)
+
+
+# ====================================================================
+# App assembly
+# ====================================================================
+def _clock(value: Any) -> str | None:
+    if not value:
+        return None
+    s = str(value)
+    if "T" in s:
+        return s.split("T")[-1][:5]
+    if " " in s:
+        return s.split(" ")[-1][:5]
+    return s
+
+
+def render_app() -> None:
+    st.set_page_config(page_title=APP_NAME, page_icon="🌦️", layout="wide", initial_sidebar_state="expanded")
+
+    # Progressive Web App: manifest + icons + service worker.
+    inject_pwa()
+
+    # Friendly, lovable touch (once per session).
+    if "welcomed" not in st.session_state:
+        st.toast(f"Welcome to {APP_NAME} 🌤️ — honest, model-estimate weather.", icon="🌦️")
+        st.session_state["welcomed"] = True
+
+    sidebar = render_sidebar()
+    render_header(sidebar["selected_location"], sidebar["latitude"], sidebar["longitude"])
+
+    with st.spinner("Retrieving meteorological data..."):
+        weather = cached_weather(sidebar["latitude"], sidebar["longitude"], sidebar["forecast_days"])
+
+    if weather["status"] != "success":
+        inject_css(scene=SCENE_UNKNOWN)
+        st.error("Weather data is currently unavailable.")
+        st.warning(weather.get("reason", "Unknown error"))
+        st.info("Check your internet connection and refresh the application. No substitute weather values have been generated.")
+        st.stop()
+
+    current = weather["current"]
+    hourly = weather["hourly"]
+    daily_frame = weather.get("daily_frame", pd.DataFrame())
+
+    rain_analysis = analyze_rainfall(hourly, sidebar["rain_threshold"])
+
+    # Weather-conditional background: clear / cloudy / rain / storm / snow / fog.
+    scene = scene_for_weather(current, rain_analysis, hourly)
+    inject_css(scene=scene)
+    st.caption(f"🎬 Background scene: **{scene_label(scene)}** (matches current + forecast conditions).")
+
+    # Data status
+    cols = st.columns(3)
+    with cols[0]:
+        st.success("Weather provider connected")
+    with cols[1]:
+        st.info(f"Source: {weather.get('source', PROVIDER_NAME)}")
+    with cols[2]:
+        st.warning("Current conditions are model estimates")
+    st.caption(
+        f"Provider timestamp: {current.get('time', 'Unavailable')} | "
+        f"Timezone: {weather.get('timezone', 'Unknown')} | "
+        f"Retrieved: {weather.get('retrieved_at')}"
+    )
+
+    # Real-weather-app: current hero + hourly strip + daily forecast.
+    hilo = None
+    sunrise = sunset = None
+    if not daily_frame.empty:
+        first = daily_frame.iloc[0]
+        hilo = (safe_float(first.get("temperature_2m_max")), safe_float(first.get("temperature_2m_min")))
+        sunrise = _clock(first.get("sunrise"))
+        sunset = _clock(first.get("sunset"))
+
+    display_current_weather(
+        current,
+        location_name=sidebar["selected_location"],
+        hilo=hilo,
+        sunrise=sunrise,
+        sunset=sunset,
+        provider_tz=weather.get("timezone"),
+        current_time=current.get("time"),
+    )
+    render_hourly_strip(hourly, hours=24)
+    render_daily_forecast(daily_frame)
+    st.divider()
+
+    daily_rain = create_daily_rainfall(hourly)
+
+    farmer_tab, public_tab, forecast_tab, meteorologist_tab, reference_tab = st.tabs([
+        "🌱 Farmer Workspace",
+        "🌤️ Everyday Weather",
+        "🌧️ Forecast Intelligence",
+        "🔬 Meteorologist Workspace",
+        "📚 Meteorology Reference",
+    ])
+
+    with farmer_tab:
+        render_farmer_tab(current, hourly, rain_analysis, daily_rain)
+    with public_tab:
+        render_everyday_tab(current, daily_frame, sidebar["selected_location"])
+    with forecast_tab:
+        render_forecast_tab(hourly, rain_analysis, sidebar["rain_threshold"], daily_rain)
+    with meteorologist_tab:
+        render_meteorologist_tab(current, hourly, weather)
+    with reference_tab:
+        render_reference_tab()
+
+    st.divider()
+    st.markdown(
+        f"""
+        <div style="text-align:center; padding:15px;">
+            <h4>{APP_NAME}</h4>
+            <p class="muted">{APP_FOOTER}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
