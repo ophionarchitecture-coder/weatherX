@@ -10,7 +10,7 @@ This project currently **wires in** (no API keys, verified working here):
 
 | Source | What | Key? | Kind | In app |
 |---|---|---|---|---|
-| **Open-Meteo** | current + hourly + daily forecast; soil moisture/temp; `pressure_msl`; also archive | no | model estimate | ✅ core (`weatherx.provider`) |
+| **Open-Meteo** | current + hourly + daily forecast; soil moisture/temp; **FAO-56 ET₀**; **shortwave radiation**; **VPD**; deeper soil layers; `pressure_msl`; also archive | no | model estimate | ✅ core (`weatherx.provider`) |
 | **NASA POWER** | agroclimatology (`community=AG`): temp, precip, RH, wind, solar, dew, soil wetness; daily | no | satellite/reanalysis estimate | ✅ cross-check (`weatherx.nasa_power`) |
 | **OGIMET** | real **SYNOP** from global WMO stations | no | **station observation** | ✅ real SYNOP (`weatherx.ogimet`) + decode |
 | **U.S. NWS** (`tgftp`) | real **METAR** | no | **station observation** | ✅ real METAR (`weatherx.metar`) + re-encode |
@@ -19,6 +19,29 @@ This project currently **wires in** (no API keys, verified working here):
 `weatherx.generate` builds **METAR + SYNOP for any location**, preferring
 **real station data**, then encoded **real obs**, then a **clearly-labelled
 synthetic draft**, and **asks** for missing inputs if no real station. See app.
+
+## 3D map tiles (public, keyless)
+`weatherx.maps3d` renders **MapLibre GL JS** in a Streamlit iframe:
+
+| Layer | Public source | Key? | Kind |
+|---|---|---|---|
+| Vector style | **OpenFreeMap** *Liberty* (OpenStreetMap data) | no | map tiles |
+| 3D terrain | **AWS Terrarium** elevation tiles (`raster-dem`) | no | DEM |
+| 3D buildings | OSM `building` layer from the vector style | no | map data |
+
+The map shows **terrain + the selected location**, not measured weather. It
+needs **internet + WebGL**; public tile services can change or rate-limit.
+
+## Agrometeorology in the app
+`weatherx.agro` is **rule-based and transparent**:
+
+- crop database + indicative planting windows by broad climate zone;
+- crop score = planting window (35) + temperature (30) + soil water/rain (20) + pH (15);
+- **soil test mode** uses farmer-supplied pH/N/P/K/organic matter/texture;
+- **automatic mode** uses only modelled soil moisture/temperature, forecast rain and
+  NASA POWER wetness — **never invents soil chemistry**;
+- ET₀/water balance, GDD, leaf-wetness proxy, heat-stress hours, dry spells, crop
+  calendar and 14-day field timeline.
 
 ## Other APIs you can connect (not wired; key or network required)
 

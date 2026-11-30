@@ -237,3 +237,40 @@ code { color: var(--accent); }
 @keyframes appFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .stApp { animation: appFade .5s ease; }
+
+/* ---------------- farmer workspace: crop-stage timeline ---------------- */
+.agro-gantt {
+  display: flex; flex-direction: column; gap: 9px;
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 16px 18px; margin: 6px 0 12px 0;
+  box-shadow: 0 4px 14px rgba(15,45,80,.06);
+}
+.agro-stage {
+  display: grid; grid-template-columns: 180px 1fr 140px;
+  align-items: center; gap: 14px;
+}
+.agro-stage-name { font-weight: 600; color: var(--text-1); font-size: .9rem; }
+.agro-track {
+  position: relative; height: 14px; border-radius: 999px;
+  background: var(--card-2); border: 1px solid var(--card-border); overflow: hidden;
+}
+.agro-bar {
+  position: absolute; top: 0; bottom: 0; border-radius: 999px;
+  background: linear-gradient(90deg, #14a3d6, #0e7fc4);
+  box-shadow: 0 1px 6px rgba(14,127,196,.25);
+}
+.agro-stage:nth-child(2n) .agro-bar { background: linear-gradient(90deg, #34b981, #0f9d6c); }
+.agro-stage:nth-child(3n) .agro-bar { background: linear-gradient(90deg, #f4b740, #d97706); }
+.agro-stage-date { color: var(--text-2); font-size: .8rem; text-align: right; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .agro-stage { grid-template-columns: 1fr; gap: 5px; }
+  .agro-stage-date { text-align: left; }
+}
+
+/* 3D map component iframe: keep it inside the light card language */
+[data-testid="stIFrame"] {
+  border-radius: var(--radius) !important; overflow: hidden;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: 0 6px 18px rgba(15,45,80,.08);
+}

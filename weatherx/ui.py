@@ -8,7 +8,8 @@ and never presented as station observations.
 from __future__ import annotations
 
 import base64
-from datetime import datetime, timedelta, timezone
+import html
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,20 @@ import pandas as pd
 import streamlit as st
 
 from .advisory import generate_farmer_advisory
+from .agro import (
+    MONTH_NAMES,
+    TEXTURES,
+    ZONE_LABELS,
+    agro_indicators,
+    climate_zone,
+    crop_timeline,
+    field_timeline,
+    gdd_summary,
+    irrigation_advice,
+    normalise_soil_test,
+    rank_crops,
+    soil_auto_profile,
+)
 from .config import (
     APP_NAME,
     APP_TAGLINE,
@@ -47,6 +62,7 @@ from .geo import geolocate, ip_based_location
 from .provider import fetch_weather
 from .rainfall import analyze_rainfall, create_daily_rainfall, period_summary
 from .metar import decode_metar, encode_metar, fetch_live_metar
+from .maps3d import render_3d_map
 from .nasa_power import fetch_nasa_power, nasa_power_daily_frame
 from .pwa import inject_pwa
 from .scene import SCENE_UNKNOWN, scene_for_weather, scene_label
@@ -183,6 +199,13 @@ def _cell(value: Any) -> str:
 @st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
 def cached_weather(lat: float, lon: float, days: int) -> dict:
     return fetch_weather(lat, lon, days)
+
+
+@st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
+def cached_nasa_power(lat: float, lon: float, days_back: int = 10) -> dict:
+    """Recent NASA POWER agroclimatology (satellite/reanalysis, not a station)."""
+    end = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y%m%d")
+    return fetch_nasa_power(lat, lon, days_back=days_back, end=end)
 
 
 # ====================================================================
@@ -612,67 +635,447 @@ def _render_vibes(scene: str, current: dict, rain_analysis: dict, hourly: pd.Dat
     )
 
 
-def render_farmer_tab(current: dict, hourly: pd.DataFrame, rain_analysis: dict, daily_rain: pd.DataFrame) -> None:
-    st.header("Agricultural Weather Intelligence")
+def _render_crop_gantt(stages: list[dict], total_days: int) -> None:
+    """Render a light, readable crop-stage timeline."""
+    total = max(1, int(total_days))
+    rows = []
+    for stage in stages:
+        left = 100.0 * stage["start_day"] / total
+        width = max(1.5, 100.0 * (stage["end_day"] - stage["start_day"]) / total)
+        rows.append(
+            '<div class="agro-stage">'
+            f'<div class="agro-stage-name">{html.escape(str(stage["stage"]))}</div>'
+            '<div class="agro-track">'
+            f'<div class="agro-bar" style="left:{left:.2f}%;width:{width:.2f}%"></div>'
+            '</div>'
+            f'<div class="agro-stage-date">{stage["start"]:%d %b} – {stage["end"]:%d %b}</div>'
+            '</div>'
+        )
+    st.markdown('<div class="agro-gantt">' + "".join(rows) + "</div>", unsafe_allow_html=True)
+
+
+def render_farmer_tab(
+    weather: dict,
+    current: dict,
+    hourly: pd.DataFrame,
+    daily_frame: pd.DataFrame,
+    rain_analysis: dict,
+    daily_rain: pd.DataFrame,
+    selected_location: str,
+    latitude: float,
+    longitude: float,
+) -> None:
+    st.header("🌱 Farmer Workspace — field-level agrometeorology")
     st.write(
-        "Weather-based information to support agricultural planning. "
-        "These are general indicators, not crop-specific prescriptions."
+        "Precise-location agrometeorology: what can be planted now, an indicative "
+        "crop calendar, field water balance, soil-test handling and a 14-day field timeline."
+    )
+    st.caption(
+        "Indicative agronomic guidance from **model data**, not a field prescription. "
+        "Planting windows and crop thresholds are generic — confirm with your local extension service."
     )
 
-    total_mm = rain_analysis["total_mm"]
-    cols = st.columns(4)
-    with cols[0]:
-        display_metric("Forecast rainfall", None if total_mm is None else round(total_mm, 2), " mm")
-    with cols[1]:
-        display_metric("Rain hours", rain_analysis["rain_hours"], " hours")
-    with cols[2]:
+    # ------------------------------------------------------------------
+    # 1. Precise field location
+    # ------------------------------------------------------------------
+    with st.expander("📍 Field & precise location", expanded=True):
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            st.metric("Latitude", f"{latitude:.5f}°")
+        with c2:
+            st.metric("Longitude", f"{longitude:.5f}°")
+        with c3:
+            elevation = safe_float(weather.get("elevation_m"))
+            st.metric("Model elevation", "Unavailable" if elevation is None else f"{elevation:.0f} m")
+        with c4:
+            accuracy = st.session_state.get("rt_accuracy")
+            st.metric("GPS accuracy", "—" if not isinstance(accuracy, (int, float)) else f"±{accuracy:.0f} m")
+
+        source = st.session_state.get("rt_source")
+        st.caption(
+            f"Location source: **{source or 'manual / preset'}** · selected: {selected_location}"
+        )
+        grid_lat = weather.get("latitude")
+        grid_lon = weather.get("longitude")
+        if grid_lat is not None and grid_lon is not None:
+            st.caption(
+                f"Provider model grid point: {float(grid_lat):.4f}, {float(grid_lon):.4f}. "
+                "A field can be wetter, drier, warmer or cooler than the grid average."
+            )
+        st.info(
+            "For **field precision**, use **📍 Real-time location** in the sidebar (browser GPS), "
+            "or enter the field coordinates under *custom coordinates*. The accuracy above is the "
+            "browser's estimate; the weather model grid is far coarser than a field."
+        )
+        if st.button("📍 Use my precise GPS for this field", key="farmer_gps_btn"):
+            st.session_state["farmer_gps"] = True
+        if st.session_state.get("farmer_gps"):
+            farmer_geo = geolocate(key="farmer_geolocate")
+            if isinstance(farmer_geo, dict):
+                if farmer_geo.get("error"):
+                    st.warning(f"GPS unavailable: {farmer_geo['error']}")
+                    st.session_state["farmer_gps"] = False
+                elif farmer_geo.get("latitude") is not None:
+                    st.session_state["rt_location"] = (
+                        float(farmer_geo["latitude"]), float(farmer_geo["longitude"])
+                    )
+                    st.session_state["rt_accuracy"] = farmer_geo.get("accuracy")
+                    st.session_state["rt_source"] = farmer_geo.get("source", "browser_geolocation")
+                    st.session_state["farmer_gps"] = False
+                    st.rerun()
+        st.session_state.setdefault("field_name", "My field")
+        st.session_state.setdefault("field_area_ha", 1.0)
+        fc1, fc2 = st.columns(2)
+        with fc1:
+            field_name = st.text_input("Field / plot name", key="field_name")
+        with fc2:
+            area_ha = st.number_input(
+                "Field area (ha)", min_value=0.01, max_value=100000.0,
+                step=0.1, key="field_area_ha",
+            )
+        st.caption(f"Working on **{field_name}** · {area_ha:.2f} ha.")
+
+    zone = climate_zone(latitude)
+    st.caption(
+        f"Climate zone used for planting windows: **{ZONE_LABELS[zone]}**. "
+        "This is a broad latitude band; elevation and local microclimate are not fully captured."
+    )
+
+    # Recent NASA POWER context (cached; satellite/reanalysis, not a station).
+    nasa_result = cached_nasa_power(latitude, longitude, 10)
+    nasa_frame = (
+        nasa_power_daily_frame(nasa_result)
+        if nasa_result.get("status") == "success"
+        else pd.DataFrame()
+    )
+
+    # ------------------------------------------------------------------
+    # 2. Soil profile: farmer's lab test or available model data
+    # ------------------------------------------------------------------
+    st.subheader("🧪 Soil profile")
+    soil_mode = st.radio(
+        "How should we assess the soil?",
+        ["Use available data (no lab test)", "I have a soil test"],
+        horizontal=True, key="soil_mode",
+    )
+    if soil_mode == "I have a soil test":
+        st.caption(
+            "The values below start as placeholders — replace each one with your lab report. "
+            "The app uses exactly what is shown; modelled soil moisture/temperature are kept alongside."
+        )
+        c1, c2, c3 = st.columns(3)
+        ph = c1.number_input("pH (water)", 0.0, 14.0, 6.5, 0.1, key="soil_ph")
+        organic = c2.number_input("Organic matter (%)", 0.0, 30.0, 1.5, 0.1, key="soil_om")
+        depth = c3.number_input("Sample depth (cm)", 0.0, 120.0, 20.0, 5.0, key="soil_depth")
+        c4, c5, c6 = st.columns(3)
+        nitrogen = c4.number_input("Nitrogen N (mg/kg)", 0.0, 1000.0, 10.0, 1.0, key="soil_n")
+        phosphorus = c5.number_input("Phosphorus P (mg/kg)", 0.0, 1000.0, 8.0, 1.0, key="soil_p")
+        potassium = c6.number_input("Potassium K (mg/kg)", 0.0, 2000.0, 80.0, 1.0, key="soil_k")
+        texture = st.selectbox("Texture class", TEXTURES, index=TEXTURES.index("Unknown"), key="soil_texture")
+        measured = normalise_soil_test(
+            ph=ph, organic_matter_pct=organic, nitrogen_mg_kg=nitrogen,
+            phosphorus_mg_kg=phosphorus, potassium_mg_kg=potassium,
+            texture=texture, depth_cm=depth,
+        )
+        # Keep the modelled soil-water context, but let the lab test override chemistry.
+        soil = {**soil_auto_profile(current, hourly, nasa_frame), **measured}
+        soil["measured"] = True
+        soil["source"] = "farmer_soil_test_plus_model_water"
+        soil["missing"] = []
+        for warning in measured["warnings"]:
+            st.warning(warning)
+        st.success("Using your soil test to refine crop suitability.")
+    else:
+        soil = soil_auto_profile(current, hourly, nasa_frame)
+        st.info(
+            "No lab test entered. This assessment uses **modelled soil moisture/temperature**, "
+            "**forecast rainfall** and **NASA POWER wetness**. pH, N, P, K, organic matter and "
+            "texture are **not measured by weather models**, so they stay blank — they are not invented."
+        )
+
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        display_metric("Soil pH", None if soil.get("ph") is None else f"{soil['ph']:.1f}")
+    with c2:
         display_metric(
-            "Maximum rain probability",
-            None if rain_analysis["maximum_probability"] is None else round(rain_analysis["maximum_probability"], 1),
+            "Organic matter",
+            None if soil.get("organic_matter_pct") is None else f"{soil['organic_matter_pct']:.1f}",
             " %",
         )
-    # Vapour pressure deficit — key driver of evapotranspiration.
-    temp = safe_float(current.get("temperature_2m"))
-    rh = safe_float(current.get("relative_humidity_2m"))
-    pressure = safe_float(current.get("surface_pressure"))
-    dew = safe_float(current.get("dew_point_2m"))
-    thermo = derived_thermodynamics(temp, dew, rh, pressure)
-    with cols[3]:
-        display_metric(
-            "Vapour pressure deficit", _fmt(thermo["vapor_pressure_deficit_hpa"]), " hPa",
-            help="VPD = e_s − e_a; higher VPD → greater atmospheric drying demand.",
+    with c3:
+        value = soil.get("nitrogen_mg_kg")
+        display_metric("Nitrogen (N)", None if value is None else f"{value:.0f}", " mg/kg")
+    with c4:
+        value = soil.get("phosphorus_mg_kg")
+        display_metric("Phosphorus (P)", None if value is None else f"{value:.0f}", " mg/kg")
+
+    c5, c6, c7, c8 = st.columns(4)
+    with c5:
+        value = soil.get("potassium_mg_kg")
+        display_metric("Potassium (K)", None if value is None else f"{value:.0f}", " mg/kg")
+    with c6:
+        display_metric("Texture", soil.get("texture") or "Not tested")
+    with c7:
+        value = soil.get("soil_moisture_0_7")
+        display_metric("Modelled soil moisture (0–7 cm)", None if value is None else f"{value:.3f}", " m³/m³")
+    with c8:
+        value = soil.get("soil_temperature_0cm")
+        display_metric("Modelled soil temperature", None if value is None else f"{value:.1f}", " °C")
+
+    if not soil.get("measured") and soil.get("root_zone_wetness") is not None:
+        st.caption(
+            f"NASA POWER root-zone wetness (recent mean): {soil['root_zone_wetness']:.3f} "
+            "(fraction, not a volumetric sensor reading)."
         )
 
-    st.subheader("Agricultural advisories")
-    for advisory in generate_farmer_advisory(current, rain_analysis):
-        st.info(advisory)
+    # ------------------------------------------------------------------
+    # 3. What can be planted now?
+    # ------------------------------------------------------------------
+    st.subheader("🌱 What can you plant now?")
+    month = datetime.now().month
+    if current.get("time"):
+        try:
+            month = datetime.fromisoformat(str(current.get("time"))).month
+        except ValueError:
+            pass
+    temperature = safe_float(current.get("temperature_2m"))
+    soil_moisture = soil.get("soil_moisture_0_7")
+    if soil_moisture is None:
+        soil_moisture = safe_float(current.get("soil_moisture_0_to_7cm"))
+    rain_7 = None
+    if daily_frame is not None and not daily_frame.empty and "precipitation_sum" in daily_frame.columns:
+        rain_7 = float(pd.to_numeric(daily_frame["precipitation_sum"].head(7), errors="coerce").sum())
 
-    st.subheader("Soil-related model information")
-    soil_moisture = numeric_series(hourly, "soil_moisture_0_to_7cm")
-    soil_temperature = numeric_series(hourly, "soil_temperature_0cm")
-
-    cols = st.columns(2)
-    with cols[0]:
-        if not soil_moisture.empty:
-            st.metric("Modelled soil moisture (0–7 cm)", f"{soil_moisture.iloc[0]:.3f} m³/m³")
-            st.caption("Model estimate, not a physical soil sensor reading.")
-        else:
-            st.metric("Modelled soil moisture", "Unavailable")
-    with cols[1]:
-        if not soil_temperature.empty:
-            st.metric("Modelled soil temperature (surface)", f"{soil_temperature.iloc[0]:.1f} °C")
-        else:
-            st.metric("Modelled soil temperature", "Unavailable")
-
-    st.warning(
-        "Atmospheric relative humidity is not soil moisture. "
-        "Irrigation decisions require actual field conditions, "
-        "crop type, growth stage, soil characteristics and water availability."
+    ranked = rank_crops(
+        latitude=latitude, month=month, temperature_c=temperature,
+        soil_moisture=soil_moisture, rain_next_7_mm=rain_7, ph=soil.get("ph"),
+    )
+    st.caption(
+        f"Scored for **{MONTH_NAMES[month - 1]}**, **{ZONE_LABELS[zone]}**, "
+        f"air temperature {'—' if temperature is None else f'{temperature:.1f} °C'}, "
+        f"modelled soil moisture {'—' if soil_moisture is None else f'{soil_moisture:.3f} m³/m³'}, "
+        f"7-day rain {'—' if rain_7 is None else f'{rain_7:.0f} mm'}."
+    )
+    crop_rows = [
+        {
+            "Crop": f"{item['emoji']} {item['name']}",
+            "Match (0–100)": item["score"],
+            "Verdict": item["label"],
+            "Cycle": "Perennial" if item["perennial"] else "Annual",
+            "Indicative planting window": item["planting_window"],
+            "Days to maturity": item["days_to_maturity"],
+            "Season water (mm)": int(round(item["water_need_mm"])),
+            "Drought tolerance": item["drought"],
+        }
+        for item in ranked[:12]
+    ]
+    st.dataframe(pd.DataFrame(crop_rows), width="stretch", hide_index=True)
+    st.bar_chart(
+        pd.DataFrame(
+            [{"Crop": item["name"], "Match score": item["score"]} for item in ranked[:12]]
+        ).set_index("Crop"),
+        y_label="Match score (0–100)",
+    )
+    st.caption(
+        "Score components: 35 planting window · 30 temperature · 20 soil water/rain · "
+        "15 pH (a neutral 7.5 credit is used when pH is untested). "
+        "Perennials are long-cycle; their 'planting window' is indicative only."
     )
 
-    st.subheader("Rainfall outlook")
+    # ------------------------------------------------------------------
+    # 4. Crop calendar for the chosen crop
+    # ------------------------------------------------------------------
+    st.subheader("🌾 Crop calendar & planting decision")
+    labels = [f"{item['emoji']} {item['name']}" for item in ranked]
+    if st.session_state.get("crop_choice") not in labels:
+        st.session_state["crop_choice"] = labels[0]
+    choice = st.selectbox("Choose a crop to inspect", labels, key="crop_choice")
+    result = ranked[labels.index(choice)]
+    crop = result["crop"]
+
+    d1, d2, d3, d4 = st.columns(4)
+    with d1:
+        st.metric("Match score", f"{result['score']:.0f}/100", result["label"])
+    with d2:
+        st.metric("Days to maturity", f"{result['days_to_maturity']} days")
+    with d3:
+        st.metric("Season water need", f"{result['water_need_mm']:.0f} mm")
+    with d4:
+        st.metric("Ideal pH", result["ph_range"])
+
+    for reason in result["reasons"]:
+        st.success(reason)
+    for warning in result["warnings"]:
+        st.warning(warning)
+    st.caption(
+        f"Indicative planting window: {result['planting_window']} · "
+        f"drought tolerance: {result['drought']} · {result['note']}"
+    )
+
+    pc1, pc2 = st.columns(2)
+    with pc1:
+        planting_date = st.date_input("Planned planting date", value=date.today(), key="planting_date")
+    with pc2:
+        maturity_days = st.number_input(
+            "Days to maturity (adjust for variety)", min_value=30, max_value=600,
+            value=int(result["days_to_maturity"]), step=5, key="maturity_days",
+        )
+    stages = crop_timeline(crop, planting_date, int(maturity_days))
+    _render_crop_gantt(stages, int(maturity_days))
+    st.dataframe(
+        pd.DataFrame([
+            {
+                "Stage": stage["stage"],
+                "Start": stage["start"].strftime("%d %b %Y"),
+                "End": stage["end"].strftime("%d %b %Y"),
+                "Duration (days)": stage["duration_days"],
+            }
+            for stage in stages
+        ]),
+        width="stretch", hide_index=True,
+    )
+
+    gdd = gdd_summary(
+        daily_frame, hourly, base_c=crop.gdd_base_c,
+        maturity_gdd=crop.gdd_maturity,
+    )
+    if gdd["total"] is not None:
+        estimate = gdd.get("estimated_days_to_maturity")
+        st.caption(
+            f"Forecast thermal time: **{gdd['total']:.0f} GDD** (base {crop.gdd_base_c:.0f} °C) "
+            f"over {gdd['days']} days · ≈{gdd['mean_daily']:.1f} GDD/day. "
+            + (f"At this rate, ~{estimate} days to maturity " if estimate else "")
+            + f"(crop reference {crop.gdd_maturity:.0f} GDD). Model estimate, not a field measurement."
+        )
+    if rain_7 is not None and result["water_need_mm"]:
+        st.caption(
+            f"7-day forecast rain is {rain_7:.0f} mm — about "
+            f"{100.0 * rain_7 / result['water_need_mm']:.0f}% of the crop's indicative "
+            f"**seasonal** water need ({result['water_need_mm']:.0f} mm). "
+            "A 7-day total is not a seasonal target."
+        )
+
+    # ------------------------------------------------------------------
+    # 5. Agrometeorological indicators
+    # ------------------------------------------------------------------
+    st.subheader("📊 Agrometeorological indicators")
+    indicators = agro_indicators(current, hourly, daily_frame, daily_rain)
+
+    i1, i2, i3, i4 = st.columns(4)
+    with i1:
+        display_metric("Reference ET₀ today", _fmt(indicators["et0_today_mm"], 2), " mm/day",
+                       help="FAO-56 reference evapotranspiration from the provider (model).")
+    with i2:
+        display_metric("Rain next 7 days", _fmt(indicators["rain_7d_mm"], 1), " mm")
+    with i3:
+        display_metric("Water balance next 7 days", _fmt(indicators["balance_7d_mm"], 1), " mm",
+                       help="Rain − ET₀. A water-balance indicator, not a soil-water measurement.")
+    with i4:
+        aridity = indicators["aridity_index"]
+        display_metric(
+            "Aridity (rain / ET₀)",
+            None if aridity is None else f"{aridity:.2f}",
+            "",
+            help=f"Simple ratio; {indicators['aridity_label']} in this forecast period.",
+        )
+
+    i5, i6, i7, i8 = st.columns(4)
+    with i5:
+        display_metric("Growing degree days (base 10 °C)", _fmt(indicators["gdd_10c_total"], 0), " GDD")
+    with i6:
+        display_metric("Heat-stress hours (≥35 °C)", indicators["heat_stress_hours"], " h")
+    with i7:
+        display_metric("Leaf-wetness proxy", indicators["leaf_wetness_hours"], " h",
+                       help="Hours with RH ≥ 90 % or T−T_d ≤ 1 °C; an approximation, not a leaf sensor.")
+    with i8:
+        display_metric("Longest dry spell", indicators["dry_spell_days"], " days",
+                       help="Consecutive forecast days below 1 mm rainfall.")
+
+    i9, i10, i11, i12 = st.columns(4)
+    with i9:
+        display_metric("Soil moisture (0–7 cm)", _fmt(indicators["soil_moisture"], 3), " m³/m³")
+    with i10:
+        display_metric("Soil temperature", _fmt(indicators["soil_temperature"], 1), " °C")
+    with i11:
+        display_metric("Shortwave radiation", _fmt(indicators["shortwave_radiation"], 0), " W/m²")
+    with i12:
+        display_metric("Vapour pressure deficit", _fmt(indicators["vpd_kpa"], 2), " kPa")
+
+    balance = indicators.get("water_balance")
+    if balance is not None and not balance.empty:
+        chart_columns = [c for c in ("rain_mm", "et0_mm") if c in balance.columns]
+        if chart_columns:
+            st.markdown("**Daily water balance**")
+            st.bar_chart(balance.set_index("date")[chart_columns], y_label="mm/day")
+            st.caption(
+                "Rainfall vs FAO-56 reference ET₀. This is an atmospheric water-balance "
+                "indicator; it is not a measurement of root-zone soil water."
+            )
+    gdd_series = indicators.get("gdd_series")
+    if gdd_series is not None and not gdd_series.empty:
+        st.markdown("**Growing degree days (base 10 °C)**")
+        st.line_chart(gdd_series.set_index("date")["gdd"], y_label="GDD/day")
+
+    # ------------------------------------------------------------------
+    # 6. 14-day field timeline
+    # ------------------------------------------------------------------
+    st.subheader("🗓️ 14-day field timeline")
+    timeline = field_timeline(hourly, daily_frame, days=14)
+    if timeline.empty:
+        st.info("Field timeline unavailable for this forecast.")
+    else:
+        display = timeline.rename(columns={
+            "date": "Date",
+            "rain_mm": "Rain (mm)",
+            "et0_mm": "ET₀ (mm)",
+            "water_balance_mm": "Rain − ET₀ (mm)",
+            "cumulative_balance_mm": "Cumulative balance (mm)",
+            "soil_moisture": "Soil moisture (m³/m³)",
+            "soil_temperature": "Soil temp (°C)",
+            "gdd": "GDD/day",
+            "gdd_cumulative": "GDD cumulative",
+            "temperature_2m_max": "T max (°C)",
+            "temperature_2m_min": "T min (°C)",
+            "precipitation_probability_max": "Rain probability (%)",
+            "wind_speed_10m_max": "Max wind (km/h)",
+            "field_flag": "Field flag",
+        })
+        st.dataframe(display, width="stretch", hide_index=True)
+        st.download_button(
+            "Download 14-day field timeline CSV",
+            data=display.to_csv(index=False).encode("utf-8"),
+            file_name="ophion_meteo_field_timeline.csv",
+            mime="text/csv",
+        )
+
+    # ------------------------------------------------------------------
+    # 7. Advisories
+    # ------------------------------------------------------------------
+    st.subheader("🚜 Field advisories")
+    for advisory in generate_farmer_advisory(current, rain_analysis):
+        st.info(advisory)
+    st.info(irrigation_advice(indicators["balance_7d_mm"], indicators["soil_moisture"]))
+    st.warning(
+        "Atmospheric relative humidity is not soil moisture. Irrigation decisions require actual "
+        "field conditions, crop type, growth stage, soil characteristics and water availability."
+    )
+
+    st.subheader("🌧️ Rainfall outlook")
     if not daily_rain.empty and "rainfall_mm" in daily_rain.columns:
         st.bar_chart(daily_rain.set_index("date")["rainfall_mm"], y_label="Rainfall (mm)")
+
+    with st.expander("🛰️ Recent NASA POWER context (satellite/reanalysis)"):
+        if nasa_frame.empty:
+            st.caption(
+                "NASA POWER is unavailable right now. "
+                + str(nasa_result.get("reason", "No data returned."))
+            )
+        else:
+            st.dataframe(nasa_frame.tail(10), width="stretch", hide_index=True)
+            st.caption(
+                "NASA POWER is satellite/reanalysis, not a station observation. "
+                "GWETROOT/GWETTOP are wetness fractions, not volumetric soil moisture."
+            )
 
 
 def render_everyday_tab(current: dict, daily_frame: pd.DataFrame, selected_location: str) -> None:
@@ -726,7 +1129,6 @@ def render_everyday_tab(current: dict, daily_frame: pd.DataFrame, selected_locat
 
 
 def render_forecast_tab(hourly: pd.DataFrame, rain_analysis: dict, rain_threshold: float, daily_rain: pd.DataFrame) -> None:
-    st.header("Rainfall and Forecast Intelligence")
     st.write("Hourly forecast analysis for rainfall timing, accumulation and precipitation probability.")
     st.caption(
         f"Rain-hour threshold: {rain_threshold:.2f} mm per hour. "
@@ -807,7 +1209,6 @@ def render_forecast_tab(hourly: pd.DataFrame, rain_analysis: dict, rain_threshol
 
 
 def render_meteorologist_tab(current: dict, hourly: pd.DataFrame, weather: dict) -> None:
-    st.header("Meteorologist Workspace")
     st.write(
         "Inspect model-derived atmospheric parameters, study derived thermodynamics "
         "and wind conventions, and prepare a limited SYNOP core sequence from "
@@ -824,7 +1225,7 @@ def render_meteorologist_tab(current: dict, hourly: pd.DataFrame, weather: dict)
 - **SYNOP** output is a **partial FM-12 core sequence**, not an operational report.
 - **Meteorological code lab** can **show**, **encode**, and **decode** SYNOP / METAR / WMO weather codes,
   with **real** data (live METAR; real SYNOP samples; real observed re-encoding); decoding is **partial**.
-- See **📚 Meteorology Reference** for a WMO-code table, unit conversions, and exercises.
+- See **📚 Reference & Exercises** in this workspace for a WMO-code table, unit conversions, and exercises.
 """
         )
 
@@ -1339,8 +1740,73 @@ def _render_trust_panel() -> None:
         )
 
 
+def render_meteorology_workspace(
+    current: dict,
+    hourly: pd.DataFrame,
+    weather: dict,
+    rain_analysis: dict,
+    rain_threshold: float,
+    daily_rain: pd.DataFrame,
+) -> None:
+    """One workspace for forecast intelligence, analysis and reference."""
+    st.header("🔬 Forecast & Meteorology Workspace")
+    st.write(
+        "Everything analytical in one place: rainfall/forecast intelligence, the "
+        "meteorologist's parameter and code tools, and the student reference."
+    )
+    forecast_tab, analysis_tab, reference_tab = st.tabs([
+        "🌧️ Forecast Intelligence",
+        "🔬 Meteorologist Analysis",
+        "📚 Reference & Exercises",
+    ])
+    with forecast_tab:
+        render_forecast_tab(hourly, rain_analysis, rain_threshold, daily_rain)
+    with analysis_tab:
+        render_meteorologist_tab(current, hourly, weather)
+    with reference_tab:
+        render_reference_tab()
+
+
+def render_3d_map_tab(
+    latitude: float,
+    longitude: float,
+    selected_location: str,
+    weather: dict | None = None,
+) -> None:
+    """Real interactive 3D map from public sources (MapLibre + OSM + DEM)."""
+    st.header("🗺️ Real 3D map — public source, no key")
+    st.caption(
+        "Terrain + your location. **Not** measured weather. Sources are public + keyless."
+    )
+    if latitude is None or longitude is None:
+        st.info("No coordinates available.")
+        return
+
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        exaggeration = st.slider("Terrain exaggeration", 0.0, 3.0, 1.4, 0.1, key="map3d_exag")
+    with c2:
+        pitch = st.slider("Tilt (pitch)", 0.0, 80.0, 60.0, 1.0, key="map3d_pitch")
+    with c3:
+        zoom = st.slider("Zoom", 2.0, 18.0, 12.0, 0.5, key="map3d_zoom")
+
+    show_terrain = st.checkbox("3D terrain", value=True, key="map3d_terrain")
+    show_buildings = st.checkbox("3D buildings (OSM)", value=True, key="map3d_buildings")
+
+    if weather:
+        elevation = safe_float(weather.get("elevation_m"))
+        if elevation is not None:
+            st.caption(f"Model elevation at this point: {elevation:.0f} m.")
+
+    render_3d_map(
+        float(latitude), float(longitude),
+        label=selected_location, zoom=zoom, pitch=pitch,
+        terrain_exaggeration=exaggeration,
+        show_terrain=show_terrain, show_3d_buildings=show_buildings,
+    )
+
+
 def render_reference_tab() -> None:
-    st.header("Meteorology Reference")
     st.write("A compact reference for students. Definitions follow WMO conventions; verify against your course materials.")
 
     _render_trust_panel()
@@ -1501,24 +1967,30 @@ def render_app() -> None:
 
     daily_rain = create_daily_rainfall(hourly)
 
-    farmer_tab, public_tab, forecast_tab, meteorologist_tab, reference_tab = st.tabs([
+    farmer_tab, public_tab, meteo_tab, map3d_tab = st.tabs([
         "🌱 Farmer Workspace",
         "🌤️ Everyday Weather",
-        "🌧️ Forecast Intelligence",
-        "🔬 Meteorologist Workspace",
-        "📚 Meteorology Reference",
+        "🔬 Forecast & Meteorology",
+        "🗺️ 3D Map",
     ])
 
     with farmer_tab:
-        render_farmer_tab(current, hourly, rain_analysis, daily_rain)
+        render_farmer_tab(
+            weather, current, hourly, daily_frame, rain_analysis, daily_rain,
+            sidebar["selected_location"], sidebar["latitude"], sidebar["longitude"],
+        )
     with public_tab:
         render_everyday_tab(current, daily_frame, sidebar["selected_location"])
-    with forecast_tab:
-        render_forecast_tab(hourly, rain_analysis, sidebar["rain_threshold"], daily_rain)
-    with meteorologist_tab:
-        render_meteorologist_tab(current, hourly, weather)
-    with reference_tab:
-        render_reference_tab()
+    with meteo_tab:
+        render_meteorology_workspace(
+            current, hourly, weather, rain_analysis,
+            sidebar["rain_threshold"], daily_rain,
+        )
+    with map3d_tab:
+        render_3d_map_tab(
+            sidebar["latitude"], sidebar["longitude"],
+            sidebar["selected_location"], weather,
+        )
 
     st.divider()
     st.markdown(

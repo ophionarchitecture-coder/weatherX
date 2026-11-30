@@ -36,6 +36,12 @@ HOURLY_OPTIONAL = [
     "showers",
     "wind_gusts_10m",
     "soil_temperature_0cm",
+    # Agrometeorology fields (FAO-56 ET0, radiation, deeper soil).
+    "shortwave_radiation",
+    "et0_fao_evapotranspiration",
+    "vapour_pressure_deficit",
+    "soil_moisture_7_to_28cm",
+    "soil_temperature_6cm",
 ]
 
 HOURLY_REQUESTED = [
@@ -52,6 +58,11 @@ HOURLY_REQUESTED = [
     "wind_gusts_10m",
     "soil_moisture_0_to_7cm",
     "soil_temperature_0cm",
+    "shortwave_radiation",
+    "et0_fao_evapotranspiration",
+    "vapour_pressure_deficit",
+    "soil_moisture_7_to_28cm",
+    "soil_temperature_6cm",
 ]
 
 CURRENT_REQUESTED = [
@@ -73,6 +84,11 @@ CURRENT_REQUESTED = [
     "wind_gusts_10m",
     "visibility",
     "uv_index",
+    "shortwave_radiation",
+    "et0_fao_evapotranspiration",
+    "vapour_pressure_deficit",
+    "soil_moisture_0_to_7cm",
+    "soil_temperature_0cm",
 ]
 
 DAILY_REQUESTED = [
@@ -84,6 +100,8 @@ DAILY_REQUESTED = [
     "weather_code",
     "sunrise",
     "sunset",
+    "et0_fao_evapotranspiration",
+    "shortwave_radiation_sum",
 ]
 
 # Daily columns (numeric ones coerced; sunrise/sunset kept as strings).
@@ -93,6 +111,8 @@ DAILY_NUMERIC = [
     "precipitation_sum",
     "precipitation_probability_max",
     "wind_speed_10m_max",
+    "et0_fao_evapotranspiration",
+    "shortwave_radiation_sum",
 ]
 
 

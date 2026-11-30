@@ -28,7 +28,8 @@ with an authoritative local meteorological service / field check.**
 Provider, data classification, source, requested vs provider **model-grid** point,
 **elevation**, **timezone + abbreviation + UTC offset**, **current/hourly/daily
 units**, provider timestamp, **retrieval time (UTC)**, app version, provider
-generation time. See the **Meteorologist → Data provenance** panel.
+generation time. See the **Forecast & Meteorology → Meteorologist Analysis → Data
+provenance** panel.
 
 ## 4. Accuracy is honest
 - No claim of guaranteed accuracy. **Cross-check** Open-Meteo against
@@ -43,11 +44,35 @@ generation time. See the **Meteorologist → Data provenance** panel.
 - **Rain hour** = hourly timestep ≥ your threshold; onset/cessation aren't one
   continuous event; precip probability is a model probability, not certainty.
 
-## 5. Transparent reasoning
+## 5. Agrometeorology is explicit about what it does not know
+- **Soil test mode** uses the farmer's supplied pH, organic matter, N, P, K, texture
+  and sample depth. The app uses exactly those values; out-of-range inputs are
+  **warned about, not silently corrected**.
+- **Automatic soil mode** uses only data that exists: modelled soil moisture and
+  temperature, forecast rainfall and NASA POWER wetness. **pH, N, P, K, organic
+  matter and texture are left blank** — weather models do not measure soil chemistry.
+- **Crop scores** are a transparent weighted rule (planting window, temperature,
+  soil water/rain, pH). Planting windows and crop thresholds are **generic,
+  indicative reference values**, not local prescriptions. A score is **not** a
+  guarantee of yield or a recommendation to plant without a field check.
+- **ET₀** is the provider's **FAO-56 reference evapotranspiration** (model output).
+  **Rain − ET₀ is an atmospheric water-balance indicator**, not a measurement of
+  root-zone soil water.
+- **GDD, leaf-wetness proxy, heat-stress hours and dry spells** are computed from
+  forecast data and labelled as estimates; they are not sensor readings.
+
+## 6. The 3D map is a map, not weather data
+- The **🗺️ 3D Map** uses public, keyless sources: **OpenFreeMap/OpenStreetMap**
+  vector tiles, **AWS Terrarium** elevation tiles for 3D terrain, and OSM building
+  data. It shows **terrain and the selected location**, **not** measured weather.
+- It requires **internet + WebGL**. Public tile services can change or rate-limit;
+  CDN versions can drift. It is not a source of meteorological observations.
+
+## 7. Transparent reasoning
 Every honest caveat is shown in-app; advisory thresholds and code formulas are
 visible; nothing is hidden.
 
-## 6. Real-time location privacy
+## 8. Real-time location privacy
 - Browser geolocation requires **explicit user permission** + secure context;
   **IP-based** location is **approximate (city-level)** and only from your
   **public IP**; location is used **only** to fetch weather for that point; it is
@@ -55,16 +80,16 @@ visible; nothing is hidden.
   weather providers you query; **can be cleared**. **Can't verify GPS headless.**
 - No API keys are required for wired sources; keyed providers use **your** keys.
 
-## 7. Accessibility & honesty of interface
+## 9. Accessibility & honesty of interface
 Readable contrast, scalable text, keyboard-operable Streamlit controls, no
 fabricated numbers, clear units + sources. (Not a formal WCAG audit.)
 
-## 8. PWA note
+## 10. PWA note
 PWA adds installability + a best-effort offline shell; **live weather always
 fetches fresh**; offline can't conjure data; **stock Streamlit scopes the service
 worker to `/app/static/`**, so full offline of a live app isn't guaranteed.
 
-## 9. Hard limits
+## 11. Hard limits
 It is a **prototype**, not operational meteorology, not a station, not for
 life-critical/legal/financial/operational decisions; provider terms + rate limits
 apply; weather can't be perfectly predicted. **Verify with authoritative local

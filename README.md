@@ -3,8 +3,8 @@
 **Weather intelligence prototype** built with Streamlit, powered by the free
 [Open-Meteo](https://open-meteo.com) API (no API key; internet required).
 
-It re-presents **model-derived** weather across four workspaces plus a reference
-tab, with transparent, honest labeling, and a **meteorological-code lab** that can
+It re-presents **model-derived** weather across three workspaces plus a **real 3D
+map**, with transparent, honest labeling, and a **meteorological-code lab** that can
 **show, encode, and decode** coded meteorological messages on **real data**.
 **Nothing is fabricated.**
 
@@ -51,21 +51,41 @@ python -m pip install -r requirements.txt; python -m streamlit run app.py
    honest captions and a built-in reference.
 
 ### Tabs
-- **🌱 Farmer Workspace** — rainfall totals/rain-hours/max probability, transparent
-  threshold advisories, **VPD**, modelled soil moisture/temp, daily rainfall.
+- **🌱 Farmer Workspace** — precise field location + GPS accuracy, **soil-test input or
+  automatic model data**, **what you can plant now** (crop ranking), indicative **crop
+  calendar / Gantt timeline**, **ET₀ + water balance**, GDD, heat/leaf-wetness/dry-spell
+  indicators, 14-day field timeline, advisories and NASA POWER context.
 - **🌤️ Everyday Weather** — plain report + daily outlook + CSV.
-- **🌧️ Forecast Intelligence** — hourly rainfall timing/accumulation/probability,
-  onset/cessation, period stats, charts, tables, CSV.
-- **🔬 Meteorologist Workspace** — parameters, **derived thermodynamics**, wind
-  conventions + **Beaufort**, provenance, **SYNOP** helper, **Meteorological code lab**.
-- **📚 Meteorology Reference** — WMO weather-code table, unit conversions, concepts,
-  student exercises.
+- **🔬 Forecast & Meteorology** — one workspace with three sub-tabs:
+  - **Forecast Intelligence** — hourly rainfall timing/accumulation/probability,
+    onset/cessation, period stats, charts, tables, CSV.
+  - **Meteorologist Analysis** — parameters, **derived thermodynamics**, wind
+    conventions + **Beaufort**, provenance, **SYNOP** helper, **Meteorological code lab**.
+  - **Reference & Exercises** — WMO weather-code table, unit conversions, concepts,
+    student exercises.
+- **🗺️ 3D Map** — real interactive **MapLibre GL JS** map: OpenFreeMap/OSM vector
+  tiles, **AWS Terrarium 3D terrain**, OSM **3D buildings**, no API key. Shows terrain
+  + your location, **not** measured weather. Needs internet + WebGL.
+
+### Agrometeorology honesty
+The Farmer Workspace never pretends to know a field it has not measured:
+
+- **Soil test mode** uses the farmer's pH, organic matter, N, P, K, texture and depth.
+- **Automatic mode** uses only what actually exists: modelled soil moisture/temperature,
+  forecast rainfall and NASA POWER wetness. **pH, N, P, K, organic matter and texture
+  are left blank** — weather models do not measure soil chemistry.
+- **Crop scores** are transparent (35 planting window · 30 temperature · 20 soil water ·
+  15 pH) and generic; planting windows are indicative, not local prescriptions.
+- **ET₀** is the provider's FAO-56 reference evapotranspiration (model output).
+  Rain − ET₀ is an atmospheric water-balance indicator, **not** a soil-water measurement.
+- **GDD, leaf wetness and dry spells** are computed from forecast data and labelled as
+  estimates.
 
 ---
 
 ## Meteorological codes (show + encode + decode, real data)
 
-**🔬 Meteorologist Workspace → Meteorological code lab.**
+**🔬 Forecast & Meteorology → Meteorologist Analysis → Meteorological code lab.**
 
 - **SYNOP (FM-12):** **encode** observations → `AAXX YYGGiw IIiii Nddff 1snTTT 2snTdTdTd`
   (+ breakdown); **decode** real SYNOP. `weatherx.synop.encode_synop_core` /
