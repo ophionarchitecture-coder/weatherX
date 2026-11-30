@@ -593,6 +593,25 @@ def render_daily_forecast(daily_frame: pd.DataFrame, days: int = 16) -> None:
     st.markdown("".join(rows_html), unsafe_allow_html=True)
 
 
+def _render_vibes(scene: str, current: dict, rain_analysis: dict, hourly: pd.DataFrame) -> None:
+    """Umbrella verdict + truthful sarcastic remark."""
+    from .vibes import sarcastic_remark, umbrella_advice
+
+    umbrella = umbrella_advice(current, rain_analysis, hourly)
+    remark = sarcastic_remark(scene, current, rain_analysis, hourly)
+
+    st.subheader("☔ Umbrella? + a sarcastic word from the forecast")
+    if umbrella["bring_umbrella"]:
+        st.warning(f"**{umbrella['title']}** — {umbrella['detail']}")
+    else:
+        st.success(f"**{umbrella['title']}** — {umbrella['detail']}")
+    st.info(remark)
+    st.caption(
+        "Sarcasm adds tone, **not facts**. Umbrella advice reflects current + short-term "
+        "model data; verify locally. This is a prototype, not a guarantee."
+    )
+
+
 def render_farmer_tab(current: dict, hourly: pd.DataFrame, rain_analysis: dict, daily_rain: pd.DataFrame) -> None:
     st.header("Agricultural Weather Intelligence")
     st.write(
@@ -1474,6 +1493,10 @@ def render_app() -> None:
     )
     render_hourly_strip(hourly, hours=24)
     render_daily_forecast(daily_frame)
+
+    # Truthful sarcasm + umbrella verdict for the current+forecast data.
+    _render_vibes(scene, current, rain_analysis, hourly)
+
     st.divider()
 
     daily_rain = create_daily_rainfall(hourly)
