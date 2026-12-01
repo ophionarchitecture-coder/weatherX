@@ -446,6 +446,9 @@ def render_sidebar() -> dict:
         "icao": location.get("icao") if isinstance(location, dict) else None,
         "forecast_days": int(forecast_days),
         "rain_threshold": float(rain_threshold),
+        "rt_source": st.session_state.get("rt_source"),
+        "rt_label": st.session_state.get("rt_label"),
+        "rt_accuracy": st.session_state.get("rt_accuracy"),
     }
 
 
@@ -476,6 +479,8 @@ def display_current_weather(
     sunset: str | None = None,
     provider_tz: str | None = None,
     current_time: str | None = None,
+    source: str | None = None,
+    accuracy: float | None = None,
 ) -> None:
     """Real-weather-app current-conditions hero + detail metric grid."""
     import html as _html
@@ -543,6 +548,13 @@ def display_current_weather(
     </div>
     """
     st.markdown(hero, unsafe_allow_html=True)
+
+    if source:
+        accuracy_txt = f" · GPS accuracy ±{accuracy:.0f} m" if isinstance(accuracy, (int, float)) else ""
+        st.caption(
+            f"📍 Real-time source: **{source}**{accuracy_txt} — showing the weather for **{location_name}**. "
+            "Current conditions are Open-Meteo **model estimates** for those exact coordinates."
+        )
 
     # detailed metric grid
     metrics = [
@@ -2557,6 +2569,8 @@ def render_app() -> None:
         sunset=sunset,
         provider_tz=weather.get("timezone"),
         current_time=current.get("time"),
+        source=sidebar.get("rt_source"),
+        accuracy=sidebar.get("rt_accuracy"),
     )
     render_hybrid_banner(hybrid)
     render_hourly_strip(hourly, hours=24)
