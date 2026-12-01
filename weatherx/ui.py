@@ -72,6 +72,13 @@ from .synop import (
     encode_synop_core,
     synop_breakdown,
 )
+from forecast_engine import narrator as fx_narrator
+from forecast_engine.charts import (
+    ensemble_precipitation_figure,
+    ensemble_temperature_figure,
+    rainfall_outlook_figure,
+)
+from forecast_engine.pipeline import build_hybrid_forecast, train_location_model
 
 # --------------------------------------------------------------------
 # Shared honesty copy
@@ -206,6 +213,27 @@ def cached_nasa_power(lat: float, lon: float, days_back: int = 10) -> dict:
     """Recent NASA POWER agroclimatology (satellite/reanalysis, not a station)."""
     end = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y%m%d")
     return fetch_nasa_power(lat, lon, days_back=days_back, end=end)
+
+
+@st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
+def cached_hybrid(lat: float, lon: float, days: int, use_ml: bool = True) -> dict:
+    """Multi-model + climatology + optional ML + live-station hybrid forecast."""
+    try:
+        return build_hybrid_forecast(lat, lon, days, use_ml=use_ml)
+    except Exception as error:  # never break the app for an optional layer
+        return {
+            "status": "unavailable",
+            "reason": f"Hybrid engine error: {error}",
+            "hybrid": pd.DataFrame(),
+            "provenance": {"badge": "Unavailable", "layers": []},
+            "scoreboard": {"status": "insufficient", "n": 0},
+        }
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def cached_train_model(lat: float, lon: float, days: int = 30) -> dict:
+    """Train + cache a local MOS model (slow on first run, instant after)."""
+    return train_location_model(lat, lon, days=days)
 
 
 # ====================================================================
@@ -654,6 +682,77 @@ def _render_crop_gantt(stages: list[dict], total_days: int) -> None:
     st.markdown('<div class="agro-gantt">' + "".join(rows) + "</div>", unsafe_allow_html=True)
 
 
+def _spray_windows(
+    hourly: pd.DataFrame,
+    rain_threshold: float,
+    sensitivity: str,
+) -> pd.DataFrame:
+    """Per-day spray suitability from the hourly forecast (rule-based)."""
+    if hourly is None or hourly.empty or "time" not in hourly.columns:
+        return pd.DataFrame()
+
+    frame = hourly.head(72).copy().reset_index(drop=True)
+    frame["time"] = pd.to_datetime(frame["time"], errors="coerce")
+    frame = frame.dropna(subset=["time"])
+    if frame.empty:
+        return pd.DataFrame()
+
+    frame["date"] = frame["time"].dt.date
+    precip = pd.to_numeric(frame.get("precipitation"), errors="coerce").fillna(0)
+    rh = pd.to_numeric(frame.get("relative_humidity_2m"), errors="coerce")
+    temp = pd.to_numeric(frame.get("temperature_2m"), errors="coerce")
+
+    threshold = max(float(rain_threshold), 0.01)
+    frame["dry"] = precip < threshold
+    frame["humid_hour"] = (rh >= 85) & temp.between(12, 32)
+
+    risk_limits = {"Low": 12, "Medium": 8, "High": 5}
+    limit = risk_limits.get(sensitivity, 8)
+
+    rows = []
+    for day, group in frame.groupby("date"):
+        dry_hours = int(group["dry"].sum())
+        wet_hours = int(len(group) - dry_hours)
+        rain_mm = float(precip.loc[group.index].sum())
+        humid_hours = int(group["humid_hour"].fillna(False).sum())
+
+        best_len = 0
+        best_start = best_end = None
+        run_start = None
+        for stamp, is_dry in zip(group["time"], group["dry"]):
+            if is_dry and run_start is None:
+                run_start = stamp
+            elif not is_dry and run_start is not None:
+                length = (stamp - run_start).total_seconds() / 3600.0
+                if length > best_len:
+                    best_len, best_start, best_end = length, run_start, stamp
+                run_start = None
+        if run_start is not None:
+            last = group["time"].iloc[-1] + pd.Timedelta(hours=1)
+            length = (last - run_start).total_seconds() / 3600.0
+            if length > best_len:
+                best_len, best_start, best_end = length, run_start, last
+
+        risk = "High" if humid_hours >= limit else (
+            "Moderate" if humid_hours >= limit * 0.6 else "Low"
+        )
+        if rain_mm >= 10:
+            risk = "High"
+
+        rows.append({
+            "Date": day.strftime("%a %d %b"),
+            "Dry hours": dry_hours,
+            "Wet hours": wet_hours,
+            "Rain (mm)": round(rain_mm, 1),
+            "Longest dry run (h)": int(best_len),
+            "Best spray window": (
+                f"{best_start:%H:%M}–{best_end:%H:%M}" if best_len >= 2 else "No suitable window"
+            ),
+            "Disease risk": risk,
+        })
+    return pd.DataFrame(rows)
+
+
 def render_farmer_tab(
     weather: dict,
     current: dict,
@@ -664,6 +763,8 @@ def render_farmer_tab(
     selected_location: str,
     latitude: float,
     longitude: float,
+    rain_threshold: float = 0.1,
+    hybrid: dict | None = None,
 ) -> None:
     st.header("🌱 Farmer Workspace — field-level agrometeorology")
     st.write(
@@ -1017,7 +1118,53 @@ def render_farmer_tab(
         st.line_chart(gdd_series.set_index("date")["gdd"], y_label="GDD/day")
 
     # ------------------------------------------------------------------
-    # 6. 14-day field timeline
+    # 6. What-If simulator: spray windows & disease risk
+    # ------------------------------------------------------------------
+    st.subheader("🎛️ What-If: spray windows & disease risk")
+    st.caption(
+        "Change the rain-hour threshold and crop sensitivity to see how the spray window and "
+        "fungal-risk outlook shift. This is a transparent rule-based simulator, not a new forecast."
+    )
+    w1, w2 = st.columns([2, 1])
+    with w1:
+        whatif_threshold = st.slider(
+            "Rain-hour threshold for spraying (mm/h)",
+            0.0, 5.0, float(rain_threshold), 0.1, key="whatif_spray_threshold",
+            help="Hours at or above this rainfall rate are treated as unsuitable for spraying.",
+        )
+    with w2:
+        sensitivity = st.select_slider(
+            "Crop disease sensitivity", ["Low", "Medium", "High"],
+            value="Medium", key="whatif_sensitivity",
+        )
+
+    badges = fx_narrator.agri_badges(
+        indicators.get("vpd_kpa"),
+        safe_float(current.get("relative_humidity_2m")),
+        indicators.get("leaf_wetness_hours"),
+        indicators.get("soil_moisture"),
+    )
+    if badges:
+        st.markdown(
+            "".join(
+                _pill(f"{badge['badge']} — {badge['detail']}", badge["level"])
+                for badge in badges
+            ),
+            unsafe_allow_html=True,
+        )
+
+    spray = _spray_windows(hourly, whatif_threshold, sensitivity)
+    if spray.empty:
+        st.info("Spray-window analysis is unavailable for this forecast.")
+    else:
+        st.dataframe(spray, width="stretch", hide_index=True)
+        st.caption(
+            "Spray suitability is a weather-window indicator only: always follow the label, "
+            "wind direction, bee-safety and pre-harvest interval rules for your product."
+        )
+
+    # ------------------------------------------------------------------
+    # 7. 14-day field timeline
     # ------------------------------------------------------------------
     st.subheader("🗓️ 14-day field timeline")
     timeline = field_timeline(hourly, daily_frame, days=14)
@@ -1078,7 +1225,207 @@ def render_farmer_tab(
             )
 
 
-def render_everyday_tab(current: dict, daily_frame: pd.DataFrame, selected_location: str) -> None:
+# --------------------------------------------------------------------
+# Dual-layer helpers: OPHION hybrid banner + plain-English cards
+# --------------------------------------------------------------------
+def _pill(text: str, level: str = "info") -> str:
+    return f'<span class="oph-pill oph-{level}">{html.escape(str(text))}</span>'
+
+
+def _nearest_row(frame: pd.DataFrame, when: Any) -> pd.Series | None:
+    if frame is None or frame.empty or "time" not in frame.columns:
+        return None
+    stamps = pd.to_datetime(frame["time"], errors="coerce")
+    target = pd.to_datetime(when, errors="coerce")
+    if pd.isna(target) or stamps.dropna().empty:
+        return frame.iloc[0]
+    try:
+        return frame.loc[(stamps - target).abs().idxmin()]
+    except (ValueError, TypeError):
+        return frame.iloc[0]
+
+
+def render_hybrid_banner(hybrid: dict | None) -> None:
+    """Compact provenance + skill banner for the OPHION corrected forecast."""
+    if not hybrid or hybrid.get("status") != "success":
+        st.info(
+            "OPHION hybrid correction is unavailable right now — the app is showing the "
+            "raw provider forecast. Nothing has been substituted."
+        )
+        return
+
+    provenance = hybrid.get("provenance", {})
+    agreement = (hybrid.get("ensemble") or {}).get("agreement", {})
+    frame = hybrid.get("hybrid")
+    row = _nearest_row(frame, datetime.now())
+    raw = safe_float(row.get("temperature_2m_raw")) if row is not None else None
+    corrected = safe_float(row.get("temperature_2m")) if row is not None else None
+    delta = None if raw is None or corrected is None else corrected - raw
+
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.metric(
+            "OPHION corrected now",
+            "Unavailable" if corrected is None else f"{corrected:.1f} °C",
+            None if delta is None else f"{delta:+.1f} °C vs raw model",
+        )
+    with c2:
+        st.metric(
+            "Raw ensemble now",
+            "Unavailable" if raw is None else f"{raw:.1f} °C",
+        )
+    with c3:
+        station = provenance.get("station")
+        st.metric("Nearest live station", station or "Not in range")
+    with c4:
+        spread = agreement.get("temperature_spread_mean_c")
+        st.metric(
+            "Model spread (mean)",
+            "—" if spread is None else f"{spread:.1f} °C",
+            f"{agreement.get('n_models', 0)} models",
+        )
+
+    st.markdown(
+        _pill(f"Provenance: {provenance.get('badge', 'Unknown')}", "info")
+        + "".join(_pill(layer, "soft") for layer in provenance.get("layers", [])),
+        unsafe_allow_html=True,
+    )
+    st.caption(fx_narrator.model_agreement_text(agreement))
+
+    scoreboard = hybrid.get("scoreboard") or {}
+    if scoreboard.get("status") == "ok":
+        raw_stats = scoreboard.get("raw") or {}
+        corr_stats = scoreboard.get("corrected") or {}
+        st.caption(
+            f"Live verification on {scoreboard.get('n', 0)} matched hour(s): "
+            f"raw MAE {raw_stats.get('mae')} °C → OPHION MAE {corr_stats.get('mae')} °C "
+            f"(RMSE {corr_stats.get('rmse')} °C)."
+        )
+
+
+def render_metric_pills(current: dict, hourly: pd.DataFrame) -> None:
+    """Plain-English status pills next to the technical numbers."""
+    dew = safe_float(current.get("dew_point_2m"))
+    rh = safe_float(current.get("relative_humidity_2m"))
+    vpd = safe_float(current.get("vapour_pressure_deficit"))
+    wind = safe_float(current.get("wind_speed_10m"))
+    direction = safe_float(current.get("wind_direction_10m"))
+
+    comfort = fx_narrator.dew_point_comfort(dew, rh)
+    tendency = fx_narrator.pressure_tendency(hourly)
+
+    pills = [
+        _pill(f"{comfort['emoji']} {comfort['label']}", comfort["level"]),
+    ]
+    if vpd is not None:
+        level = "good" if 0.8 <= vpd <= 2.0 else ("warn" if vpd > 2.0 else "info")
+        pills.append(_pill(f"VPD {vpd:.1f} kPa", level))
+    if wind is not None:
+        pills.append(_pill(
+            f"Wind {wind:.0f} km/h from {cardinal_direction(direction)}", "info"
+        ))
+    if tendency["delta_3h_hpa"] is not None:
+        pills.append(_pill(
+            f"Pressure {tendency['label']} ({tendency['delta_3h_hpa']:+.1f} hPa/3h)", "info"
+        ))
+    st.markdown("".join(pills), unsafe_allow_html=True)
+    st.caption(comfort["detail"])
+
+
+def render_best_windows_card(hourly: pd.DataFrame, rain_threshold: float) -> None:
+    """Best 3-hour windows for outdoor time, drying/errands and travel."""
+    windows = fx_narrator.best_windows(hourly, rain_threshold)
+    if windows.get("status") != "success":
+        return
+
+    st.subheader("⏰ Best window today")
+    cols = st.columns(3)
+    specs = [
+        ("outdoor", "🌤️ Outdoor / exercise", "Comfortable temperature, low rain risk and manageable wind."),
+        ("drying", "🧺 Drying & errands", "Low humidity, sunshine and a breeze — best for laundry and errands."),
+        ("travel", "🚗 Travel", "Best visibility and least rain for a journey."),
+    ]
+    for column, (key, label, detail) in zip(cols, specs):
+        window = windows.get(key)
+        with column:
+            if not window:
+                st.info(f"{label}: no clear window in the next 48 h.")
+                continue
+            start = pd.Timestamp(window["start"]).strftime("%a %H:%M")
+            end = pd.Timestamp(window["end"]).strftime("%H:%M")
+            st.markdown(
+                f"<div class='best-window'><div class='bw-label'>{label}</div>"
+                f"<div class='bw-time'>{start} – {end}</div>"
+                f"<div class='bw-detail'>{detail}</div></div>",
+                unsafe_allow_html=True,
+            )
+
+
+def render_weather_story_card(
+    current: dict, hourly: pd.DataFrame, convective: pd.DataFrame | None
+) -> None:
+    st.subheader("🧭 Why is this happening?")
+    story = fx_narrator.weather_story(current, hourly, convective)
+    st.markdown(f"<div class='weather-story'>{html.escape(story)}</div>", unsafe_allow_html=True)
+    thunder = fx_narrator.thunderstorm_window(convective)
+    if thunder:
+        st.warning(f"Convective window: the most unstable hour is around **{thunder}** local time.")
+    st.caption(
+        "Generated from the wind vector, dew-point spread, pressure tendency and CAPE. "
+        "It explains the model's reasoning — it is not a forecaster's narrative."
+    )
+
+
+def render_history_card(hybrid: dict | None, daily_frame: pd.DataFrame) -> None:
+    """This Day in History: forecast vs 10–30 year reanalysis normal."""
+    if not hybrid or hybrid.get("status") != "success":
+        return
+    climatology = hybrid.get("climatology") or {}
+    if climatology.get("status") != "success":
+        return
+
+    high = low = rain = None
+    daily = hybrid.get("daily")
+    if daily is not None and not daily.empty:
+        high = safe_float(daily.iloc[0].get("temperature_2m_max"))
+        low = safe_float(daily.iloc[0].get("temperature_2m_min"))
+        rain = safe_float(daily.iloc[0].get("precipitation_sum"))
+    elif daily_frame is not None and not daily_frame.empty:
+        high = safe_float(daily_frame.iloc[0].get("temperature_2m_max"))
+        low = safe_float(daily_frame.iloc[0].get("temperature_2m_min"))
+        rain = safe_float(daily_frame.iloc[0].get("precipitation_sum"))
+
+    result = fx_narrator.this_day_in_history(
+        high, low, rain,
+        climatology.get("normals"),
+        climatology.get("history"),
+    )
+    if not result["lines"]:
+        return
+
+    st.subheader("📜 This day in history")
+    for line in result["lines"]:
+        st.markdown(f"- {line}")
+    years = result.get("years") or "multi"
+    st.caption(
+        f"Compared with {years}-year daily reanalysis for this calendar date "
+        "(Open-Meteo archive). Reanalysis is an estimate, not a station record."
+    )
+
+    history = climatology.get("history") or []
+    if history:
+        with st.expander("Past years for this date"):
+            st.dataframe(pd.DataFrame(history), width="stretch", hide_index=True)
+
+
+def render_everyday_tab(
+    current: dict,
+    daily_frame: pd.DataFrame,
+    selected_location: str,
+    hourly: pd.DataFrame | None = None,
+    hybrid: dict | None = None,
+    rain_threshold: float = 0.1,
+) -> None:
     st.header("Everyday Weather Report")
 
     temperature = safe_float(current.get("temperature_2m"))
@@ -1102,6 +1449,14 @@ def render_everyday_tab(current: dict, daily_frame: pd.DataFrame, selected_locat
         st.write(" ".join(summary_parts))
 
     st.caption(MODEL_ESTIMATE_NOTE)
+
+    if hourly is not None and not hourly.empty:
+        render_metric_pills(current, hourly)
+        render_best_windows_card(hourly, rain_threshold)
+        convective = (hybrid or {}).get("convective") if hybrid else None
+        convective_frame = convective.get("frame") if isinstance(convective, dict) else None
+        render_weather_story_card(current, hourly, convective_frame)
+        render_history_card(hybrid, daily_frame)
 
     st.subheader("Daily outlook")
     if daily_frame is not None and not daily_frame.empty:
@@ -1128,7 +1483,13 @@ def render_everyday_tab(current: dict, daily_frame: pd.DataFrame, selected_locat
         )
 
 
-def render_forecast_tab(hourly: pd.DataFrame, rain_analysis: dict, rain_threshold: float, daily_rain: pd.DataFrame) -> None:
+def render_forecast_tab(
+    hourly: pd.DataFrame,
+    rain_analysis: dict,
+    rain_threshold: float,
+    daily_rain: pd.DataFrame,
+    hybrid: dict | None = None,
+) -> None:
     st.write("Hourly forecast analysis for rainfall timing, accumulation and precipitation probability.")
     st.caption(
         f"Rain-hour threshold: {rain_threshold:.2f} mm per hour. "
@@ -1170,12 +1531,35 @@ def render_forecast_tab(hourly: pd.DataFrame, rain_analysis: dict, rain_threshol
                  width="stretch", hide_index=True)
 
     st.subheader("Hourly rainfall forecast")
-    chart_frame = hourly[["time", "precipitation", "precipitation_probability"]].copy().set_index("time")
-    st.line_chart(chart_frame, y=["precipitation", "precipitation_probability"])
-    st.caption(
-        "The chart contains two different units: rainfall in mm and precipitation probability in percent. "
-        "Compare individual values in the table below."
-    )
+    ensemble = (hybrid or {}).get("ensemble") if hybrid else None
+    figure = rainfall_outlook_figure(hourly, ensemble=ensemble, rain_threshold=rain_threshold)
+    if figure is not None:
+        st.plotly_chart(figure, width="stretch")
+        st.caption(
+            "Bars are hourly model rain, the green line is cumulative accumulation and the "
+            "shaded band is the ECMWF/GFS/ICON min–max range. Daily totals in the cards below "
+            "are the sum of the same hourly bars."
+        )
+    else:
+        chart_frame = hourly[["time", "precipitation", "precipitation_probability"]].copy().set_index("time")
+        st.line_chart(chart_frame, y=["precipitation", "precipitation_probability"])
+        st.caption(
+            "Plotly is unavailable, so this fallback chart mixes rainfall (mm) and "
+            "precipitation probability (%). Compare individual values in the table below."
+        )
+
+    if ensemble and ensemble.get("status") == "success":
+        precip_figure = ensemble_precipitation_figure(
+            ensemble.get("mean"), ensemble.get("low"), ensemble.get("high"),
+            hybrid=(hybrid or {}).get("hybrid"),
+        )
+        if precip_figure is not None:
+            st.markdown("**Multi-model precipitation spread vs OPHION corrected**")
+            st.plotly_chart(precip_figure, width="stretch")
+            st.caption(
+                "Shaded area is the model range; the green line is the OPHION hybrid. "
+                "A wide band means the models disagree about rain timing or amount."
+            )
 
     st.subheader("Hourly forecast data")
     display_frame = hourly[[
@@ -1208,7 +1592,209 @@ def render_forecast_tab(hourly: pd.DataFrame, rain_analysis: dict, rain_threshol
         st.dataframe(daily_rain, width="stretch", hide_index=True)
 
 
-def render_meteorologist_tab(current: dict, hourly: pd.DataFrame, weather: dict) -> None:
+def _render_convective_panel(hybrid: dict | None) -> None:
+    convective = (hybrid or {}).get("convective") if hybrid else None
+    frame = convective.get("frame") if isinstance(convective, dict) else None
+    if frame is None or frame.empty:
+        st.info(
+            "Convective diagnostics (CAPE, CIN, lifted index, boundary layer, 850/500 hPa) "
+            "are unavailable for this location right now."
+        )
+        return
+
+    row = _nearest_row(frame, datetime.now())
+    if row is None:
+        st.info("No convective timestep matched the current hour.")
+        return
+
+    cape = safe_float(row.get("cape"))
+    cin = safe_float(row.get("convective_inhibition"))
+    lifted = safe_float(row.get("lifted_index"))
+    blh = safe_float(row.get("boundary_layer_height"))
+    wet_bulb = safe_float(row.get("wet_bulb_temperature_2m"))
+    t850 = safe_float(row.get("temperature_850hPa"))
+    t500 = safe_float(row.get("temperature_500hPa"))
+
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.metric("CAPE", "—" if cape is None else f"{cape:.0f} J/kg",
+                  help=fx_narrator.metric_hint("cape"))
+    with c2:
+        st.metric("CIN", "—" if cin is None else f"{cin:.0f} J/kg",
+                  help=fx_narrator.metric_hint("cin"))
+    with c3:
+        st.metric("Lifted index", "—" if lifted is None else f"{lifted:.1f}",
+                  help=fx_narrator.metric_hint("lifted_index"))
+    with c4:
+        st.metric("Boundary layer", "—" if blh is None else f"{blh:.0f} m")
+
+    c5, c6, c7, c8 = st.columns(4)
+    with c5:
+        st.metric("Wet-bulb temperature", "—" if wet_bulb is None else f"{wet_bulb:.1f} °C")
+    with c6:
+        st.metric("850 hPa temperature", "—" if t850 is None else f"{t850:.1f} °C")
+    with c7:
+        st.metric("500 hPa temperature", "—" if t500 is None else f"{t500:.1f} °C")
+    with c8:
+        wind850 = safe_float(row.get("wind_speed_850hPa"))
+        dir850 = safe_float(row.get("wind_direction_850hPa"))
+        st.metric(
+            "850 hPa wind",
+            "—" if wind850 is None else f"{wind850:.0f} km/h {cardinal_direction(dir850)}",
+        )
+
+    columns = [c for c in (
+        "time", "cape", "convective_inhibition", "lifted_index",
+        "boundary_layer_height", "wet_bulb_temperature_2m",
+        "temperature_850hPa", "temperature_500hPa",
+        "wind_speed_850hPa", "wind_direction_850hPa",
+        "wind_speed_500hPa", "geopotential_height_500hPa",
+    ) if c in frame.columns]
+    st.dataframe(frame[columns].head(12), width="stretch", hide_index=True)
+    st.caption(
+        "Open-Meteo model diagnostics, not soundings. CAPE/CIN are grid-scale estimates; "
+        "a real radiosonde or local forecaster is authoritative."
+    )
+
+
+def _render_model_comparison(hybrid: dict | None, weather: dict, current: dict) -> None:
+    if not hybrid or hybrid.get("status") != "success":
+        st.info("Multi-model comparison is unavailable right now.")
+        return
+
+    ensemble = hybrid.get("ensemble") or {}
+    provenance = hybrid.get("provenance") or {}
+    st.markdown(
+        _pill(f"Provenance: {provenance.get('badge', 'Unknown')}", "info")
+        + "".join(_pill(layer, "soft") for layer in provenance.get("layers", [])),
+        unsafe_allow_html=True,
+    )
+
+    if ensemble.get("status") != "success":
+        st.warning("The multi-model ensemble did not respond; a single-model baseline is shown.")
+        return
+
+    agreement = ensemble.get("agreement") or {}
+    st.caption(fx_narrator.model_agreement_text(agreement))
+
+    choice = st.radio(
+        "Emphasise series",
+        ["OPHION Hybrid Corrected", "ECMWF IFS", "NOAA GFS", "DWD ICON"],
+        horizontal=True,
+        key="model_compare_choice",
+    )
+    highlight = {
+        "ECMWF IFS": "ecmwf_ifs025",
+        "NOAA GFS": "gfs_seamless",
+        "DWD ICON": "icon_seamless",
+    }.get(choice)
+
+    figure = ensemble_temperature_figure(
+        ensemble.get("mean"),
+        ensemble.get("low"),
+        ensemble.get("high"),
+        models=ensemble.get("models"),
+        hybrid=hybrid.get("hybrid"),
+        highlight=highlight,
+    )
+    if figure is not None:
+        st.plotly_chart(figure, width="stretch")
+        st.caption(
+            "Dotted lines are individual models, the grey line is the ensemble mean, the "
+            "shaded band is the model spread and the blue line is the OPHION corrected forecast."
+        )
+
+    # ---- Live nearest-station comparison ----
+    st.markdown("**Live nearest-station comparison**")
+    metar = hybrid.get("metar") or {}
+    if metar.get("status") == "success":
+        nowcast = hybrid.get("nowcast") or {}
+        residuals = nowcast.get("residuals") or {}
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            st.metric("Station", metar.get("station") or "—")
+        with c2:
+            st.metric("Distance", f"{metar.get('distance_km', '—')} km")
+        with c3:
+            st.metric("Observation age", f"{metar.get('age_minutes', 0):.0f} min")
+        with c4:
+            temp_bias = residuals.get("temperature_2m")
+            st.metric("Live T bias", "—" if temp_bias is None else f"{temp_bias:+.1f} °C",
+                      help="Observed minus raw model at the observation hour.")
+        st.caption(f"Raw METAR: `{metar.get('raw') or 'not returned'}`")
+        if residuals:
+            st.caption(
+                "Residual nudging applied: "
+                + ", ".join(f"{k} {v:+.1f}" for k, v in residuals.items())
+                + ". The correction decays as exp(−h/3) over the next 6 hours."
+            )
+    else:
+        st.info(
+            "No live METAR station within 10° of this point. The hybrid falls back to the "
+            "multi-model ensemble without station nudging — provenance says so."
+        )
+
+    # ---- Verification scoreboard ----
+    st.markdown("**Verification scoreboard**")
+    scoreboard = hybrid.get("scoreboard") or {}
+    if scoreboard.get("status") == "ok":
+        raw_stats = scoreboard.get("raw") or {}
+        corr_stats = scoreboard.get("corrected") or {}
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            st.metric("Matched hours", scoreboard.get("n", 0))
+        with c2:
+            st.metric("Raw MAE", f"{raw_stats.get('mae')} °C")
+        with c3:
+            st.metric("OPHION MAE", f"{corr_stats.get('mae')} °C")
+        with c4:
+            st.metric("OPHION RMSE", f"{corr_stats.get('rmse')} °C")
+    else:
+        st.info(
+            "No matched forecast/observation pairs have accumulated yet. The scoreboard fills "
+            "in as live METAR observations are recorded, or train the local model below to "
+            "score it on archived model-vs-truth pairs."
+        )
+
+    calibration = hybrid.get("calibration")
+    if calibration:
+        metrics = calibration.get("metrics") or {}
+        st.success(
+            f"ML calibration active ({calibration.get('kind')}): "
+            f"archived-pair MAE {metrics.get('corrected_mae')} °C vs raw {metrics.get('raw_mae')} °C "
+            f"({metrics.get('improvement_pct')}% improvement, n={metrics.get('n')})."
+        )
+    else:
+        st.caption(
+            "No local ML calibration is cached yet. The hybrid currently uses the multi-model "
+            "baseline, reanalysis climatology and live station nudging."
+        )
+
+    latitude = hybrid.get("latitude")
+    longitude = hybrid.get("longitude")
+    if latitude is not None and longitude is not None:
+        if st.button("🎯 Train local calibration for this location", key="train_ml_btn"):
+            with st.spinner(
+                "Fetching archived model/truth pairs and training the local MOS model "
+                "(first run only; ~30 s)…"
+            ):
+                result = cached_train_model(float(latitude), float(longitude), 30)
+            if result.get("status") == "success":
+                st.success(
+                    f"Trained on {result.get('pairs')} pairs. Reloading the hybrid forecast…"
+                )
+                cached_hybrid.clear()
+                st.rerun()
+            else:
+                st.warning(result.get("reason", "Training failed."))
+
+
+def render_meteorologist_tab(
+    current: dict,
+    hourly: pd.DataFrame,
+    weather: dict,
+    hybrid: dict | None = None,
+) -> None:
     st.write(
         "Inspect model-derived atmospheric parameters, study derived thermodynamics "
         "and wind conventions, and prepare a limited SYNOP core sequence from "
@@ -1286,6 +1872,14 @@ def render_meteorologist_tab(current: dict, hourly: pd.DataFrame, weather: dict)
         pd.DataFrame([{"Quantity": name, "Value": _fmt(val, 3), "Definition / units": note} for name, val, note in rows]),
         width="stretch", hide_index=True,
     )
+
+    # ---- Convective & synoptic diagnostics ------------------------
+    st.subheader("Convective & synoptic diagnostics")
+    _render_convective_panel(hybrid)
+
+    # ---- Multi-model comparison & verification --------------------
+    st.subheader("Model comparison & verification")
+    _render_model_comparison(hybrid, weather, current)
 
     # ---- Wind ------------------------------------------------------
     st.subheader("Wind")
@@ -1747,6 +2341,7 @@ def render_meteorology_workspace(
     rain_analysis: dict,
     rain_threshold: float,
     daily_rain: pd.DataFrame,
+    hybrid: dict | None = None,
 ) -> None:
     """One workspace for forecast intelligence, analysis and reference."""
     st.header("🔬 Forecast & Meteorology Workspace")
@@ -1760,9 +2355,9 @@ def render_meteorology_workspace(
         "📚 Reference & Exercises",
     ])
     with forecast_tab:
-        render_forecast_tab(hourly, rain_analysis, rain_threshold, daily_rain)
+        render_forecast_tab(hourly, rain_analysis, rain_threshold, daily_rain, hybrid=hybrid)
     with analysis_tab:
-        render_meteorologist_tab(current, hourly, weather)
+        render_meteorologist_tab(current, hourly, weather, hybrid=hybrid)
     with reference_tab:
         render_reference_tab()
 
@@ -1920,6 +2515,12 @@ def render_app() -> None:
 
     rain_analysis = analyze_rainfall(hourly, sidebar["rain_threshold"])
 
+    # OPHION hybrid: multi-model + climatology + optional ML + live station nudge.
+    with st.spinner("Building the OPHION corrected forecast..."):
+        hybrid = cached_hybrid(
+            sidebar["latitude"], sidebar["longitude"], sidebar["forecast_days"]
+        )
+
     # Weather-conditional background: clear / cloudy / rain / storm / snow / fog.
     scene = scene_for_weather(current, rain_analysis, hourly)
     inject_css(scene=scene)
@@ -1957,6 +2558,7 @@ def render_app() -> None:
         provider_tz=weather.get("timezone"),
         current_time=current.get("time"),
     )
+    render_hybrid_banner(hybrid)
     render_hourly_strip(hourly, hours=24)
     render_daily_forecast(daily_frame)
 
@@ -1978,13 +2580,17 @@ def render_app() -> None:
         render_farmer_tab(
             weather, current, hourly, daily_frame, rain_analysis, daily_rain,
             sidebar["selected_location"], sidebar["latitude"], sidebar["longitude"],
+            rain_threshold=sidebar["rain_threshold"], hybrid=hybrid,
         )
     with public_tab:
-        render_everyday_tab(current, daily_frame, sidebar["selected_location"])
+        render_everyday_tab(
+            current, daily_frame, sidebar["selected_location"],
+            hourly=hourly, hybrid=hybrid, rain_threshold=sidebar["rain_threshold"],
+        )
     with meteo_tab:
         render_meteorology_workspace(
             current, hourly, weather, rain_analysis,
-            sidebar["rain_threshold"], daily_rain,
+            sidebar["rain_threshold"], daily_rain, hybrid=hybrid,
         )
     with map3d_tab:
         render_3d_map_tab(

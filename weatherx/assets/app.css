@@ -238,6 +238,43 @@ code { color: var(--accent); }
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .stApp { animation: appFade .5s ease; }
 
+/* ---------------- dual-layer pills, cards & narrative ---------------- */
+.oph-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; margin: 3px 6px 3px 0; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; line-height: 1.35;
+  border: 1px solid var(--card-border); background: var(--card-2); color: var(--text-1);
+}
+.oph-info { background: rgba(14,127,196,.10); border-color: rgba(14,127,196,.35); color: #0b5f93; }
+.oph-soft { background: rgba(90,107,128,.08); border-color: rgba(90,107,128,.22); color: var(--text-2); }
+.oph-good, .oph-crisp, .oph-comfortable { background: rgba(15,157,108,.12); border-color: rgba(15,157,108,.35); color: #0a7a53; }
+.oph-warn, .oph-humid, .oph-slightly_humid { background: rgba(217,119,6,.12); border-color: rgba(217,119,6,.35); color: #9a4a05; }
+.oph-danger, .oph-oppressive, .oph-brutal { background: rgba(220,38,38,.10); border-color: rgba(220,38,38,.35); color: #b91c1c; }
+.oph-dry, .oph-unknown { background: rgba(90,107,128,.08); border-color: rgba(90,107,128,.22); color: var(--text-2); }
+
+.best-window {
+  height: 100%; padding: 14px 16px; border-radius: 14px;
+  background: linear-gradient(160deg, #ffffff, #f3f8fd);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 14px rgba(15,45,80,.06);
+}
+.best-window .bw-label { font-weight: 700; color: var(--text-0); font-size: .92rem; }
+.best-window .bw-time { font-size: 1.35rem; font-weight: 800; color: var(--accent); margin: 5px 0 4px 0; }
+.best-window .bw-detail { color: var(--text-2); font-size: .82rem; line-height: 1.45; }
+
+.weather-story {
+  padding: 14px 18px; border-radius: 12px;
+  border-left: 4px solid var(--accent);
+  background: linear-gradient(120deg, rgba(20,163,214,.08), rgba(15,157,108,.06));
+  color: var(--text-1); line-height: 1.6; font-size: .95rem;
+}
+
+[data-testid="stPlotlyChart"] {
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 6px 4px;
+  box-shadow: 0 4px 14px rgba(15,45,80,.05);
+}
+
 /* ---------------- farmer workspace: crop-stage timeline ---------------- */
 .agro-gantt {
   display: flex; flex-direction: column; gap: 9px;

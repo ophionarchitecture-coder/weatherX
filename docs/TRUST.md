@@ -94,3 +94,19 @@ It is a **prototype**, not operational meteorology, not a station, not for
 life-critical/legal/financial/operational decisions; provider terms + rate limits
 apply; weather can't be perfectly predicted. **Verify with authoritative local
 meteorological services.**
+
+## 12. The OPHION Corrected Forecast (hybrid engine)
+- The forecast shown is the **OPHION Corrected Forecast**: multi-model ensemble
+  baseline + reanalysis climatology bias correction + **optional** local MOS
+  calibration + **real-time** nearest-station (METAR) residual nudging
+  (`residual * exp(-h/3)`, bounded).
+- **Every layer is optional and defensive**: if a source fails, the app falls back
+  to what it has, labels the provenance badge honestly, and never invents values.
+- The **provenance badge** states what actually contributed, e.g.
+  `Live Station Nudged · Multi-Model`.
+- **ML calibration is on-demand**: a local model can be trained per location
+  (archived model-vs-truth pairs) and cached in `data/models/`; it is auto-applied
+  when cached, otherwise the ensemble + climatology + nudging path is used.
+- **Verification**: forecast-vs-actual pairs are recorded in
+  `data/ophion_history.db` and scored (MAE/RMSE) for a live scoreboard; no
+  performance claim is made without data.

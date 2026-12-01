@@ -57,7 +57,10 @@ needs **internet + WebGL**; public tile services can change or rate-limit.
 - **Meteostat** — **real station** history/recent; free tier + **API key**;
   also a `meteostat` Python package. Great for **real observations + verification**.
 - **NOAA NCEI** — global historical climate data; basic access no key.
-- **Open-Meteo Historical/Archive + Ensemble + Climate** — no key; **model**.
+- **Open-Meteo Historical/Archive + Ensemble + Climate** — no key; **model** (wired
+  into the OPHION corrected forecast: **ensemble**, **archive reanalysis
+  climatology**, **historical-forecast** MOS training pairs, **pressure-level /
+  convective diagnostics**).
 - **ECMWF / Copernicus Climate Data Store** — reanalysis (ERA5); registration.
 - **HERE Weather**, **Google Weather**, **Apple WeatherKit**, **Mapbox**, **Xweather** — key.
 - **WorldWeatherOnline**, **Stormglass**, **Climacell** (Tomorrow.io) — key.

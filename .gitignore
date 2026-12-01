@@ -17,3 +17,7 @@ env/
 # local data / outputs
 *.csv
 !data/*.csv
+# OPHION runtime artifacts (fetch cache, trained models, history db)
+data/cache/
+data/models/
+data/ophion_history.db

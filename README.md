@@ -37,6 +37,50 @@ python -m pip install -r requirements.txt; python -m streamlit run app.py
 
 ---
 
+## OPHION v2.0.0 — the corrected forecast engine (dual-layer)
+
+**v2.0.0** upgrades OPHION METEO into a **dual-level, self-calibrating weather
+intelligence platform**:
+
+- **Everyday layer** (plain English, no jargon):
+  - Plain-English comfort cards ("bone dry", "crisp & dry", "humid & sticky",
+    "tropical sauna" — plus dew-point detail and fog/fog-risk notes).
+  - **Status pills** for comfort level, VPD, wind (with compass) and 3-hour
+    pressure tendency.
+  - **⏰ Best window today** — best 3-hour windows for outdoor time, drying /
+    errands and travel, from rain risk, temperature, humidity and wind.
+  - **🧭 Why is this happening?** — sourced weather story (wind, moisture,
+    pressure tendency, CAPE).
+  - **📜 This day in history** — today's forecast vs the multi-year reanalysis
+    normal for that calendar date (high/low/precip anomalies, percentile, past years).
+- **Meteorologist layer** (clean, high-density, no humour):
+  - **Convective & synoptic diagnostics**: CAPE, CIN, lifted index, boundary-layer
+    height, wet-bulb temperature, 850/500 hPa temperature + wind, 500 hPa geopotential.
+  - **Model comparison & verification**: **OPHION Hybrid Corrected** vs
+    **ECMWF IFS / NOAA GFS / DWD ICON** ensemble series, ensemble spread band, live
+    nearest-station (METAR) comparison, rolling **MAE/RMSE verification scoreboard**.
+  - Interactive **Plotly** charts: hourly rain bars + cumulative line + ensemble
+    min–max band; multi-model temperature spread + hybrid overlay.
+- **Hybrid forecast engine** (`forecast_engine/`):
+  - **Multi-model ensemble** (ECMWF `ifs025`, GFS `seamless`, ICON `seamless`) → baseline.
+  - **Reanalysis climatology** bias correction (10–30 year daily normal).
+  - **Optional local MOS model** (scikit-learn `HistGradientBoostingRegressor` +
+    `Ridge` fallback; cached per location in `data/models/`, trained on archived
+    model-vs-truth pairs cached in `data/cache/`).
+  - **Real-time residual nudging** from the nearest live METAR
+    (`residual * exp(-h/3)`, bounded ±8 K, applied over the next 6 hours).
+  - **Provenance badge** reflecting what actually contributed:
+    `Live Station Nudged · Multi-Model`, `Live Station Nudged · ML-Calibrated`,
+    `ML-Calibrated · Multi-Model`, `Multi-Model Ensemble`, `Single-Model Baseline`.
+  - **Persistence**: forecast runs + observations + verification stats in
+    `data/ophion_history.db` (SQLite); live MAE/RMSE scoreboard.
+- **What-If** (Farmer Workspace): rain-hour threshold slider (0–5 mm/h) + crop
+  disease sensitivity (Low/Medium/High) driving spray-window / fungal-risk outlook.
+
+Run with `python -m streamlit run app.py`; tests `python -m pytest`.
+
+---
+
 ## How it works (plain)
 
 1. **Pick a location** — preset city, **custom lat/lon**, or **real-time location**.
@@ -161,7 +205,15 @@ weatherx/
   geo.py                real-time location (browser GPS + IP fallback)
   geo_component/        tiny custom Streamlit component (GPS button)
   ui.py                 Streamlit rendering
+forecast_engine/
+  data_fetcher.py       multi-model ensemble / climatology / METAR / training ingestion
+  calibrator.py         MOS training (scikit-learn) + residual nudging + climatology offset
+  storage.py            SQLite forecast-history + verification scoreboard
+  narrator.py           plain-English translators, best windows, weather story
+  charts.py             interactive Plotly figures (optional)
+  pipeline.py           OPHION hybrid forecast build + provenance + scoreboard
 tests/                  pytest suite for the pure package
+data/                   runtime artifacts (cache, models, history db, samples)
 docs/APIS.md            weather & farming data API catalog + accuracy notes
 .streamlit/config.toml  LIGHT real-weather theme + server
 pyproject.toml          metadata + pytest config
@@ -223,7 +275,8 @@ python -m pytest            # or: python -m pip install -e ".[dev]"
 `tests/` covers thermodynamics, unit conversions, wind/Beaufort, WMO weather-code
 round trip, **SYNOP encode/decode + real WMO message**, **METAR encode/decode +
 real KJFK**, provider validation, rainfall, advisories, geolocation, generate-for-location,
-NASA POWER, OGIMET. **44 passing.**
+NASA POWER, OGIMET, **forecast-engine parsing/calibration/storage/narration/charts**
+and the offline hybrid pipeline. **78 passing.**
 A Streamlit `AppTest` smoke run also renders the full app with **0 exceptions**.
 
 ---
