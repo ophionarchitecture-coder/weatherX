@@ -1,8 +1,12 @@
 """Provider validation / normalisation (no network)."""
 
+from unittest.mock import MagicMock
+
 import pandas as pd
 import pytest
+import requests
 
+import weatherx.provider as provider
 from weatherx.provider import daily_to_frame, validate_coordinates, validate_hourly_data
 
 N = 4
@@ -85,3 +89,82 @@ def test_daily_to_frame_pads_and_types():
     assert len(frame) == 2
     # missing value handled (NaN), never crashes
     assert frame["precipitation_sum"].isna().any()
+
+
+def _sample_payload() -> dict:
+    return {
+        "latitude": 7.25, "longitude": 5.2, "elevation": 300.0, "timezone": "Africa/Lagos",
+        "current": {
+            "temperature_2m": 25.0, "relative_humidity_2m": 80.0, "dew_point_2m": 22.0,
+            "apparent_temperature": 26.0, "is_day": 1, "precipitation": 0.0, "rain": 0.0,
+            "showers": 0, "snowfall": 0, "weather_code": 0, "cloud_cover": 20,
+            "surface_pressure": 1010.0, "pressure_msl": 1010.0, "wind_speed_10m": 5.0,
+            "wind_direction_10m": 200.0, "wind_gusts_10m": 8.0, "visibility": 20000.0,
+            "uv_index": 6.0, "shortwave_radiation": 800.0, "et0_fao_evapotranspiration": 5.0,
+            "vapour_pressure_deficit": 0.8, "soil_moisture_0_to_7cm": 0.25, "soil_temperature_0cm": 24.0,
+        },
+        "hourly": {
+            "time": ["2026-12-01T00:00", "2026-12-01T01:00"],
+            "temperature_2m": [25.0, 26.0], "relative_humidity_2m": [80.0, 79.0],
+            "dew_point_2m": [22.0, 22.0], "precipitation": [0.0, 0.0],
+            "precipitation_probability": [10.0, 20.0], "rain": [0.0, 0.0],
+            "wind_speed_10m": [5.0, 6.0], "wind_direction_10m": [200.0, 210.0],
+            "weather_code": [0, 0], "soil_moisture_0_to_7cm": [0.2, 0.21],
+            "showers": [0.0, 0.0], "wind_gusts_10m": [8.0, 9.0], "soil_temperature_0cm": [24.0, 24.0],
+            "shortwave_radiation": [800.0, 800.0], "et0_fao_evapotranspiration": [5.0, 5.0],
+            "vapour_pressure_deficit": [0.8, 0.8], "soil_moisture_7_to_28cm": [0.3, 0.31],
+            "soil_temperature_6cm": [25.0, 25.0],
+        },
+        "daily": {
+            "time": ["2026-12-01"], "temperature_2m_max": [30.0], "temperature_2m_min": [21.0],
+            "precipitation_sum": [0.0], "precipitation_probability_max": [10.0],
+            "wind_speed_10m_max": [5.0], "weather_code": [0], "sunrise": ["06:30"], "sunset": ["18:00"],
+            "et0_fao_evapotranspiration": [5.0], "shortwave_radiation_sum": [800.0],
+        },
+    }
+
+
+def _rate_limited_response() -> MagicMock:
+    response = MagicMock()
+    response.status_code = 429
+    response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests", response=response)
+    return response
+
+
+def test_fetch_weather_retries_on_rate_limit_then_succeeds(monkeypatch):
+    calls = {"n": 0}
+
+    def flaky_get(*args, **kwargs):
+        calls["n"] += 1
+        response = _rate_limited_response() if calls["n"] == 1 else MagicMock()
+        response.status_code = 429 if calls["n"] == 1 else 200
+        if calls["n"] == 1:
+            response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests", response=response)
+        else:
+            response.json.return_value = _sample_payload()
+        return response
+
+    monkeypatch.setattr(provider.requests, "get", flaky_get)
+    monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+
+    result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
+    assert result["status"] == "success"
+    assert calls["n"] == 2
+
+
+def test_fetch_weather_reports_unavailable_when_rate_limit_persists(monkeypatch):
+    calls = {"n": 0}
+
+    def always_limited(*args, **kwargs):
+        calls["n"] += 1
+        response = MagicMock()
+        response.status_code = 429
+        response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests", response=response)
+        return response
+
+    monkeypatch.setattr(provider.requests, "get", always_limited)
+    monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+
+    result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
+    assert result["status"] == "unavailable"
+    assert "429" in result["reason"]

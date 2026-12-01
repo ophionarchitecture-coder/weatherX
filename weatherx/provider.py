@@ -7,6 +7,7 @@ label results accordingly and never fabricate substitute values.
 
 from __future__ import annotations
 
+import time
 from datetime import datetime, timezone
 from typing import Any
 
@@ -223,7 +224,13 @@ def fetch_weather(
     }
 
     try:
-        response = requests.get(OPEN_METEO_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
+        # Retry with exponential backoff when the provider rate-limits us (HTTP 429).
+        response = None
+        for attempt in range(3):
+            response = requests.get(OPEN_METEO_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
+            if response.status_code != 429 or attempt == 2:
+                break
+            time.sleep(5 * (2 ** attempt))
         response.raise_for_status()
         payload = response.json()
 
