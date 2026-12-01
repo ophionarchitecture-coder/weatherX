@@ -5,8 +5,7 @@ from __future__ import annotations
 APP_NAME = "OPHION METEO"
 APP_VERSION = "2.0.0"
 APP_TAGLINE = (
-    "Meteorological intelligence, rainfall analysis, agricultural "
-    "decision support and weather coding."
+    "Weather intelligence, decoded for humans and professionals."
 )
 APP_FOOTER = (
     "Meteorological intelligence and agricultural decision-support "

@@ -1,5 +1,7 @@
 # OPHION METEO
 
+**Weather intelligence, decoded for humans and professionals.**
+
 **Weather intelligence prototype** built with Streamlit, powered by the free
 [Open-Meteo](https://open-meteo.com) API (no API key; internet required).
 

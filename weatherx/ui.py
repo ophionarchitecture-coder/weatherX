@@ -2498,7 +2498,7 @@ def _clock(value: Any) -> str | None:
 
 
 def render_app() -> None:
-    st.set_page_config(page_title=APP_NAME, page_icon="🌦️", layout="wide", initial_sidebar_state="expanded")
+    st.set_page_config(page_title=f"{APP_NAME} · {APP_TAGLINE}", page_icon="🌦️", layout="wide", initial_sidebar_state="expanded")
 
     # Progressive Web App: manifest + icons + service worker.
     inject_pwa()
