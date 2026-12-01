@@ -18,7 +18,8 @@ APP_FOOTER = (
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 PROVIDER_NAME = "Open-Meteo"
 REQUEST_TIMEOUT_SECONDS = 20
-CACHE_TTL_SECONDS = 600  # 10 minutes
+# Cache weather + hybrid forecasts longer to ride out provider rate limits (429).
+CACHE_TTL_SECONDS = 1800  # 30 minutes
 
 # Forecast controls.
 DEFAULT_FORECAST_DAYS = 7
