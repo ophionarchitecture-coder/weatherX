@@ -69,6 +69,10 @@ def create_daily_rainfall(hourly: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame()
 
     frame = hourly.copy()
+    if "time" not in frame.columns or "precipitation" not in frame.columns:
+        # Missing series -> degrade gracefully instead of crashing.
+        return pd.DataFrame()
+
     frame["date"] = frame["time"].dt.date
 
     aggregations: dict[str, tuple[str, str]] = {

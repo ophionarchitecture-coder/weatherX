@@ -226,6 +226,8 @@ def fetch_weather_secondary(latitude: float, longitude: float, forecast_days: in
             "daily_units": {},
             "units": {},
             "fallback": True,
+            "fallback_source": SECONDARY_SOURCE_NAME,
+            "reason": "Primary Open-Meteo unavailable; served by wttr.in fallback (hourly/daily not provided).",
         }
     except requests.RequestException as error:
         return {"status": "unavailable", "reason": f"Secondary weather source error: {error}"}

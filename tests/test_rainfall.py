@@ -24,6 +24,13 @@ def test_empty_returns_unavailable():
     assert out["total_mm"] is None
 
 
+def test_create_daily_rainfall_missing_columns_returns_empty():
+    # Frames without the expected series must degrade gracefully, not crash.
+    assert create_daily_rainfall(pd.DataFrame({"temperature_2m": [20.0]})).empty
+    assert create_daily_rainfall(pd.DataFrame()).empty
+    assert create_daily_rainfall(None).empty
+
+
 def test_totals_and_rain_hours():
     df = _hourly([0, 0.05, 0.5, 1.0, 0], prob=[0, 10, 50, 80, 0])
     out = analyze_rainfall(df, rain_threshold_mm=0.1)

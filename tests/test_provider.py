@@ -224,3 +224,5 @@ def test_fetch_weather_falls_back_to_secondary_source(monkeypatch):
     assert result["source"] == "wttr.in (open)"
     assert result["current"]["temperature_2m"] == 27.5
     assert result["hourly"].empty
+    # Fallback frames must expose the columns the UI consumes.
+    assert {"time", "precipitation", "precipitation_probability"}.issubset(set(result["hourly"].columns))

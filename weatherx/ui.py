@@ -203,10 +203,30 @@ def _cell(value: Any) -> str:
 # ====================================================================
 # Weather loading (cached)
 # ====================================================================
+# Last-known-good snapshot per (rounded lat, lon, forecast days) while live providers fail.
+_LAST_KNOWN_GOOD: dict[tuple[float, float, int], dict] = {}
+
+
 @st.cache_data(ttl=900, show_spinner=False)
 def cached_weather(lat: float, lon: float, days: int) -> dict:
-    """Open-Meteo fetch with a 15-minute cache keyed by rounded coords + days."""
-    return fetch_weather(round(lat, 2), round(lon, 2), days)
+    """Open-Meteo fetch with a 15-minute cache keyed by rounded coords + days.
+
+    Keeps a last-known-good snapshot per (rounded lat, lon, days) when the live
+    provider fails or returns incomplete data, so the UI can degrade gracefully.
+    """
+    result = fetch_weather(round(lat, 2), round(lon, 2), days)
+    key = (round(lat, 2), round(lon, 2), int(days))
+    if result.get("status") != "success" or result.get("fallback"):
+        last_good = _LAST_KNOWN_GOOD.get(key)
+        if last_good is not None:
+            snapshot = dict(last_good)
+            snapshot["fallback"] = True
+            snapshot["source"] = snapshot.get("source") or "last_known_good"
+            snapshot["reason"] = result.get("reason") or "Live provider failed; serving last known good forecast."
+            return snapshot
+    elif result.get("status") == "success":
+        _LAST_KNOWN_GOOD[key] = result
+    return result
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -2571,7 +2591,7 @@ def render_app() -> None:
             st.write(f"Status: {weather.get('status')}")
             st.write(f"Source: {weather.get('source')}")
             st.write(f"Fallback: {bool(weather.get('fallback'))}")
-            st.write(f"Reason: {weather.get('reason')}")
+            st.write(f"Reason: {weather.get('reason') or 'No error recorded'}")
             st.write(f"Retrieved: {weather.get('retrieved_at')}")
             st.write(f"Requested coordinates: {sidebar['latitude']}, {sidebar['longitude']}")
             st.caption(
