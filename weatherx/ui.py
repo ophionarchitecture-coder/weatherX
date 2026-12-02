@@ -203,23 +203,24 @@ def _cell(value: Any) -> str:
 # ====================================================================
 # Weather loading (cached)
 # ====================================================================
-@st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
+@st.cache_data(ttl=900, show_spinner=False)
 def cached_weather(lat: float, lon: float, days: int) -> dict:
-    return fetch_weather(lat, lon, days)
+    """Open-Meteo fetch with a 15-minute cache keyed by rounded coords + days."""
+    return fetch_weather(round(lat, 2), round(lon, 2), days)
 
 
-@st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
+@st.cache_data(ttl=900, show_spinner=False)
 def cached_nasa_power(lat: float, lon: float, days_back: int = 10) -> dict:
     """Recent NASA POWER agroclimatology (satellite/reanalysis, not a station)."""
     end = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y%m%d")
     return fetch_nasa_power(lat, lon, days_back=days_back, end=end)
 
 
-@st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner=False)
+@st.cache_data(ttl=900, show_spinner=False)
 def cached_hybrid(lat: float, lon: float, days: int, use_ml: bool = True) -> dict:
     """Multi-model + climatology + optional ML + live-station hybrid forecast."""
     try:
-        return build_hybrid_forecast(lat, lon, days, use_ml=use_ml)
+        return build_hybrid_forecast(round(lat, 2), round(lon, 2), days, use_ml=use_ml)
     except Exception as error:  # never break the app for an optional layer
         return {
             "status": "unavailable",
@@ -1543,6 +1544,10 @@ def render_forecast_tab(
                  width="stretch", hide_index=True)
 
     st.subheader("Hourly rainfall forecast")
+    required_cols = {"time", "precipitation", "precipitation_probability"}
+    if hourly is None or hourly.empty or not required_cols.issubset(set(hourly.columns)):
+        st.info("Hourly precipitation data is temporarily unavailable for this provider response.")
+        return
     ensemble = (hybrid or {}).get("ensemble") if hybrid else None
     figure = rainfall_outlook_figure(hourly, ensemble=ensemble, rain_threshold=rain_threshold)
     if figure is not None:
@@ -1574,6 +1579,14 @@ def render_forecast_tab(
             )
 
     st.subheader("Hourly forecast data")
+    required_all = {
+        "time", "temperature_2m", "relative_humidity_2m", "dew_point_2m",
+        "precipitation", "precipitation_probability", "wind_speed_10m",
+        "wind_gusts_10m", "wind_direction_10m", "weather_code",
+    }
+    if hourly is None or hourly.empty or not required_all.issubset(set(hourly.columns)):
+        st.info("Hourly forecast data is temporarily unavailable for this provider response.")
+        return
     display_frame = hourly[[
         "time", "temperature_2m", "relative_humidity_2m", "dew_point_2m",
         "precipitation", "precipitation_probability", "wind_speed_10m",
@@ -2548,9 +2561,24 @@ def render_app() -> None:
         st.warning("Current conditions are model estimates")
     st.caption(
         f"Provider timestamp: {current.get('time', 'Unavailable')} | "
-        f"Timezone: {weather.get('timezone', 'Unknown')} | "
+        f"Timezone: {weather.get('timezone') or 'Unknown'} | "
         f"Retrieved: {weather.get('retrieved_at')}"
     )
+
+    # Debug: provider / fallback / error detail for the current location.
+    if weather.get("status") != "success" or weather.get("fallback"):
+        with st.expander("Debug: weather provider status"):
+            st.write(f"Status: {weather.get('status')}")
+            st.write(f"Source: {weather.get('source')}")
+            st.write(f"Fallback: {bool(weather.get('fallback'))}")
+            st.write(f"Reason: {weather.get('reason')}")
+            st.write(f"Retrieved: {weather.get('retrieved_at')}")
+            st.write(f"Requested coordinates: {sidebar['latitude']}, {sidebar['longitude']}")
+            st.caption(
+                "The primary source is Open-Meteo; the secondary is wttr.in (open). "
+                "A fallback means the primary could not serve this location and current "
+                "conditions come from the secondary (hourly/daily unavailable there)."
+            )
 
     # Real-weather-app: current hero + hourly strip + daily forecast.
     hilo = None

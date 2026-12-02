@@ -214,7 +214,13 @@ def fetch_weather_secondary(latitude: float, longitude: float, forecast_days: in
                 "et0_fao_evapotranspiration_mm": "mm", "vapour_pressure_deficit_hpa": "hPa",
                 "soil_moisture_0_to_7cm_m3m3": "m³/m³", "soil_temperature_0cm_c": "°C",
             },
-            "hourly": pd.DataFrame(),
+            # Normalize the fallback frame schema: always carry the columns the UI
+            # expects, even though wttr.in only publishes current conditions.
+            "hourly": pd.DataFrame({
+                "time": pd.Series(dtype="datetime64[ns]"),
+                "precipitation": pd.Series(dtype="float64"),
+                "precipitation_probability": pd.Series(dtype="float64"),
+            }),
             "hourly_units": {},
             "daily": pd.DataFrame(),
             "daily_units": {},
