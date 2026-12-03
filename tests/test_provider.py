@@ -190,6 +190,31 @@ def test_fetch_weather_primary_success_skips_fallback(monkeypatch):
     assert calls["n"] == 1
 
 
+def test_fetch_weather_sends_comma_joined_field_params(monkeypatch):
+    captured = {}
+
+    def ok_get(url, params=None, **kwargs):
+        captured["url"] = url
+        captured["params"] = params
+        response = MagicMock()
+        response.status_code = 200
+        response.json.return_value = _sample_payload()
+        return response
+
+    monkeypatch.setattr(provider.requests, "get", ok_get)
+    monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+
+    result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
+    assert result["status"] == "success"
+    params = captured["params"]
+    # Open-Meteo expects comma-joined field lists, not repeated keys.
+    assert isinstance(params.get("current"), str)
+    assert isinstance(params.get("hourly"), str)
+    assert isinstance(params.get("daily"), str)
+    assert "," in params["current"] and "," in params["hourly"] and "," in params["daily"]
+    assert "temperature_2m" in params["current"] and "relative_humidity_2m" in params["current"]
+
+
 def test_fetch_weather_falls_back_to_ensemble_source(monkeypatch):
     calls = {"n": 0}
 

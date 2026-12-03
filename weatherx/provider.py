@@ -341,9 +341,9 @@ def fetch_weather(
     params = {
         "latitude": latitude,
         "longitude": longitude,
-        "current": CURRENT_REQUESTED,
-        "hourly": HOURLY_REQUESTED,
-        "daily": DAILY_REQUESTED,
+        "current": ",".join(CURRENT_REQUESTED),
+        "hourly": ",".join(HOURLY_REQUESTED),
+        "daily": ",".join(DAILY_REQUESTED),
         "forecast_days": int(forecast_days),
         "timezone": "auto",
         "wind_speed_unit": "kmh",
