@@ -16,6 +16,7 @@ import requests
 
 from .config import OPEN_METEO_URL, PROVIDER_NAME, REQUEST_TIMEOUT_SECONDS
 from .meteorology import safe_float
+from .rainfall import create_daily_rainfall
 
 # Hourly fields required for downstream analysis.  If the provider
 # omits one, it is created as all-NaN so callers never hit KeyError.
@@ -233,6 +234,119 @@ def fetch_weather_secondary(latitude: float, longitude: float, forecast_days: in
         return {"status": "unavailable", "reason": f"Secondary weather source error: {error}"}
 
 
+def fetch_weather_ensemble_fallback(latitude: float, longitude: float, forecast_days: int = 7) -> dict:
+    """Fallback: Open-Meteo **multi-model ensemble** (full hourly/daily series).
+
+    A more powerful open-source fallback than single-source endpoints: the
+    ensemble mean over ECMWF / GFS / ICON provides a full hourly + daily forecast.
+    Used only when the primary Open-Meteo request fails outright.
+    """
+    try:
+        from forecast_engine import data_fetcher
+
+        ensemble = data_fetcher.fetch_ensemble(
+            float(latitude), float(longitude), int(max(1, min(16, forecast_days)))
+        )
+    except Exception as error:  # pragma: no cover - defensive
+        return {"status": "unavailable", "reason": f"Ensemble fallback error: {error}"}
+    if ensemble.get("status") != "success":
+        return {
+            "status": "unavailable",
+            "reason": ensemble.get("reason") or "Ensemble fallback unavailable.",
+        }
+    mean = ensemble.get("mean")
+    if mean is None or mean.empty:
+        return {"status": "unavailable", "reason": "Ensemble fallback returned no mean frame."}
+
+    hourly = mean.unstack().reset_index()
+    for column, fill in (
+        ("precipitation", 0.0),
+        ("precipitation_probability", float("nan")),
+        ("temperature_2m", float("nan")),
+        ("relative_humidity_2m", float("nan")),
+        ("dew_point_2m", float("nan")),
+        ("surface_pressure", float("nan")),
+        ("wind_speed_10m", float("nan")),
+        ("wind_direction_10m", float("nan")),
+    ):
+        if column not in hourly.columns:
+            hourly[column] = fill
+    if "precipitation" not in hourly.columns:
+        hourly["precipitation"] = 0.0
+
+    daily = create_daily_rainfall(hourly)
+
+    first = hourly.iloc[0]
+    current = {
+        "temperature_2m": float(first["temperature_2m"]) if pd.notna(first.get("temperature_2m")) else None,
+        "relative_humidity_2m": float(first["relative_humidity_2m"]) if pd.notna(first.get("relative_humidity_2m")) else None,
+        "dew_point_2m": float(first["dew_point_2m"]) if pd.notna(first.get("dew_point_2m")) else None,
+        "apparent_temperature": None,
+        "is_day": None,
+        "precipitation": float(first["precipitation"]) if pd.notna(first.get("precipitation")) else None,
+        "rain": float(first["precipitation"]) if pd.notna(first.get("precipitation")) else None,
+        "showers": None,
+        "snowfall": None,
+        "weather_code": float(first["weather_code"]) if "weather_code" in hourly.columns and pd.notna(first.get("weather_code")) else None,
+        "cloud_cover": None,
+        "surface_pressure": float(first["surface_pressure"]) if pd.notna(first.get("surface_pressure")) else None,
+        "pressure_msl": float(first["surface_pressure"]) if pd.notna(first.get("surface_pressure")) else None,
+        "wind_speed_10m": float(first["wind_speed_10m"]) if pd.notna(first.get("wind_speed_10m")) else None,
+        "wind_direction_10m": float(first["wind_direction_10m"]) if pd.notna(first.get("wind_direction_10m")) else None,
+        "wind_gusts_10m": None,
+        "visibility": None,
+        "uv_index": None,
+        "shortwave_radiation": None,
+        "et0_fao_evapotranspiration": None,
+        "vapour_pressure_deficit": None,
+        "soil_moisture_0_to_7cm": None,
+        "soil_temperature_0cm": None,
+    }
+
+    return {
+        "status": "success",
+        "source": "Open-Meteo ensemble (fallback)",
+        "data_type": "model_estimate",
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "requested_latitude": latitude,
+        "requested_longitude": longitude,
+        "latitude": latitude,
+        "longitude": longitude,
+        "elevation_m": None,
+        "timezone": None,
+        "timezone_abbreviation": None,
+        "utc_offset_seconds": None,
+        "generationtime_ms": None,
+        "current": current,
+        "current_units": {
+            "temperature_C": "°C", "relative_humidity_%": "%", "dew_point_C": "°C",
+            "apparent_temperature_C": "°C", "is_day": "", "precipitation_mm": "mm",
+            "rain_mm": "mm", "showers_mm": "mm", "snowfall_cm": "cm", "weather_code": "",
+            "cloud_cover_%": "%", "surface_pressure_mb": "mb", "pressure_msl_mb": "mb",
+            "wind_speed_kmh": "km/h", "wind_direction_": "°", "wind_gusts_kmh": "km/h",
+            "visibility_m": "m", "uv_index": "", "shortwave_radiation_wm2": "W/m²",
+            "et0_fao_evapotranspiration_mm": "mm", "vapour_pressure_deficit_hpa": "hPa",
+            "soil_moisture_0_to_7cm_m3m3": "m³/m³", "soil_temperature_0cm_c": "°C",
+        },
+        "hourly": hourly,
+        "hourly_units": {},
+        "daily": daily,
+        "daily_units": {},
+        "units": {},
+        "fallback": True,
+        "fallback_source": "Open-Meteo ensemble (fallback)",
+        "reason": "Primary Open-Meteo unavailable; served by Open-Meteo multi-model ensemble fallback.",
+    }
+
+
+def _num_or(value) -> float | None:
+    """Numeric coercion that returns None for NaN / non-numeric values."""
+    number = safe_float(value)
+    if number is None:
+        return None
+    return number
+
+
 def validate_coordinates(latitude: float, longitude: float) -> None:
     """Raise ValueError for out-of-range coordinates."""
     if not -90 <= latitude <= 90:
@@ -403,10 +517,19 @@ def fetch_weather(
     except (ValueError, KeyError, TypeError) as error:
         failure_reason = f"Weather data could not be processed: {error}"
 
-    # ---- Fallback: secondary open-source source (wttr.in) ----
-    fallback_result = fetch_weather_secondary(latitude, longitude, forecast_days)
-    if fallback_result.get("status") == "success":
-        fallback_result["fallback"] = True
-        return fallback_result
+    # ---- Fallback chain: multi-model ensemble (full series) → wttr.in (current only) ----
+    ensemble_fallback = fetch_weather_ensemble_fallback(latitude, longitude, forecast_days)
+    if ensemble_fallback.get("status") == "success":
+        ensemble_fallback["fallback"] = True
+        ensemble_fallback["fallback_source"] = ensemble_fallback.get("source")
+        ensemble_fallback["reason"] = "Primary Open-Meteo unavailable; served by Open-Meteo multi-model ensemble fallback."
+        return ensemble_fallback
+
+    wttr_fallback = fetch_weather_secondary(latitude, longitude, forecast_days)
+    if wttr_fallback.get("status") == "success":
+        wttr_fallback["fallback"] = True
+        wttr_fallback["fallback_source"] = wttr_fallback.get("source")
+        wttr_fallback["reason"] = "Primary Open-Meteo unavailable; served by wttr.in fallback (hourly/daily not provided)."
+        return wttr_fallback
 
     return {"status": "unavailable", "reason": failure_reason or "Weather provider unavailable."}

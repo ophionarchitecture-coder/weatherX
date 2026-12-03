@@ -226,3 +226,48 @@ def test_fetch_weather_falls_back_to_secondary_source(monkeypatch):
     assert result["hourly"].empty
     # Fallback frames must expose the columns the UI consumes.
     assert {"time", "precipitation", "precipitation_probability"}.issubset(set(result["hourly"].columns))
+
+
+def test_fetch_weather_falls_back_to_ensemble_source(monkeypatch):
+    calls = {"n": 0}
+
+    def fake_get(*args, **kwargs):
+        calls["n"] += 1
+        response = MagicMock()
+        response.status_code = 429
+        response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests", response=response)
+        return response
+
+    monkeypatch.setattr(provider.requests, "get", fake_get)
+    monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+
+    def fake_ensemble(latitude, longitude, forecast_days=7):
+        series = pd.Series(
+            [25.0, 26.0, 0.0, 1.0],
+            index=pd.MultiIndex.from_arrays(
+                [
+                    pd.DatetimeIndex(["2026-12-01", "2026-12-01", "2026-12-02", "2026-12-02"]),
+                    pd.Index(["temperature_2m", "precipitation", "temperature_2m", "precipitation"]),
+                ],
+                names=["time", "variable"],
+            ),
+        )
+        return {
+            "status": "success",
+            "mean": series,
+            "std": None,
+            "low": None,
+            "high": None,
+            "agreement": {"models_used": ["ecmwf_ifs025"], "n_models": 1},
+        }
+
+    monkeypatch.setattr("forecast_engine.data_fetcher.fetch_ensemble", fake_ensemble)
+
+    result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
+    assert result["status"] == "success"
+    assert result.get("fallback") is True
+    assert result.get("fallback_source") == "Open-Meteo ensemble (fallback)"
+    assert "time" in result["hourly"].columns
+    assert "precipitation" in result["hourly"].columns
+    assert not result["hourly"].empty
+    assert {"time", "precipitation", "precipitation_probability"}.issubset(set(result["hourly"].columns))
