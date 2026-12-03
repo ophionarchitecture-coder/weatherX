@@ -2595,9 +2595,10 @@ def render_app() -> None:
             st.write(f"Retrieved: {weather.get('retrieved_at')}")
             st.write(f"Requested coordinates: {sidebar['latitude']}, {sidebar['longitude']}")
             st.caption(
-                "The primary source is Open-Meteo; the secondary is wttr.in (open). "
+                "The primary source is Open-Meteo; the fallback is the Open-Meteo "
+                "multi-model ensemble (full hourly/daily series). "
                 "A fallback means the primary could not serve this location and current "
-                "conditions come from the secondary (hourly/daily unavailable there)."
+                "conditions come from the ensemble (full series available there)."
             )
 
     # Real-weather-app: current hero + hourly strip + daily forecast.

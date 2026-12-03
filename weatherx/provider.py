@@ -126,113 +126,6 @@ class _ProviderFailure(Exception):
         self.reason = reason
 
 
-SECONDARY_SOURCE_NAME = "wttr.in (open)"
-SECONDARY_WEATHER_URL = "https://wttr.in"
-
-
-def fetch_weather_secondary(latitude: float, longitude: float, forecast_days: int = 7) -> dict:
-    """Fallback open-source current-conditions source: wttr.in (no API key).
-
-    Used only when the primary Open-Meteo request fails outright (timeout / HTTP
-    error / rate limit).  wttr.in publishes current conditions only, so the hourly
-    and daily frames are returned empty; the UI degrades gracefully ("No hourly
-    data.") and the OPHION hybrid layer can still supply a full multi-model forecast.
-    """
-    try:
-        response = requests.get(
-            f"{SECONDARY_WEATHER_URL}/{float(latitude)}:{float(longitude)}",
-            params={"format": "j1"},
-            timeout=REQUEST_TIMEOUT_SECONDS,
-        )
-        if response.status_code != 200:
-            return {
-                "status": "unavailable",
-                "reason": f"Secondary weather source HTTP error: {response.status_code}",
-            }
-        payload = response.json()
-        conditions = (payload or {}).get("current_condition") or []
-        if not conditions:
-            return {
-                "status": "unavailable",
-                "reason": "Secondary weather source returned no current conditions.",
-            }
-        current_raw = conditions[0]
-
-        def _pick(source: dict, *keys: str) -> float | None:
-            for key in keys:
-                value = safe_float(source.get(key))
-                if value is not None:
-                    return value
-            return None
-
-        current = {
-            "temperature_2m": _pick(current_raw, "temp_C", "temp_c"),
-            "relative_humidity_2m": _pick(current_raw, "humidity"),
-            "dew_point_2m": _pick(current_raw, "dewpoint"),
-            "apparent_temperature": None,
-            "is_day": _pick(current_raw, "isday"),
-            "precipitation": _pick(current_raw, "precipMm", "precip_mm"),
-            "rain": _pick(current_raw, "precipMm", "precip_mm"),
-            "showers": None,
-            "snowfall": None,
-            "weather_code": _pick(current_raw, "weathercode"),
-            "cloud_cover": _pick(current_raw, "cloudCover"),
-            "surface_pressure": _pick(current_raw, "pressureMb", "pressure_mb"),
-            "pressure_msl": _pick(current_raw, "pressureMb", "pressure_mb"),
-            "wind_speed_10m": _pick(current_raw, "windspeedKm"),
-            "wind_direction_10m": _pick(current_raw, "winddir"),
-            "wind_gusts_10m": None,
-            "visibility": None,
-            "uv_index": None,
-            "shortwave_radiation": None,
-            "et0_fao_evapotranspiration": None,
-            "vapour_pressure_deficit": None,
-            "soil_moisture_0_to_7cm": None,
-            "soil_temperature_0cm": None,
-        }
-        return {
-            "status": "success",
-            "source": SECONDARY_SOURCE_NAME,
-            "data_type": "model_estimate",
-            "retrieved_at": datetime.now(timezone.utc).isoformat(),
-            "requested_latitude": latitude,
-            "requested_longitude": longitude,
-            "latitude": latitude,
-            "longitude": longitude,
-            "elevation_m": None,
-            "timezone": None,
-            "timezone_abbreviation": None,
-            "utc_offset_seconds": None,
-            "generationtime_ms": None,
-            "current": current,
-            "current_units": {
-                "temperature_C": "°C", "relative_humidity_%": "%", "dew_point_C": "°C",
-                "apparent_temperature_C": "°C", "is_day": "", "precipitation_mm": "mm",
-                "rain_mm": "mm", "showers_mm": "mm", "snowfall_cm": "cm", "weather_code": "",
-                "cloud_cover_%": "%", "surface_pressure_mb": "mb", "pressure_msl_mb": "mb",
-                "wind_speed_kmh": "km/h", "wind_direction_": "°", "wind_gusts_kmh": "km/h",
-                "visibility_m": "m", "uv_index": "", "shortwave_radiation_wm2": "W/m²",
-                "et0_fao_evapotranspiration_mm": "mm", "vapour_pressure_deficit_hpa": "hPa",
-                "soil_moisture_0_to_7cm_m3m3": "m³/m³", "soil_temperature_0cm_c": "°C",
-            },
-            # Normalize the fallback frame schema: always carry the columns the UI
-            # expects, even though wttr.in only publishes current conditions.
-            "hourly": pd.DataFrame({
-                "time": pd.Series(dtype="datetime64[ns]"),
-                "precipitation": pd.Series(dtype="float64"),
-                "precipitation_probability": pd.Series(dtype="float64"),
-            }),
-            "hourly_units": {},
-            "daily": pd.DataFrame(),
-            "daily_units": {},
-            "units": {},
-            "fallback": True,
-            "fallback_source": SECONDARY_SOURCE_NAME,
-            "reason": "Primary Open-Meteo unavailable; served by wttr.in fallback (hourly/daily not provided).",
-        }
-    except requests.RequestException as error:
-        return {"status": "unavailable", "reason": f"Secondary weather source error: {error}"}
-
 
 def fetch_weather_ensemble_fallback(latitude: float, longitude: float, forecast_days: int = 7) -> dict:
     """Fallback: Open-Meteo **multi-model ensemble** (full hourly/daily series).
@@ -439,10 +332,9 @@ def fetch_weather(
     network/HTTP/parse problems, and never invents substitute data.
 
     If the primary Open-Meteo request fails (timeout / HTTP error / rate
-    limit), falls back to the secondary open-source source
-    (:func:`fetch_weather_secondary`, wttr.in) for current conditions; the
-    returned payload then carries ``fallback: True`` and empty hourly/daily
-    frames.
+    limit), falls back to the Open-Meteo **multi-model ensemble**
+    (:func:`fetch_weather_ensemble_fallback`) for a full hourly/daily series;
+    the returned payload then carries ``fallback: True``.
     """
     validate_coordinates(latitude, longitude)
 
@@ -517,19 +409,12 @@ def fetch_weather(
     except (ValueError, KeyError, TypeError) as error:
         failure_reason = f"Weather data could not be processed: {error}"
 
-    # ---- Fallback chain: multi-model ensemble (full series) → wttr.in (current only) ----
+    # ---- Fallback chain: Open-Meteo multi-model ensemble (full series) -> unavailable ----
     ensemble_fallback = fetch_weather_ensemble_fallback(latitude, longitude, forecast_days)
     if ensemble_fallback.get("status") == "success":
         ensemble_fallback["fallback"] = True
         ensemble_fallback["fallback_source"] = ensemble_fallback.get("source")
         ensemble_fallback["reason"] = "Primary Open-Meteo unavailable; served by Open-Meteo multi-model ensemble fallback."
         return ensemble_fallback
-
-    wttr_fallback = fetch_weather_secondary(latitude, longitude, forecast_days)
-    if wttr_fallback.get("status") == "success":
-        wttr_fallback["fallback"] = True
-        wttr_fallback["fallback_source"] = wttr_fallback.get("source")
-        wttr_fallback["reason"] = "Primary Open-Meteo unavailable; served by wttr.in fallback (hourly/daily not provided)."
-        return wttr_fallback
 
     return {"status": "unavailable", "reason": failure_reason or "Weather provider unavailable."}

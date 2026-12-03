@@ -190,44 +190,6 @@ def test_fetch_weather_primary_success_skips_fallback(monkeypatch):
     assert calls["n"] == 1
 
 
-def test_fetch_weather_falls_back_to_secondary_source(monkeypatch):
-    calls = {"n": 0}
-
-    def fake_get(*args, **kwargs):
-        calls["n"] += 1
-        if calls["n"] <= 3:
-            response = MagicMock()
-            response.status_code = 429
-            response.raise_for_status.side_effect = requests.HTTPError(
-                "429 Too Many Requests", response=response
-            )
-            return response
-        response = MagicMock()
-        response.status_code = 200
-        response.json.return_value = {
-            "current_condition": [
-                {
-                    "temp_C": 27.5, "humidity": 70, "weathercode": 2, "windspeedKm": 12,
-                    "winddir": 180, "cloudCover": 40, "pressureMb": 1012, "dewpoint": 18,
-                    "isday": 1, "precipMm": 0.0,
-                }
-            ]
-        }
-        return response
-
-    monkeypatch.setattr(provider.requests, "get", fake_get)
-    monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
-
-    result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
-    assert result["status"] == "success"
-    assert result.get("fallback") is True
-    assert result["source"] == "wttr.in (open)"
-    assert result["current"]["temperature_2m"] == 27.5
-    assert result["hourly"].empty
-    # Fallback frames must expose the columns the UI consumes.
-    assert {"time", "precipitation", "precipitation_probability"}.issubset(set(result["hourly"].columns))
-
-
 def test_fetch_weather_falls_back_to_ensemble_source(monkeypatch):
     calls = {"n": 0}
 
