@@ -1567,6 +1567,11 @@ def render_live_station_card(
             f"{model_temp - station_temp:+.1f} °C. "
             "Different locations and representativeness explain most of the gap."
         )
+        if observation.get("stale"):
+            st.caption(
+                "⚠️ This station report is older than 3 hours, so the comparison is "
+                "historical rather than a current-condition check."
+            )
 
     clouds = ", ".join(
         layer.get("repr") or "" for layer in observation.get("clouds") or [] if layer.get("repr")
