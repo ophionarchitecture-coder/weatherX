@@ -56,6 +56,8 @@ from .meteorology import (
     safe_float,
     wind_arrow,
 )
+from .avwx_obs import fetch_live_observation, observation_summary
+from .meto_calc import comfort_indices
 from .generate import generate_metar_for_location, generate_synop_for_location
 from .icons import compass_arrow, weather_icon
 from .geo import geolocate, ip_based_location
@@ -200,6 +202,12 @@ def _cell(value: Any) -> str:
     return str(value)
 
 
+def _fmt_or_dash(value: Any, ndigits: int = 1) -> str:
+    """Numeric string or an em dash for missing values (for station tables)."""
+    number = safe_float(value)
+    return "—" if number is None else f"{number:.{ndigits}f}"
+
+
 # ====================================================================
 # Weather loading (cached)
 # ====================================================================
@@ -248,6 +256,37 @@ def cached_hybrid(lat: float, lon: float, days: int, use_ml: bool = True) -> dic
             "hybrid": pd.DataFrame(),
             "provenance": {"badge": "Unavailable", "layers": []},
             "scoreboard": {"status": "insufficient", "n": 0},
+        }
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def cached_live_observation(lat: float, lon: float) -> dict:
+    """Nearest live airport METAR/TAF via avwx, cached for 15 minutes."""
+    try:
+        return fetch_live_observation(round(lat, 2), round(lon, 2))
+    except Exception as error:  # optional layer: never break the page
+        return {
+            "status": "unavailable",
+            "reason": f"Live observation error: {error}",
+            "station": None,
+            "observation": None,
+            "taf": None,
+        }
+
+
+def safe_live_observation(lat: float | None, lon: float | None) -> dict | None:
+    """Cache-wrapped live observation that never raises and tolerates no coords."""
+    if lat is None or lon is None:
+        return None
+    try:
+        return cached_live_observation(float(lat), float(lon))
+    except Exception as error:  # pragma: no cover - defensive
+        return {
+            "status": "unavailable",
+            "reason": f"{type(error).__name__}: {error}",
+            "station": None,
+            "observation": None,
+            "taf": None,
         }
 
 
@@ -1451,6 +1490,134 @@ def render_history_card(hybrid: dict | None, daily_frame: pd.DataFrame) -> None:
             st.dataframe(pd.DataFrame(history), width="stretch", hide_index=True)
 
 
+# --------------------------------------------------------------------
+# Live station + MetPy comfort helpers (shared by several views)
+# --------------------------------------------------------------------
+_COMFORT_LABELS: list[tuple[str, str, str]] = [
+    ("dew_point_c", "Dew point", "°C"),
+    ("wet_bulb_c", "Wet-bulb temperature", "°C"),
+    ("heat_index_c", "Heat index (NOAA)", "°C"),
+    ("apparent_temperature_c", "Apparent temperature (feels-like)", "°C"),
+    ("wind_chill_c", "Wind chill", "°C"),
+    ("mixing_ratio_g_per_kg", "Mixing ratio w", "g kg⁻¹"),
+    ("vapor_pressure_hpa", "Vapour pressure e", "hPa"),
+    ("vapor_pressure_deficit_hpa", "Vapour pressure deficit", "hPa"),
+]
+
+
+def _comfort_table(values: dict, caption: str) -> None:
+    """Render a MetPy-derived comfort/index table (skips missing values)."""
+    rows = [
+        {"Quantity": label, "Value": _fmt(values.get(key), 2), "Unit": unit}
+        for key, label, unit in _COMFORT_LABELS
+        if values.get(key) is not None
+    ]
+    if not rows:
+        st.caption("Comfort indices could not be computed from the available values.")
+        return
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+    st.caption(caption)
+
+
+def render_live_station_card(
+    result: dict | None,
+    current: dict | None = None,
+    *,
+    include_taf: bool = False,
+) -> None:
+    """Show the nearest airport METAR (optionally TAF) without ever crashing.
+
+    ``result`` is whatever :func:`weatherx.avwx_obs.fetch_live_observation`
+    returned (or ``None``).  Unavailable states are explained in plain language
+    instead of leaking a bare "Unavailable".
+    """
+    if not result:
+        st.caption(
+            "Live airport observation unavailable for these coordinates. "
+            "Model-estimate values are still shown and labelled as estimates."
+        )
+        return
+    if result.get("status") != "success":
+        reason = result.get("reason") or "upstream station service did not respond"
+        st.info(
+            f"Live airport observation is not available right now ({reason}). "
+            "Model-estimate values remain in use; nothing here is a station reading."
+        )
+        return
+
+    station = result.get("station") or {}
+    observation = result.get("observation") or {}
+    st.caption("🛰️ " + observation_summary(result))
+
+    cols = st.columns(4)
+    with cols[0]:
+        st.metric("Station temperature", _fmt_or_dash(observation.get("temperature_c"), 1), "°C")
+    with cols[1]:
+        st.metric("Station dew point", _fmt_or_dash(observation.get("dewpoint_c"), 1), "°C")
+    with cols[2]:
+        st.metric("Station wind", _fmt_or_dash(observation.get("wind_speed_kmh"), 1), "km/h")
+    with cols[3]:
+        st.metric("Flight rules", observation.get("flight_rules") or "—")
+
+    model_temp = safe_float((current or {}).get("temperature_2m"))
+    station_temp = safe_float(observation.get("temperature_c"))
+    if model_temp is not None and station_temp is not None:
+        st.caption(
+            f"Model estimate minus station reading at nearest airport: "
+            f"{model_temp - station_temp:+.1f} °C. "
+            "Different locations and representativeness explain most of the gap."
+        )
+
+    clouds = ", ".join(
+        layer.get("repr") or "" for layer in observation.get("clouds") or [] if layer.get("repr")
+    )
+    details = [
+        f"Observed {observation.get('observed_at') or 'time not reported'}",
+        f"{observation.get('observed_age_minutes', '–')} min old",
+        f"pressure {_fmt_or_dash(observation.get('pressure_hpa'), 0)} hPa",
+        f"visibility {_fmt_or_dash(observation.get('visibility_km'), 1)} km",
+    ]
+    if clouds:
+        details.append(f"clouds {clouds}")
+    if observation.get("stale"):
+        details.append("⚠️ stale report")
+    st.caption(" · ".join(details))
+    st.caption(
+        f"Raw METAR: `{observation.get('raw') or 'not returned'}` · "
+        f"Source: {result.get('source')} · station {station.get('icao') or station.get('name') or 'unknown'}"
+    )
+
+    if include_taf:
+        taf = result.get("taf")
+        if not taf:
+            st.caption("No TAF is currently available for this station (many regional airports do not issue one).")
+        else:
+            with st.expander("TAF — terminal aerodrome forecast"):
+                st.caption(
+                    f"Valid {taf.get('valid_from') or '?'} → {taf.get('valid_to') or '?'} · "
+                    f"issued {taf.get('issued_at') or '?'}"
+                )
+                if taf.get("raw"):
+                    st.caption(f"Raw TAF: `{taf['raw']}`")
+                periods = taf.get("periods") or []
+                if periods:
+                    frame = pd.DataFrame([
+                        {
+                            "Period": period.get("type") or "base",
+                            "From": period.get("start"),
+                            "To": period.get("end"),
+                            "Wind (km/h)": _fmt_or_dash(period.get("wind_speed_kmh"), 0),
+                            "Visibility (km)": _fmt_or_dash(period.get("visibility_km"), 1),
+                            "Flight rules": period.get("flight_rules") or "—",
+                            "Conditions": ", ".join(period.get("conditions") or []),
+                        }
+                        for period in periods
+                    ])
+                    st.dataframe(frame, width="stretch", hide_index=True)
+                else:
+                    st.caption("The TAF was decoded but contained no usable forecast periods.")
+
+
 def render_everyday_tab(
     current: dict,
     daily_frame: pd.DataFrame,
@@ -1458,6 +1625,8 @@ def render_everyday_tab(
     hourly: pd.DataFrame | None = None,
     hybrid: dict | None = None,
     rain_threshold: float = 0.1,
+    latitude: float | None = None,
+    longitude: float | None = None,
 ) -> None:
     st.header("Everyday Weather Report")
 
@@ -1482,6 +1651,12 @@ def render_everyday_tab(
         st.write(" ".join(summary_parts))
 
     st.caption(MODEL_ESTIMATE_NOTE)
+
+    # Nearest live airport observation (real METAR) alongside the model estimate.
+    live = safe_live_observation(latitude, longitude)
+    if live is not None:
+        st.subheader("🛩️ Nearest airport observation (live METAR)")
+        render_live_station_card(live, current)
 
     if hourly is not None and not hourly.empty:
         render_metric_pills(current, hourly)
@@ -1774,10 +1949,25 @@ def _render_model_comparison(hybrid: dict | None, weather: dict, current: dict) 
                 + ". The correction decays as exp(−h/3) over the next 6 hours."
             )
     else:
-        st.info(
-            "No live METAR station within 10° of this point. The hybrid falls back to the "
-            "multi-model ensemble without station nudging — provenance says so."
-        )
+        fallback = safe_live_observation(hybrid.get("latitude"), hybrid.get("longitude"))
+        if fallback and fallback.get("status") == "success":
+            st.info(
+                "The hybrid pipeline could not use a live METAR for residual nudging on this run, "
+                "but a direct avwx station observation is available for diagnostics. "
+                "It is shown for comparison only; no residual nudging was applied."
+            )
+            render_live_station_card(fallback, current)
+        else:
+            reason = None
+            if isinstance(metar, dict):
+                reason = metar.get("reason")
+            if not reason and fallback:
+                reason = fallback.get("reason")
+            detail = f" Upstream message: {reason}." if reason else ""
+            st.info(
+                "No live METAR station was reachable for this point, so the hybrid falls back to the "
+                f"multi-model ensemble without station nudging — provenance says so.{detail}"
+            )
 
     # ---- Verification scoreboard ----
     st.markdown("**Verification scoreboard**")
@@ -1839,18 +2029,27 @@ def render_meteorologist_tab(
     hourly: pd.DataFrame,
     weather: dict,
     hybrid: dict | None = None,
+    latitude: float | None = None,
+    longitude: float | None = None,
 ) -> None:
     st.write(
         "Inspect model-derived atmospheric parameters, study derived thermodynamics "
         "and wind conventions, and prepare a limited SYNOP core sequence from "
         "manually entered station observations."
     )
+    if latitude is None:
+        latitude = weather.get("requested_latitude") or weather.get("latitude")
+    if longitude is None:
+        longitude = weather.get("requested_longitude") or weather.get("longitude")
     with st.expander("📖 How to read this tab (and what's honest vs. derived)"):
         st.markdown(
             """
 - **Raw values** come from **Open-Meteo (model estimates)**, *not* automatic station observations.
 - **Derived** values (e_s, e_a, VPD, mixing ratio, q, T_v, ρ, …) are **computed locally** from
   those model values for study; they are not independent observations. Formulas + units are shown.
+- **MetPy comfort indices** (dew point, wet-bulb, heat index, feels-like, wind chill) are also
+  computed locally; the **nearest-airport METAR/TAF** (avwx) is a *real observation* and is
+  labelled separately from every model-derived number.
 - **Wind direction** is *where wind blows FROM* (meteorological convention); arrow points where it goes TO.
 - **Pressure:** *surface* = station elevation; *MSL/QNH* = reduced to sea level.
 - **SYNOP** output is a **partial FM-12 core sequence**, not an operational report.
@@ -1917,6 +2116,46 @@ def render_meteorologist_tab(
         pd.DataFrame([{"Quantity": name, "Value": _fmt(val, 3), "Definition / units": note} for name, val, note in rows]),
         width="stretch", hide_index=True,
     )
+
+    # ---- MetPy comfort / heat-stress indices ----------------------
+    st.subheader("Comfort & heat-stress indices (MetPy)")
+    st.caption(
+        "Computed locally with **MetPy** from the model's temperature, relative humidity, "
+        "wind speed and pressure. Diagnostic indices only — they are derived from model "
+        "estimates, not measured at a station."
+    )
+    model_wind = safe_float(current.get("wind_speed_10m"))
+    model_comfort = comfort_indices(temp, rh, model_wind, pressure)
+    _comfort_table(
+        model_comfort,
+        "MetPy engines: dew point from RH, wet-bulb from p/T/Td, heat index, apparent "
+        "temperature and wind chill. Pure-math fallbacks are used only if MetPy is "
+        "unavailable or returns an implausible value.",
+    )
+
+    # ---- Nearest live station (real observation) ------------------
+    st.subheader("🛩️ Nearest live station (METAR / TAF)")
+    st.caption(
+        "Real airport observations near the selected coordinates, decoded with avwx. "
+        "They complement the model estimate; differences come from location and "
+        "representativeness, not from a bug in either source."
+    )
+    live = safe_live_observation(latitude, longitude)
+    render_live_station_card(live, current, include_taf=True)
+    if live and live.get("status") == "success":
+        observation = live.get("observation") or {}
+        station_comfort = comfort_indices(
+            observation.get("temperature_c"),
+            observation.get("relative_humidity_pct"),
+            observation.get("wind_speed_kmh"),
+            observation.get("pressure_hpa"),
+        )
+        st.markdown("**Station-derived comfort indices (MetPy)**")
+        _comfort_table(
+            station_comfort,
+            "Derived from the airport METAR (not the model). Useful for a reality check "
+            "against the model-based table above.",
+        )
 
     # ---- Convective & synoptic diagnostics ------------------------
     st.subheader("Convective & synoptic diagnostics")
@@ -2357,6 +2596,40 @@ def _render_provenance(weather: dict, current: dict) -> None:
         "satellite estimates and numerical weather forecasts."
     )
 
+    # Debug: optional avwx live-station layer (never fatal).
+    with st.expander("Debug: live station observation (avwx)"):
+        lat = weather.get("requested_latitude", weather.get("latitude"))
+        lon = weather.get("requested_longitude", weather.get("longitude"))
+        live = safe_live_observation(lat, lon)
+        if live is None:
+            st.caption("No coordinates available for a station lookup.")
+        else:
+            st.write(f"Status: {live.get('status')}")
+            st.write(f"Source: {live.get('source') or 'avwx (aviationweather.gov)'}")
+            st.write(f"Reason: {live.get('reason') or 'No error recorded'}")
+            st.write(f"Fetched at: {live.get('fetched_at') or '—'}")
+            cache = live.get("cache") or {}
+            if cache:
+                st.write(
+                    f"Cache: hit={cache.get('hit')} · age {cache.get('age_seconds')} s · "
+                    f"ttl {cache.get('ttl_seconds')} s"
+                )
+            station = live.get("station") or {}
+            if station:
+                st.write(
+                    f"Station: {station.get('icao') or '—'} ({station.get('name') or '—'}), "
+                    f"{station.get('distance_km')} km away"
+                )
+            observation = live.get("observation") or {}
+            if observation:
+                st.write(f"Observed at: {observation.get('observed_at') or '—'}")
+                st.write(f"Raw METAR: {observation.get('raw') or 'not returned'}")
+            st.write(f"TAF available: {bool(live.get('taf'))}")
+        st.caption(
+            "This layer is optional: when avwx or the upstream station service is "
+            "unavailable the app keeps the model estimate and explains the gap."
+        )
+
 
 def _render_trust_panel() -> None:
     """Why this app is trustworthy — honesty, accuracy, provenance, privacy."""
@@ -2365,7 +2638,8 @@ def _render_trust_panel() -> None:
             f"""
 - **Nothing is fabricated.** On provider failure it shows an error and stops — no invented weather.
 - **Model vs observation.** Open-Meteo = **model estimate**; **NASA POWER** = satellite/reanalysis;
-  **real station obs** only via **OGIMET (WMO SYNOP)** / **NWS (METAR)**. Apparent ≠ measured;
+  **real station obs** only via **OGIMET (WMO SYNOP)** / **aviationweather.gov METAR, decoded with avwx**
+  (nearest airport, with TAF where available). Apparent ≠ measured;
   modelled soil moisture ≠ sensor; atmospheric RH ≠ soil moisture.
 - **Provenance shown:** source, classification, model-grid vs requested point, elevation, timezone +
   UTC offset, units, timestamps, retrieval time, **app v{APP_VERSION}**.
@@ -2387,6 +2661,8 @@ def render_meteorology_workspace(
     rain_threshold: float,
     daily_rain: pd.DataFrame,
     hybrid: dict | None = None,
+    latitude: float | None = None,
+    longitude: float | None = None,
 ) -> None:
     """One workspace for forecast intelligence, analysis and reference."""
     st.header("🔬 Forecast & Meteorology Workspace")
@@ -2402,7 +2678,10 @@ def render_meteorology_workspace(
     with forecast_tab:
         render_forecast_tab(hourly, rain_analysis, rain_threshold, daily_rain, hybrid=hybrid)
     with analysis_tab:
-        render_meteorologist_tab(current, hourly, weather, hybrid=hybrid)
+        render_meteorologist_tab(
+            current, hourly, weather, hybrid=hybrid,
+            latitude=latitude, longitude=longitude,
+        )
     with reference_tab:
         render_reference_tab()
 
@@ -2649,11 +2928,13 @@ def render_app() -> None:
         render_everyday_tab(
             current, daily_frame, sidebar["selected_location"],
             hourly=hourly, hybrid=hybrid, rain_threshold=sidebar["rain_threshold"],
+            latitude=sidebar["latitude"], longitude=sidebar["longitude"],
         )
     with meteo_tab:
         render_meteorology_workspace(
             current, hourly, weather, rain_analysis,
             sidebar["rain_threshold"], daily_rain, hybrid=hybrid,
+            latitude=sidebar["latitude"], longitude=sidebar["longitude"],
         )
     with map3d_tab:
         render_3d_map_tab(

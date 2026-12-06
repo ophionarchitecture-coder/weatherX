@@ -61,6 +61,30 @@ def _empty(reason: str) -> dict:
     }
 
 
+def _metar_failed(metar: dict | None) -> bool:
+    return not metar or metar.get("status") != "success"
+
+
+def _avwx_metar_fallback(latitude: float, longitude: float) -> dict | None:
+    """Last-resort METAR for residual nudging, decoded by avwx.
+
+    The primary fetcher uses aviationweather.gov's bbox endpoint; avwx resolves
+    the nearest *reporting* station and fetches by ICAO.  When one endpoint is
+    rate-limited the other can still succeed.  Any failure returns ``None`` so
+    the hybrid simply proceeds without station nudging.
+    """
+    try:
+        from weatherx.avwx_obs import fetch_live_observation, observation_as_metar
+    except Exception:
+        return None
+    try:
+        result = fetch_live_observation(latitude, longitude)
+        metar = observation_as_metar(result)
+    except Exception:
+        return None
+    return metar if metar.get("status") == "success" else None
+
+
 def _base_frame(
     ensemble: dict | None, base_hourly: pd.DataFrame | None
 ) -> pd.DataFrame:
@@ -179,6 +203,8 @@ def build_hybrid_forecast(
     ensemble = data_fetcher.fetch_ensemble(latitude, longitude, forecast_days) if use_network else None
     climatology = data_fetcher.fetch_climatology(latitude, longitude) if use_network else None
     metar = data_fetcher.fetch_nearest_metar(latitude, longitude) if use_network else None
+    if use_network and _metar_failed(metar):
+        metar = _avwx_metar_fallback(latitude, longitude) or metar
     convective = data_fetcher.fetch_convective(latitude, longitude, min(3, forecast_days)) if use_network else None
 
     base = _base_frame(ensemble, base_hourly)

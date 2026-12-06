@@ -58,6 +58,11 @@ intelligence platform**:
 - **Meteorologist layer** (clean, high-density, no humour):
   - **Convective & synoptic diagnostics**: CAPE, CIN, lifted index, boundary-layer
     height, wet-bulb temperature, 850/500 hPa temperature + wind, 500 hPa geopotential.
+  - **MetPy comfort indices**: dew point, wet-bulb, heat index, apparent temperature,
+    wind chill, mixing ratio, vapour pressure and VPD — computed locally with
+    **MetPy** and clearly separated from model inputs.
+  - **Nearest live station (METAR / TAF)**: real airport observations decoded with
+    **avwx**, with cache/status diagnostics and graceful "unavailable" messaging.
   - **Model comparison & verification**: **OPHION Hybrid Corrected** vs
     **ECMWF IFS / NOAA GFS / DWD ICON** ensemble series, ensemble spread band, live
     nearest-station (METAR) comparison, rolling **MAE/RMSE verification scoreboard**.
@@ -70,7 +75,9 @@ intelligence platform**:
     `Ridge` fallback; cached per location in `data/models/`, trained on archived
     model-vs-truth pairs cached in `data/cache/`).
   - **Real-time residual nudging** from the nearest live METAR
-    (`residual * exp(-h/3)`, bounded ±8 K, applied over the next 6 hours).
+    (`residual * exp(-h/3)`, bounded ±8 K, applied over the next 6 hours). If the
+    primary station feed fails, an **avwx**-decoded METAR for the nearest reporting
+    airport is used as a last-resort fallback.
   - **Provenance badge** reflecting what actually contributed:
     `Live Station Nudged · Multi-Model`, `Live Station Nudged · ML-Calibrated`,
     `ML-Calibrated · Multi-Model`, `Multi-Model Ensemble`, `Single-Model Baseline`.
@@ -182,7 +189,9 @@ remains a **model estimate**. See `weatherx/geo.py` + `weatherx/geo_component/`.
 ## Weather & farming data APIs / accuracy
 See **[docs/APIS.md](docs/APIS.md)**. Wired in (no key, verified): **Open-Meteo**
 (model + soil + `pressure_msl`), **NASA POWER** agroclimatology (`AG`, second
-source to **cross-check accuracy**), **OGIMET** real SYNOP, **U.S. NWS** real METAR.
+source to **cross-check accuracy**), **OGIMET** real SYNOP, **aviationweather.gov**
+real METAR/TAF (decoded with **avwx**). Wired meteorological calculations use
+**MetPy**.
 Listed for adding: met.no, OpenWeatherMap, WeatherAPI, Tomorrow.io, AccuWeather,
 Visual Crossing, Weatherstack, Meteostat, NOAA NCEI, Copernicus/ECMWF, **SoilGrids
 (ISRIC)**, **USDA NRCS SSURGO**, **USDA NASS**, **FAO**, satellite (Sentinel),
@@ -201,6 +210,8 @@ weatherx/
   advisory.py           agricultural advisory engine                  (pure)
   synop.py              partial SYNOP (FM-12) encode + decode         (pure)
   metar.py              METAR (FM-15) encode + decode + live fetch    (pure)
+  meto_calc.py          MetPy-derived indices (dew point, wet bulb, heat…) (pure)
+  avwx_obs.py           nearest-airport METAR/TAF via avwx (cached, defensive)
   generate.py           generate METAR/SYNOP for a location (+ask)     (pure logic + live)
   ogimet.py             real SYNOP from global WMO stations (OGIMET)
   nasa_power.py         NASA POWER agroclimatology (2nd source, AG)
