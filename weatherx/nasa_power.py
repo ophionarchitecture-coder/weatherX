@@ -12,6 +12,8 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+from .net import polite_get
+
 NASA_POWER_URL = "https://power.larc.nasa.gov/api/temporal/{temporal}/point"
 REQUEST_TIMEOUT_SECONDS = 40
 
@@ -60,7 +62,7 @@ def fetch_nasa_power(
         request_params["temporal"] = "daily"  # no-op safety; path already daily
 
     try:
-        response = requests.get(
+        response = polite_get(
             NASA_POWER_URL.format(temporal=temporal),
             params={k: v for k, v in request_params.items() if k != "temporal"},
             timeout=REQUEST_TIMEOUT_SECONDS,

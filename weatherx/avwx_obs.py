@@ -33,6 +33,7 @@ import time
 from typing import Any
 
 from .meteorology import relative_humidity_from_dew_point
+from .net import polite_pause
 
 CACHE_TTL_SECONDS = 900
 FAILURE_TTL_SECONDS = 120
@@ -51,8 +52,9 @@ except Exception:  # pragma: no cover - exercised via monkeypatched import failu
     _nearest_station = None
     _HAVE_AVWX = False
 
-_CACHE: dict[tuple[float, float], dict[str, Any]] = {}
+_CACHE: dict[tuple[float, float, bool], dict[str, Any]] = {}
 _CACHE_LOCK = threading.Lock()
+_BUILD_LOCK = threading.Lock()
 
 _INHG_TO_HPA = 33.8638866667
 _SM_TO_KM = 1.609344
@@ -275,6 +277,7 @@ def _build_observation(
     if not _HAVE_AVWX or _nearest_station is None:
         return _unavailable("avwx is not installed")
 
+    polite_pause("aviationweather.gov")
     info = _nearest_station(
         latitude,
         longitude,
@@ -308,6 +311,7 @@ def _build_observation(
     assert Metar is not None  # for type checkers; guarded by _HAVE_AVWX above
     metar = Metar(code)
     try:
+        polite_pause("aviationweather.gov")
         metar.update()
     except Exception as exc:
         return _unavailable(f"METAR fetch failed for {code}: {type(exc).__name__}: {exc}")
@@ -320,6 +324,7 @@ def _build_observation(
     if include_taf and Taf is not None:
         try:
             taf = Taf(code)
+            polite_pause("aviationweather.gov")
             taf.update()
             taf_payload = _taf_from_report(taf)
         except Exception:
@@ -351,19 +356,41 @@ def _coerce_coordinates(
     return lat, lon
 
 
+def _cached_result(key: tuple[float, float, bool], now: float) -> dict[str, Any] | None:
+    """Fresh cached copy for this key, or None."""
+    with _CACHE_LOCK:
+        cached = _CACHE.get(key)
+    if not cached:
+        return None
+    age = now - cached["timestamp"]
+    if age >= cached["ttl"]:
+        return None
+    result = copy.deepcopy(cached["result"])
+    result["cache"] = {
+        "hit": True,
+        "age_seconds": round(age, 1),
+        "ttl_seconds": cached["ttl"],
+    }
+    return result
+
+
 def fetch_live_observation(
     latitude: Any,
     longitude: Any,
     *,
     ttl: int = CACHE_TTL_SECONDS,
     force: bool = False,
-    include_taf: bool = True,
+    include_taf: bool = False,
 ) -> dict[str, Any]:
-    """Return the nearest live METAR (and TAF) for ``(latitude, longitude)``.
+    """Return the nearest live METAR (and optional TAF) for a coordinate pair.
 
     The result is always a dict with ``status`` of ``"success"`` or
     ``"unavailable"``; it never raises for bad input or network problems.
     Successful and failed lookups are cached separately (failures briefly).
+
+    TAFs are **opt-in** (``include_taf=True``) because they are a separate
+    upstream request; the METAR alone answers almost every UI question.
+    Concurrent callers are serialised, so a cold start performs one lookup.
     """
     coords = _coerce_coordinates(latitude, longitude)
     if coords is None:
@@ -371,35 +398,33 @@ def fetch_live_observation(
         result["cache"] = {"hit": False, "age_seconds": 0.0, "ttl_seconds": 0}
         return result
     lat, lon = coords
-    key = (round(lat, 2), round(lon, 2))
-    now = time.time()
+    key = (round(lat, 2), round(lon, 2), bool(include_taf))
 
-    with _CACHE_LOCK:
-        cached = _CACHE.get(key)
-    if cached and not force:
-        age = now - cached["timestamp"]
-        if age < cached["ttl"]:
-            result = copy.deepcopy(cached["result"])
-            result["cache"] = {
-                "hit": True,
-                "age_seconds": round(age, 1),
-                "ttl_seconds": cached["ttl"],
+    if not force:
+        cached = _cached_result(key, time.time())
+        if cached is not None:
+            return cached
+
+    with _BUILD_LOCK:
+        # Another thread/session may have filled the cache while we waited.
+        if not force:
+            cached = _cached_result(key, time.time())
+            if cached is not None:
+                return cached
+        now = time.time()
+        try:
+            result = _build_observation(lat, lon, include_taf)
+        except Exception as exc:  # never let an upstream/library bug crash the UI
+            result = _unavailable(f"{type(exc).__name__}: {exc}")
+
+        entry_ttl = ttl if result["status"] == "success" else min(ttl, FAILURE_TTL_SECONDS)
+        result["cache"] = {"hit": False, "age_seconds": 0.0, "ttl_seconds": entry_ttl}
+        with _CACHE_LOCK:
+            _CACHE[key] = {
+                "timestamp": now,
+                "ttl": entry_ttl,
+                "result": copy.deepcopy(result),
             }
-            return result
-
-    try:
-        result = _build_observation(lat, lon, include_taf)
-    except Exception as exc:  # never let an upstream/library bug crash the UI
-        result = _unavailable(f"{type(exc).__name__}: {exc}")
-
-    entry_ttl = ttl if result["status"] == "success" else min(ttl, FAILURE_TTL_SECONDS)
-    result["cache"] = {"hit": False, "age_seconds": 0.0, "ttl_seconds": entry_ttl}
-    with _CACHE_LOCK:
-        _CACHE[key] = {
-            "timestamp": now,
-            "ttl": entry_ttl,
-            "result": copy.deepcopy(result),
-        }
     return result
 
 

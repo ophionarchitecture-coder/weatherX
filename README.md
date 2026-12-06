@@ -191,7 +191,8 @@ See **[docs/APIS.md](docs/APIS.md)**. Wired in (no key, verified): **Open-Meteo*
 (model + soil + `pressure_msl`), **NASA POWER** agroclimatology (`AG`, second
 source to **cross-check accuracy**), **OGIMET** real SYNOP, **aviationweather.gov**
 real METAR/TAF (decoded with **avwx**). Wired meteorological calculations use
-**MetPy**.
+**MetPy**. All upstream HTTP calls pass through one process-wide queue: **one
+request at a time**, spaced per host, with a shared cool-down after a 429.
 Listed for adding: met.no, OpenWeatherMap, WeatherAPI, Tomorrow.io, AccuWeather,
 Visual Crossing, Weatherstack, Meteostat, NOAA NCEI, Copernicus/ECMWF, **SoilGrids
 (ISRIC)**, **USDA NRCS SSURGO**, **USDA NASS**, **FAO**, satellite (Sentinel),
@@ -212,6 +213,7 @@ weatherx/
   metar.py              METAR (FM-15) encode + decode + live fetch    (pure)
   meto_calc.py          MetPy-derived indices (dew point, wet bulb, heat…) (pure)
   avwx_obs.py           nearest-airport METAR/TAF via avwx (cached, defensive)
+  net.py                one-at-a-time HTTP gate: spacing + 429 cool-down     (pure)
   generate.py           generate METAR/SYNOP for a location (+ask)     (pure logic + live)
   ogimet.py             real SYNOP from global WMO stations (OGIMET)
   nasa_power.py         NASA POWER agroclimatology (2nd source, AG)

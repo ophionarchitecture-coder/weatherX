@@ -16,6 +16,7 @@ import requests
 
 from .config import OPEN_METEO_URL, PROVIDER_NAME, REQUEST_TIMEOUT_SECONDS
 from .meteorology import safe_float
+from .net import polite_get
 from .rainfall import create_daily_rainfall
 
 # Hourly fields required for downstream analysis.  If the provider
@@ -352,14 +353,15 @@ def fetch_weather(
     }
 
     failure_reason: str | None = None
+    rate_limited = False
     try:
-        # Retry with exponential backoff when the provider rate-limits us (HTTP 429).
+        # Retry with the shared request gate, which spaces requests and applies
+        # a cool-down when the provider rate-limits us (HTTP 429).
         response = None
         for attempt in range(3):
-            response = requests.get(OPEN_METEO_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
+            response = polite_get(OPEN_METEO_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
             if response.status_code != 429 or attempt == 2:
                 break
-            time.sleep(5 * (2 ** attempt))
         response.raise_for_status()
         payload = response.json()
 
@@ -404,10 +406,23 @@ def fetch_weather(
         failure_reason = "Weather request timed out. Try again."
     except requests.HTTPError as error:
         failure_reason = f"Weather provider HTTP error: {error}"
+        rate_limited = getattr(getattr(error, "response", None), "status_code", None) == 429
     except requests.RequestException as error:
         failure_reason = f"Network connection error: {error}"
     except (ValueError, KeyError, TypeError) as error:
         failure_reason = f"Weather data could not be processed: {error}"
+
+    if rate_limited:
+        # Do not cascade into the ensemble endpoint on the same host: it would
+        # deepen the rate limit and still likely fail.  The UI serves its
+        # last-known-good snapshot (if any) and invites a retry shortly.
+        return {
+            "status": "unavailable",
+            "reason": (
+                "Open-Meteo rate limit (HTTP 429). The app queues requests one at a "
+                "time and will retry shortly; no fallback was requested from the same host."
+            ),
+        }
 
     # ---- Fallback chain: Open-Meteo multi-model ensemble (full series) -> unavailable ----
     ensemble_fallback = fetch_weather_ensemble_fallback(latitude, longitude, forecast_days)

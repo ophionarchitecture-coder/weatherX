@@ -221,8 +221,8 @@ def test_fetch_weather_falls_back_to_ensemble_source(monkeypatch):
     def fake_get(*args, **kwargs):
         calls["n"] += 1
         response = MagicMock()
-        response.status_code = 429
-        response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests", response=response)
+        response.status_code = 500
+        response.raise_for_status.side_effect = requests.HTTPError("500 Server Error", response=response)
         return response
 
     monkeypatch.setattr(provider.requests, "get", fake_get)
@@ -258,3 +258,28 @@ def test_fetch_weather_falls_back_to_ensemble_source(monkeypatch):
     assert "precipitation" in result["hourly"].columns
     assert not result["hourly"].empty
     assert {"time", "precipitation", "precipitation_probability"}.issubset(set(result["hourly"].columns))
+
+
+def test_rate_limit_does_not_cascade_into_same_host_fallback(monkeypatch):
+    def always_limited(*args, **kwargs):
+        response = MagicMock()
+        response.status_code = 429
+        response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests", response=response)
+        return response
+
+    monkeypatch.setattr(provider.requests, "get", always_limited)
+    monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+
+    fallback_calls = {"n": 0}
+
+    def fake_fallback(*args, **kwargs):
+        fallback_calls["n"] += 1
+        return {"status": "success"}
+
+    monkeypatch.setattr(provider, "fetch_weather_ensemble_fallback", fake_fallback)
+
+    result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
+    assert result["status"] == "unavailable"
+    assert "429" in result["reason"]
+    # A rate limit must not trigger another request to the same host.
+    assert fallback_calls["n"] == 0

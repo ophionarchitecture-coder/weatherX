@@ -58,6 +58,7 @@ from .meteorology import (
 )
 from .avwx_obs import fetch_live_observation, observation_summary
 from .meto_calc import comfort_indices
+from .net import scheduler_stats
 from .generate import generate_metar_for_location, generate_synop_for_location
 from .icons import compass_arrow, weather_icon
 from .geo import geolocate, ip_based_location
@@ -260,10 +261,10 @@ def cached_hybrid(lat: float, lon: float, days: int, use_ml: bool = True) -> dic
 
 
 @st.cache_data(ttl=900, show_spinner=False)
-def cached_live_observation(lat: float, lon: float) -> dict:
-    """Nearest live airport METAR/TAF via avwx, cached for 15 minutes."""
+def cached_live_observation(lat: float, lon: float, include_taf: bool = False) -> dict:
+    """Nearest live airport METAR (and optional TAF) via avwx, cached 15 minutes."""
     try:
-        return fetch_live_observation(round(lat, 2), round(lon, 2))
+        return fetch_live_observation(round(lat, 2), round(lon, 2), include_taf=include_taf)
     except Exception as error:  # optional layer: never break the page
         return {
             "status": "unavailable",
@@ -274,12 +275,14 @@ def cached_live_observation(lat: float, lon: float) -> dict:
         }
 
 
-def safe_live_observation(lat: float | None, lon: float | None) -> dict | None:
+def safe_live_observation(
+    lat: float | None, lon: float | None, include_taf: bool = False
+) -> dict | None:
     """Cache-wrapped live observation that never raises and tolerates no coords."""
     if lat is None or lon is None:
         return None
     try:
-        return cached_live_observation(float(lat), float(lon))
+        return cached_live_observation(float(lat), float(lon), bool(include_taf))
     except Exception as error:  # pragma: no cover - defensive
         return {
             "status": "unavailable",
@@ -2145,8 +2148,18 @@ def render_meteorologist_tab(
         "They complement the model estimate; differences come from location and "
         "representativeness, not from a bug in either source."
     )
-    live = safe_live_observation(latitude, longitude)
-    render_live_station_card(live, current, include_taf=True)
+    load_taf = st.checkbox(
+        "Also fetch the TAF (one extra, queued request)",
+        value=False,
+        key="live_station_taf",
+        help=(
+            "The METAR already answers the current-conditions question. The TAF is "
+            "requested only when you tick this box, so the app never bursts the "
+            "station API with every layer at once."
+        ),
+    )
+    live = safe_live_observation(latitude, longitude, include_taf=load_taf)
+    render_live_station_card(live, current, include_taf=load_taf)
     if live and live.get("status") == "success":
         observation = live.get("observation") or {}
         station_comfort = comfort_indices(
@@ -2633,6 +2646,22 @@ def _render_provenance(weather: dict, current: dict) -> None:
         st.caption(
             "This layer is optional: when avwx or the upstream station service is "
             "unavailable the app keeps the model estimate and explains the gap."
+        )
+
+    with st.expander("Debug: HTTP request scheduler"):
+        stats = scheduler_stats()
+        st.write(f"Requests sent this process: {stats['requests']}")
+        st.write(f"Rate-limit (429) responses: {stats['rate_limit_responses']}")
+        st.write(f"Time spent waiting for a polite slot: {stats['waited_seconds']} s")
+        cooldowns = stats.get("active_cooldowns_seconds") or {}
+        if cooldowns:
+            st.write("Active cool-downs: " + ", ".join(f"{host} {secs}s" for host, secs in cooldowns.items()))
+        else:
+            st.write("Active cool-downs: none")
+        st.caption(
+            "All upstream calls share one queue: one request at a time, spaced per host. "
+            "A 429 puts that host into a cool-down so later calls wait instead of piling on. "
+            "Fallbacks and optional layers therefore run in sequence, not simultaneously."
         )
 
 

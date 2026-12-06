@@ -16,6 +16,7 @@ from typing import Any
 import requests
 
 from .meteorology import safe_float
+from .net import polite_get
 
 METAR_FEED_URL = "https://tgftp.nws.noaa.gov/data/observations/metar/stations/{station}.TXT"
 REQUEST_TIMEOUT_SECONDS = 20
@@ -361,7 +362,7 @@ def fetch_live_metar(station_id: str) -> dict:
     if not re.fullmatch(r"[A-Z0-9]{4}", station):
         return {"status": "unavailable", "reason": "Station must be a 4-character ICAO identifier."}
     try:
-        response = requests.get(METAR_FEED_URL.format(station=station), timeout=REQUEST_TIMEOUT_SECONDS)
+        response = polite_get(METAR_FEED_URL.format(station=station), timeout=REQUEST_TIMEOUT_SECONDS)
         response.raise_for_status()
         text = response.text.strip()
         if not text:

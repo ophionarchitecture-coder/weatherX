@@ -12,6 +12,8 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+from .net import polite_get
+
 OGIMET_SYNOP_URL = "https://www.ogimet.com/cgi-bin/getsynop"
 REQUEST_TIMEOUT_SECONDS = 25
 _SYNOP_HOURS = {"00", "06", "12", "18"}
@@ -42,7 +44,7 @@ def fetch_real_synop_ogimet(
     end = datetime.now(timezone.utc)
     begin = end - timedelta(hours=hours_back)
     try:
-        response = requests.get(
+        response = polite_get(
             OGIMET_SYNOP_URL,
             params={"block": block, "begin": _fmt(begin), "end": _fmt(end)},
             timeout=REQUEST_TIMEOUT_SECONDS,

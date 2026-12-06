@@ -26,6 +26,8 @@ from typing import Any
 import pandas as pd
 import requests
 
+from weatherx.net import polite_get
+
 OPEN_METEO_FORECAST = "https://api.open-meteo.com/v1/forecast"
 OPEN_METEO_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 OPEN_METEO_HIST_FORECAST = "https://historical-forecast-api.open-meteo.com/v1/forecast"
@@ -153,18 +155,26 @@ def _times(values: Any) -> pd.Series:
     return pd.to_datetime(pd.Series(values), errors="coerce")
 
 
-def _request(url: str, params: dict, timeout: float) -> dict | None:
-    try:
-        response = requests.get(url, params=params, timeout=timeout)
+def _request(url: str, params: dict, timeout: float, retries: int = 1) -> dict | None:
+    """Serialized GET with a short 429 retry (the gate applies the cool-down)."""
+    for attempt in range(retries + 1):
+        try:
+            response = polite_get(url, params=params, timeout=timeout)
+        except requests.RequestException:
+            return None
         if response.status_code == 204 or not response.content:
             return None
-        response.raise_for_status()
-        payload = response.json()
+        if response.status_code == 429 and attempt < retries:
+            continue
+        try:
+            response.raise_for_status()
+            payload = response.json()
+        except (requests.RequestException, ValueError, TypeError):
+            return None
         if not isinstance(payload, dict) or payload.get("error"):
             return None
         return payload
-    except (requests.RequestException, ValueError, TypeError):
-        return None
+    return None
 
 
 # --------------------------------------------------------------------
@@ -547,7 +557,7 @@ def fetch_nearest_metar(
             "hours": int(hours),
         }
         try:
-            response = requests.get(AVIATIONWEATHER_METAR, params=params, timeout=timeout)
+            response = polite_get(AVIATIONWEATHER_METAR, params=params, timeout=timeout)
         except requests.RequestException:
             return {"status": "unavailable", "reason": "METAR service unreachable."}
         if response.status_code == 204 or not response.content:

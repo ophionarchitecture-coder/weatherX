@@ -8,6 +8,8 @@ from typing import Any
 import requests
 import streamlit as st
 
+from .net import polite_get
+
 _GEO_COMPONENT_DIR = Path(__file__).resolve().parent / "geo_component"
 
 _geo_component = st.components.v1.declare_component(
@@ -60,7 +62,7 @@ def ip_based_location() -> dict:
     if not _is_public_ip(ip):
         return {"status": "unavailable", "reason": "No public client IP (e.g. running on localhost)."}
     try:
-        response = requests.get(IP_GEOLOCATION_URL.format(ip=ip), timeout=IP_GEOLOCATION_TIMEOUT)
+        response = polite_get(IP_GEOLOCATION_URL.format(ip=ip), timeout=IP_GEOLOCATION_TIMEOUT)
         response.raise_for_status()
         data = response.json()
         if data.get("status") != "success" or data.get("lat") is None or data.get("lon") is None:
