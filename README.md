@@ -31,6 +31,9 @@ Open **http://localhost:8501**.
 **Requirements:** Python ≥ 3.10, **internet** (Open-Meteo + NWS + geolocation
 services), **no API keys**. Tested on Python 3.13, Streamlit 1.67, pandas 3.x.
 Stop with `Ctrl+C`. **🔄 Refresh weather** clears the 10-minute cache and re-fetches.
+A floating **— Minimize** button (bottom-right) collapses the whole app into a
+small **🌦️ OPHION METEO** pill; click the pill to restore it. The choice is
+remembered in your browser.
 
 ### Fresh shell, one line
 ```powershell
