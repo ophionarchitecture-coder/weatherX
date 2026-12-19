@@ -9,7 +9,7 @@ services:
     branch: main
     rootDir: .
     buildCommand: python -m pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --server.enableStaticServing=true
+    startCommand: python -m streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --server.enableStaticServing=true
     healthCheckPath: /
     autoDeploy: true
     envVars:

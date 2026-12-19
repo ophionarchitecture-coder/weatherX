@@ -450,6 +450,10 @@ def render_sidebar() -> dict:
     st.sidebar.subheader("📍 Real-time location")
 
     geo = geolocate(key="geolocate")
+    if isinstance(geo, dict) and geo.get("error"):
+        st.sidebar.warning(
+            f"GPS unavailable: {geo['error']}. Use the IP button below or enter coordinates."
+        )
     if isinstance(geo, dict) and geo.get("latitude") is not None and not geo.get("error"):
         st.session_state["rt_location"] = (float(geo["latitude"]), float(geo["longitude"]))
         st.session_state["rt_accuracy"] = geo.get("accuracy")

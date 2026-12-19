@@ -54,7 +54,12 @@ _GATE = threading.Lock()
 _last_request_at: dict[str, float] = {}
 _cooldown_until: dict[str, float] = {}
 _last_global_at = 0.0
-_stats = {"requests": 0, "rate_limits": 0, "waited_seconds": 0.0}
+_stats = {
+    "requests": 0,
+    "rate_limits": 0,
+    "skipped_requests": 0,
+    "waited_seconds": 0.0,
+}
 
 
 def host_of(url: str) -> str:
@@ -92,11 +97,19 @@ def _spacing_wait(host: str, now: float) -> float:
 
 
 def _cooldown_wait(host: str, now: float) -> float:
-    """Remaining 429 cool-down, capped so the UI never hangs indefinitely."""
-    return min(
-        max(0.0, _cooldown_until.get(host, 0.0) - now),
-        MAX_COOLDOWN_WAIT_S,
-    )
+    """Remaining 429 cool-down (kept for diagnostics/tests)."""
+    return max(0.0, _cooldown_until.get(host, 0.0) - now)
+
+
+def _cooling_response(url: str) -> requests.Response:
+    """A synthetic 429 used while a host is cooling down (no network call)."""
+    response = requests.Response()
+    response.status_code = 429
+    response.url = url
+    response.reason = "Too Many Requests (local cool-down)"
+    response._content = b""
+    response.headers = {}  # type: ignore[assignment]
+    return response
 
 
 def polite_get(
@@ -112,7 +125,14 @@ def polite_get(
     host = host_of(url)
     with _GATE:
         now = time.monotonic()
-        wait = max(_spacing_wait(host, now), _cooldown_wait(host, now))
+        # If this host asked us to back off, answer immediately instead of
+        # blocking the page.  Optional layers then degrade fast and the caller
+        # can fall back to another source.
+        if _cooldown_until.get(host, 0.0) > now:
+            _stats["skipped_requests"] += 1
+            return _cooling_response(url)
+
+        wait = _spacing_wait(host, now)
         if wait > 0:
             time.sleep(wait)
             _stats["waited_seconds"] += wait
@@ -167,9 +187,10 @@ def scheduler_stats() -> dict[str, Any]:
         return {
             "requests": _stats["requests"],
             "rate_limit_responses": _stats["rate_limits"],
+            "skipped_during_cooldown": _stats["skipped_requests"],
             "waited_seconds": round(_stats["waited_seconds"], 1),
             "active_cooldowns_seconds": cooldowns,
-            "policy": "one request at a time, spaced per host, 429 cool-down",
+            "policy": "one request at a time, spaced per host, 429 fail-fast cool-down",
         }
 
 
@@ -182,4 +203,5 @@ def reset_scheduler_state() -> None:
         _last_global_at = 0.0
         _stats["requests"] = 0
         _stats["rate_limits"] = 0
+        _stats["skipped_requests"] = 0
         _stats["waited_seconds"] = 0.0

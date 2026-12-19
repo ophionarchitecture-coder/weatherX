@@ -131,28 +131,7 @@ def _rate_limited_response() -> MagicMock:
     return response
 
 
-def test_fetch_weather_retries_on_rate_limit_then_succeeds(monkeypatch):
-    calls = {"n": 0}
-
-    def flaky_get(*args, **kwargs):
-        calls["n"] += 1
-        response = _rate_limited_response() if calls["n"] == 1 else MagicMock()
-        response.status_code = 429 if calls["n"] == 1 else 200
-        if calls["n"] == 1:
-            response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests", response=response)
-        else:
-            response.json.return_value = _sample_payload()
-        return response
-
-    monkeypatch.setattr(provider.requests, "get", flaky_get)
-    monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
-
-    result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
-    assert result["status"] == "success"
-    assert calls["n"] == 2
-
-
-def test_fetch_weather_reports_unavailable_when_rate_limit_persists(monkeypatch):
+def test_fetch_weather_rate_limit_switches_to_metno(monkeypatch):
     calls = {"n": 0}
 
     def always_limited(*args, **kwargs):
@@ -164,10 +143,39 @@ def test_fetch_weather_reports_unavailable_when_rate_limit_persists(monkeypatch)
 
     monkeypatch.setattr(provider.requests, "get", always_limited)
     monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(
+        provider,
+        "fetch_metno",
+        lambda *a, **k: {"status": "success", "source": "MET Norway (fallback)", "hourly": pd.DataFrame()},
+    )
+
+    result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
+    assert result["status"] == "success"
+    assert result["fallback"] is True
+    assert result["fallback_source"] == "MET Norway (fallback)"
+    # One Open-Meteo attempt only: retrying the same throttled host is wasteful.
+    assert calls["n"] == 1
+
+
+def test_fetch_weather_reports_unavailable_when_rate_limit_persists(monkeypatch):
+    def always_limited(*args, **kwargs):
+        response = MagicMock()
+        response.status_code = 429
+        response.raise_for_status.side_effect = requests.HTTPError("429 Too Many Requests", response=response)
+        return response
+
+    monkeypatch.setattr(provider.requests, "get", always_limited)
+    monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(
+        provider,
+        "fetch_metno",
+        lambda *a, **k: {"status": "unavailable", "reason": "MET Norway down"},
+    )
 
     result = provider.fetch_weather(7.25, 5.2, forecast_days=1)
     assert result["status"] == "unavailable"
     assert "429" in result["reason"]
+    assert "MET Norway" in result["reason"]
 
 
 def test_fetch_weather_primary_success_skips_fallback(monkeypatch):
@@ -227,6 +235,11 @@ def test_fetch_weather_falls_back_to_ensemble_source(monkeypatch):
 
     monkeypatch.setattr(provider.requests, "get", fake_get)
     monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(
+        provider,
+        "fetch_metno",
+        lambda *a, **k: {"status": "unavailable", "reason": "MET Norway down"},
+    )
 
     def fake_ensemble(latitude, longitude, forecast_days=7):
         series = pd.Series(
@@ -269,6 +282,11 @@ def test_rate_limit_does_not_cascade_into_same_host_fallback(monkeypatch):
 
     monkeypatch.setattr(provider.requests, "get", always_limited)
     monkeypatch.setattr(provider.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr(
+        provider,
+        "fetch_metno",
+        lambda *a, **k: {"status": "unavailable", "reason": "MET Norway down"},
+    )
 
     fallback_calls = {"n": 0}
 

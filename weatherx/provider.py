@@ -16,6 +16,7 @@ import requests
 
 from .config import OPEN_METEO_URL, PROVIDER_NAME, REQUEST_TIMEOUT_SECONDS
 from .meteorology import safe_float
+from .metno import fetch_metno
 from .net import polite_get
 from .rainfall import create_daily_rainfall
 
@@ -355,13 +356,10 @@ def fetch_weather(
     failure_reason: str | None = None
     rate_limited = False
     try:
-        # Retry with the shared request gate, which spaces requests and applies
-        # a cool-down when the provider rate-limits us (HTTP 429).
-        response = None
-        for attempt in range(3):
-            response = polite_get(OPEN_METEO_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
-            if response.status_code != 429 or attempt == 2:
-                break
+        # One attempt per render: the shared gate already spaces requests and
+        # applies a cool-down, and a 429 switches us to an independent source
+        # rather than hammering the same host.
+        response = polite_get(OPEN_METEO_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
         response.raise_for_status()
         payload = response.json()
 
@@ -413,18 +411,38 @@ def fetch_weather(
         failure_reason = f"Weather data could not be processed: {error}"
 
     if rate_limited:
-        # Do not cascade into the ensemble endpoint on the same host: it would
-        # deepen the rate limit and still likely fail.  The UI serves its
-        # last-known-good snapshot (if any) and invites a retry shortly.
+        # A 429 is usually an IP-level quota shared by the whole host, so
+        # retrying the same provider only deepens it.  Switch to an
+        # independent source instead.
+        secondary = fetch_metno(latitude, longitude, forecast_days)
+        if secondary.get("status") == "success":
+            secondary["fallback"] = True
+            secondary["fallback_source"] = secondary.get("source")
+            secondary["reason"] = (
+                "Open-Meteo rate limit (HTTP 429) for this network; served by "
+                "MET Norway's independent forecast model."
+            )
+            return secondary
         return {
             "status": "unavailable",
             "reason": (
-                "Open-Meteo rate limit (HTTP 429). The app queues requests one at a "
-                "time and will retry shortly; no fallback was requested from the same host."
+                "Open-Meteo rate limit (HTTP 429) and the MET Norway fallback "
+                f"was unavailable ({secondary.get('reason') or 'unknown reason'}). "
+                "The app queues requests one at a time; try again shortly."
             ),
         }
 
-    # ---- Fallback chain: Open-Meteo multi-model ensemble (full series) -> unavailable ----
+    # ---- Independent fallback first (MET Norway), then same-host ensemble ----
+    secondary = fetch_metno(latitude, longitude, forecast_days)
+    if secondary.get("status") == "success":
+        secondary["fallback"] = True
+        secondary["fallback_source"] = secondary.get("source")
+        secondary["reason"] = (
+            f"Primary Open-Meteo unavailable ({failure_reason or 'unknown error'}); "
+            "served by MET Norway's independent forecast model."
+        )
+        return secondary
+
     ensemble_fallback = fetch_weather_ensemble_fallback(latitude, longitude, forecast_days)
     if ensemble_fallback.get("status") == "success":
         ensemble_fallback["fallback"] = True
