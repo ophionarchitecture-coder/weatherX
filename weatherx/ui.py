@@ -57,7 +57,6 @@ from .meteorology import (
     wind_arrow,
 )
 from .avwx_obs import fetch_live_observation, observation_summary
-from .meto_calc import comfort_indices
 from .net import scheduler_stats
 from .generate import generate_metar_for_location, generate_synop_for_location
 from .icons import compass_arrow, weather_icon
@@ -76,12 +75,33 @@ from .synop import (
     synop_breakdown,
 )
 from forecast_engine import narrator as fx_narrator
-from forecast_engine.charts import (
-    ensemble_precipitation_figure,
-    ensemble_temperature_figure,
-    rainfall_outlook_figure,
-)
 from forecast_engine.pipeline import build_hybrid_forecast, train_location_model
+
+
+# Heavy optional dependencies are imported only when the feature that needs
+# them is actually rendered. This keeps cold starts small on constrained hosts.
+def comfort_indices(*args, **kwargs):
+    from .meto_calc import comfort_indices as impl
+
+    return impl(*args, **kwargs)
+
+
+def ensemble_precipitation_figure(*args, **kwargs):
+    from forecast_engine.charts import ensemble_precipitation_figure as impl
+
+    return impl(*args, **kwargs)
+
+
+def ensemble_temperature_figure(*args, **kwargs):
+    from forecast_engine.charts import ensemble_temperature_figure as impl
+
+    return impl(*args, **kwargs)
+
+
+def rainfall_outlook_figure(*args, **kwargs):
+    from forecast_engine.charts import rainfall_outlook_figure as impl
+
+    return impl(*args, **kwargs)
 
 # --------------------------------------------------------------------
 # Shared honesty copy
@@ -2949,36 +2969,46 @@ def render_app() -> None:
 
     daily_rain = create_daily_rainfall(hourly)
 
-    farmer_tab, public_tab, meteo_tab, map3d_tab = st.tabs([
-        "🌱 Farmer Workspace",
-        "🌤️ Everyday Weather",
-        "🔬 Forecast & Meteorology",
-        "🗺️ 3D Map",
-    ])
+    # Lazy tabs: only the selected tab's body runs. On a slow/constrained host
+    # this avoids building every chart and dataframe on the first page load.
+    farmer_tab, public_tab, meteo_tab, map3d_tab = st.tabs(
+        [
+            "🌱 Farmer Workspace",
+            "🌤️ Everyday Weather",
+            "🔬 Forecast & Meteorology",
+            "🗺️ 3D Map",
+        ],
+        key="main_workspace_tabs",
+        on_change="rerun",
+    )
 
     with farmer_tab:
-        render_farmer_tab(
-            weather, current, hourly, daily_frame, rain_analysis, daily_rain,
-            sidebar["selected_location"], sidebar["latitude"], sidebar["longitude"],
-            rain_threshold=sidebar["rain_threshold"], hybrid=hybrid,
-        )
+        if farmer_tab.open:
+            render_farmer_tab(
+                weather, current, hourly, daily_frame, rain_analysis, daily_rain,
+                sidebar["selected_location"], sidebar["latitude"], sidebar["longitude"],
+                rain_threshold=sidebar["rain_threshold"], hybrid=hybrid,
+            )
     with public_tab:
-        render_everyday_tab(
-            current, daily_frame, sidebar["selected_location"],
-            hourly=hourly, hybrid=hybrid, rain_threshold=sidebar["rain_threshold"],
-            latitude=sidebar["latitude"], longitude=sidebar["longitude"],
-        )
+        if public_tab.open:
+            render_everyday_tab(
+                current, daily_frame, sidebar["selected_location"],
+                hourly=hourly, hybrid=hybrid, rain_threshold=sidebar["rain_threshold"],
+                latitude=sidebar["latitude"], longitude=sidebar["longitude"],
+            )
     with meteo_tab:
-        render_meteorology_workspace(
-            current, hourly, weather, rain_analysis,
-            sidebar["rain_threshold"], daily_rain, hybrid=hybrid,
-            latitude=sidebar["latitude"], longitude=sidebar["longitude"],
-        )
+        if meteo_tab.open:
+            render_meteorology_workspace(
+                current, hourly, weather, rain_analysis,
+                sidebar["rain_threshold"], daily_rain, hybrid=hybrid,
+                latitude=sidebar["latitude"], longitude=sidebar["longitude"],
+            )
     with map3d_tab:
-        render_3d_map_tab(
-            sidebar["latitude"], sidebar["longitude"],
-            sidebar["selected_location"], weather,
-        )
+        if map3d_tab.open:
+            render_3d_map_tab(
+                sidebar["latitude"], sidebar["longitude"],
+                sidebar["selected_location"], weather,
+            )
 
     st.divider()
     st.markdown(
